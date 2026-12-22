@@ -80,6 +80,6 @@ These names still work:
 | `removeScriptTypeAttributes` | `removeDefaultTypeAttributes` |
 | `removeStyleLinkTypeAttributes` | `removeDefaultTypeAttributes` |
 
-If either type option is `false`, default `type` attributes are kept on `script`, `style` and `link` elements. If you pass both an old name and its new name, the new name wins.
+If either type option is falsy (such as `false` or `null`), default `type` attributes are kept on `script`, `style` and `link` elements. If you pass both an old name and its new name, the new name wins.
 
 These options no longer do anything and log a warning: `processConditionalComments`, `html5`, `customFragmentQuantifierLimit` and `name`.

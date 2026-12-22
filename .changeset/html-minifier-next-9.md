@@ -6,7 +6,7 @@ Security fix: upgrade `html-minifier-next` from 4 to 9.1.4, which fixes a ReDoS 
 
 With the default options, default `type` attributes are still removed, JSON scripts are still minified, missing end tags are still added and IE conditional comments are still kept, also when you pass your own `ignoreCustomComments`.
 
-`sortClassName`, `removeScriptTypeAttributes` and `removeStyleLinkTypeAttributes` still work. If either type option is `false`, default `type` attributes are now kept on `script`, `style` and `link` elements.
+`sortClassName`, `removeScriptTypeAttributes` and `removeStyleLinkTypeAttributes` still work. If either type option is falsy (such as `false` or `null`), default `type` attributes are now kept on `script`, `style` and `link` elements.
 
 `processConditionalComments`, `html5`, `customFragmentQuantifierLimit` and `name` no longer have an effect and log a warning. If you set `processConditionalComments`, markup inside conditional comments is no longer minified.
 
@@ -20,7 +20,9 @@ Output changes you may notice:
 - `crossorigin="anonymous"` becomes `crossorigin`.
 - Large numbers in JSON scripts keep their precision.
 - JSON in `<style type="application/json">` is no longer minified.
+- Without `<!DOCTYPE html>`, `</p>` before a `<table>` is now kept.
 - Invalid or unclosed markup can be serialized differently.
+- The contents of `preset` changed: for example, `comprehensive` no longer sorts attributes and now self-closes empty SVG elements, and `conservative` keeps the case of tag names.
 - An object passed to `minifySVG` is now an SVGO configuration, so old keys such as `precision` are ignored.
 - An object passed to `minifyURLs` only reads `site`.
 
