@@ -1,0 +1,27 @@
+---
+"@node-minify/html-minifier": patch
+---
+
+Security fix: upgrade `html-minifier-next` from 4 to 9.1.4, which fixes a ReDoS (GHSA-9wmg-23wv-h297), a script breakout in JSON minification (GHSA-34rq-ghfm-r98r) and a CSS escape XSS (GHSA-82cr-xv6r-xmmx).
+
+With the default options, default `type` attributes are still removed, JSON scripts are still minified, missing end tags are still added and IE conditional comments are still kept, also when you pass your own `ignoreCustomComments`.
+
+`sortClassName`, `removeScriptTypeAttributes` and `removeStyleLinkTypeAttributes` still work. If either type option is `false`, default `type` attributes are now kept on `script`, `style` and `link` elements.
+
+`processConditionalComments`, `html5`, `customFragmentQuantifierLimit` and `name` no longer have an effect and log a warning. If you set `processConditionalComments`, markup inside conditional comments is no longer minified.
+
+Output changes you may notice:
+
+- Spaces around inline elements such as `<code>` are kept instead of running words together.
+- `<meta http-equiv="X-UA-Compatible">` is removed.
+- `rel="shortcut icon"` becomes `rel=icon`.
+- Duplicate attributes and duplicate class names are dropped.
+- The `xmlns` attribute is removed from inline SVG.
+- `crossorigin="anonymous"` becomes `crossorigin`.
+- Large numbers in JSON scripts keep their precision.
+- JSON in `<style type="application/json">` is no longer minified.
+- Invalid or unclosed markup can be serialized differently.
+- An object passed to `minifySVG` is now an SVGO configuration, so old keys such as `precision` are ignored.
+- An object passed to `minifyURLs` only reads `site`.
+
+`html-minifier-next` 9 declares Node.js >=22.13. This package still declares >=22.0.0.
