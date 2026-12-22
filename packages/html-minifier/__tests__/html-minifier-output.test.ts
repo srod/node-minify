@@ -97,6 +97,27 @@ describe("Package: html-minifier output", () => {
         }
     );
 
+    test.each(["removeScriptTypeAttributes", "removeStyleLinkTypeAttributes"])(
+        "should keep all type attributes when %s is null",
+        async (name) => {
+            expect(await minifyHtml(typed, { [name]: null })).toBe(typesKept);
+        }
+    );
+
+    test("should treat null options as no options", async () => {
+        const result = await htmlMinifier({
+            settings: {
+                compressor: htmlMinifier,
+                content: typed,
+                // @ts-expect-error testing invalid input: options is null
+                options: null,
+            },
+            content: typed,
+        });
+
+        expect(result.code).toBe(typesRemoved);
+    });
+
     test("should prefer removeDefaultTypeAttributes over the old names", async () => {
         expect(
             await minifyHtml(typed, {

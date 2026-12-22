@@ -31,16 +31,22 @@ const defaultIgnoredComments = [/^!/, /^\s*#/];
 const conditionalComment = /^\[if\s[^\]]+]|\[endif]$/;
 
 // Turns user options, including names removed upstream, into html-minifier-next options
-function toUpstreamOptions({
-    ignoreCustomComments,
-    removeScriptTypeAttributes,
-    removeStyleLinkTypeAttributes,
-    sortClassName,
-    ...options
-}: Record<string, unknown> = {}): Record<string, unknown> {
-    const keepTypeAttributes =
-        removeScriptTypeAttributes === false ||
-        removeStyleLinkTypeAttributes === false;
+function toUpstreamOptions(
+    userOptions: Record<string, unknown> | null | undefined
+): Record<string, unknown> {
+    // The CLI and the Action can pass `null`, which a default parameter would not catch
+    const {
+        ignoreCustomComments,
+        removeScriptTypeAttributes,
+        removeStyleLinkTypeAttributes,
+        sortClassName,
+        ...options
+    } = userOptions ?? {};
+    // html-minifier-next 4 kept `type` for any falsy value of these options
+    const keepTypeAttributes = [
+        removeScriptTypeAttributes,
+        removeStyleLinkTypeAttributes,
+    ].some((value) => value !== undefined && !value);
 
     return {
         ...defaultOptions,
