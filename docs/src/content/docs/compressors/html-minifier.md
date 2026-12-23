@@ -7,10 +7,10 @@ description: "html-minifier for node-minify"
 
 `html-minifier` can compress only HTML files.
 
-[https://github.com/j9t/html-minifier-next](https://github.com/j9t/html-minifier-next)
+[https://github.com/j9t/html-minifier](https://github.com/j9t/html-minifier)
 
 :::note
-In v10, `html-minifier` was replaced with `html-minifier-next` for security reasons. The API remains the same.
+In v10, `html-minifier` was replaced with `html-minifier-next` for security reasons. Since v11.1.1, this package uses `html-minifier` 5, the maintained continuation of `html-minifier-next`. The `htmlMinifier` function is used the same way.
 :::
 
 ## Installation
@@ -68,7 +68,7 @@ const result = await minify({
 });
 ```
 
-[Check all options](https://github.com/j9t/html-minifier-next#options-quick-reference)
+[Check all options](https://github.com/j9t/html-minifier#options-quick-reference)
 
 ### Old option names
 

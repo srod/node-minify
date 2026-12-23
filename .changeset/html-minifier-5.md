@@ -2,7 +2,12 @@
 "@node-minify/html-minifier": patch
 ---
 
-Security fix: upgrade `html-minifier-next` from 4 to 9.1.4, which fixes a ReDoS (GHSA-9wmg-23wv-h297), a script breakout in JSON minification (GHSA-34rq-ghfm-r98r) and a CSS escape XSS (GHSA-82cr-xv6r-xmmx).
+Security fix: replace `html-minifier-next` 4 with `html-minifier` 5.6.1, its maintained continuation, which fixes cross-site scripting and denial-of-service holes.
+
+Fixed advisories:
+
+- Cross-site scripting: GHSA-rhj3-8v7v-9x9v, GHSA-8qm5-hj8f-2jcg, GHSA-82cr-xv6r-xmmx and GHSA-34rq-ghfm-r98r, plus GHSA-64vc-xmc6-68xc with `minifyURLs` and GHSA-w94h-pxwq-2r67 with `processScripts`.
+- Denial of service: GHSA-8hjf-fpv2-qp3w and GHSA-9wmg-23wv-h297.
 
 With the default options, default `type` attributes are still removed, JSON scripts are still minified, missing end tags are still added and IE conditional comments are still kept, also when you pass your own `ignoreCustomComments`.
 
@@ -22,8 +27,9 @@ Output changes you may notice:
 - JSON in `<style type="application/json">` is no longer minified.
 - Without `<!DOCTYPE html>`, `</p>` before a `<table>` is now kept.
 - Invalid or unclosed markup can be serialized differently.
-- The contents of `preset` changed: for example, `comprehensive` no longer sorts attributes and now self-closes empty SVG elements, and `conservative` keeps the case of tag names.
+- The contents of `preset` changed: for example, `comprehensive` no longer sorts attributes, now merges consecutive `style` elements and self-closes empty SVG elements, and `conservative` keeps the case of tag names.
 - An object passed to `minifySVG` is now an SVGO configuration, so old keys such as `precision` are ignored.
 - An object passed to `minifyURLs` only reads `site`.
+- `minifyURLs` writes links on the same site root-relative (`/blog/post.html`, not `post.html`).
 
-`html-minifier-next` 9 declares Node.js >=22.13. This package still declares >=22.0.0.
+`html-minifier` 5 declares Node.js >=22.13. This package still declares >=22.0.0.
