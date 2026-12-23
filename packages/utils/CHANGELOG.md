@@ -1,5 +1,17 @@
 # @node-minify/utils
 
+## 11.1.2
+
+### Patch Changes
+
+- [`49d1613`](https://github.com/srod/node-minify/commit/49d1613f3c50296f39d504703155a8942b916b1d): Fix the GitHub Action failing with `Could not resolve compressor 'terser'. Is it installed?` when the compressor is installed in your repository.
+
+  A compressor package that can't be found next to node-minify itself is now also looked up from the working directory. This also lets a globally installed CLI use a compressor package installed in your project.
+
+  When `@node-minify/terser` is missing but the `terser` package itself is installed, `terser` is now reported as not installed, where the raw package was loaded as a compressor before. The same goes for every built-in compressor.
+
+- [`140d514`](https://github.com/srod/node-minify/commit/140d51496606d635313b2d68519c60a517170375): Fix `ENOENT` on Windows when `input` is an array of plain paths and one of them contains brackets, such as `app (1)/a.js` or `[id].js`. The paths were escaped as if they were glob patterns.
+
 ## 11.1.1
 
 ## 11.1.0

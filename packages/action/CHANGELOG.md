@@ -1,5 +1,18 @@
 # @node-minify/action
 
+## 11.1.2
+
+### Patch Changes
+
+- [`49d1613`](https://github.com/srod/node-minify/commit/49d1613f3c50296f39d504703155a8942b916b1d): Fix the GitHub Action failing with `Could not resolve compressor 'terser'. Is it installed?` when the compressor is installed in your repository.
+
+  A compressor package that can't be found next to node-minify itself is now also looked up from the working directory. This also lets a globally installed CLI use a compressor package installed in your project.
+
+  When `@node-minify/terser` is missing but the `terser` package itself is installed, `terser` is now reported as not installed, where the raw package was loaded as a compressor before. The same goes for every built-in compressor.
+
+- [`7b04959`](https://github.com/srod/node-minify/commit/7b049593467961ab7541c4becf088786265d3b72): Fix the GitHub Action failing with `ENOENT: no such file or directory` when `input` is a glob pattern such as `src/**/*.js`. The action now joins every matching file, in the order of their paths, into `output`, and `benchmark` measures the same content. If `output` matches the pattern too, it is left out.
+- Updated `@node-minify/*` dependencies to 11.1.2.
+
 ## 11.1.1
 
 ### Patch Changes
