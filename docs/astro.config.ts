@@ -1,6 +1,8 @@
 import partytown from "@astrojs/partytown";
 import starlight from "@astrojs/starlight";
 import { defineConfig } from "astro/config";
+import starlightLlmsTxt from "starlight-llms-txt";
+import { compressorGuide, skillLink } from "./src/utils/llms.ts";
 import { sidebar } from "./src/utils/sidebar.ts";
 
 const themeColor = (scheme: "light" | "dark", content: string) => ({
@@ -29,6 +31,23 @@ export default defineConfig({
                 },
             ],
             sidebar,
+            plugins: [
+                starlightLlmsTxt({
+                    description:
+                        "Minify JavaScript, CSS, HTML, JSON and images in Node.js with one function and the compressor of your choice.",
+                    details: compressorGuide,
+                    optionalLinks: [skillLink],
+                    customSelectors: { all: [".sl-anchor-link"] },
+                    promote: [
+                        "introduction",
+                        "getting-started",
+                        "options",
+                        "cli",
+                    ],
+                    demote: ["guides/**"],
+                    exclude: ["guides/**"],
+                }),
+            ],
             head: [
                 themeColor("light", "#f4f6fa"),
                 themeColor("dark", "#1b202d"),
