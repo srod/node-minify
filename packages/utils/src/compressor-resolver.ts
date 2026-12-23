@@ -4,6 +4,7 @@
  * MIT Licensed
  */
 
+import { createRequire } from "node:module";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Compressor } from "@node-minify/types";
@@ -145,6 +146,25 @@ function generateLabel(name: string): string {
 }
 
 /**
+ * Import a package by name, first as seen from this module, then as seen from the working directory.
+ * The GitHub Action and a globally installed CLI run outside the project that has the compressors installed.
+ *
+ * @param name - The npm package name
+ * @returns The imported module
+ * @throws Error if the package cannot be loaded from either place
+ */
+async function importPackage(name: string): Promise<Record<string, unknown>> {
+    try {
+        return await import(name);
+    } catch {
+        const projectRequire = createRequire(
+            path.join(process.cwd(), "package.json")
+        );
+        return await import(pathToFileURL(projectRequire.resolve(name)).href);
+    }
+}
+
+/**
  * Try to resolve a compressor from a built-in @node-minify package.
  *
  * @deprecated Removed in v12. Use `resolveCompressor` instead.
@@ -160,10 +180,7 @@ export async function tryResolveBuiltIn(
     }
 
     try {
-        const mod = (await import(`@node-minify/${canonical}`)) as Record<
-            string,
-            unknown
-        >;
+        const mod = await importPackage(`@node-minify/${canonical}`);
         const compressor = extractCompressor(mod, canonical);
 
         if (compressor) {
@@ -192,7 +209,7 @@ export async function tryResolveNpmPackage(
     name: string
 ): Promise<CompressorResolution | null> {
     try {
-        const mod = (await import(name)) as Record<string, unknown>;
+        const mod = await importPackage(name);
         const compressor = extractCompressor(mod, name);
 
         if (compressor) {
