@@ -170,16 +170,19 @@ describe("postPRComment", () => {
         );
     });
 
-    test("names the missing permissions when the token may not write the comment", async () => {
-        const { createComment } = mockOctokit([]);
-        createComment.mockRejectedValue(
-            new Error("Resource not accessible by integration")
-        );
+    test.each([
+        "Resource not accessible by integration",
+        "Resource not accessible by personal access token",
+    ])("names the missing permissions on '%s'", async (reason) => {
+        const { paginate } = mockOctokit([]);
+        paginate.mockRejectedValue(new Error(reason));
         await postPRComment(result, "token");
         const message = vi.mocked(warning).mock.calls[0]?.[0];
-        expect(message).toContain("Resource not accessible by integration");
-        expect(message).toContain("`contents: read`");
-        expect(message).toContain("`pull-requests: write`");
+        expect(message).toContain(reason);
+        expect(message).toContain(
+            "For GITHUB_TOKEN, give the job the permissions `contents: read` and `pull-requests: write`."
+        );
+        expect(message).toContain("Give any other token write access");
         expect(message).toContain("forks");
     });
 });

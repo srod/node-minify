@@ -81,7 +81,7 @@ inputs:
     required: false
     default: "."
   github-token:
-    description: "GitHub token for PR comments"
+    description: "GitHub token for PR comments, with the pull-requests: write permission"
     required: false
 
 outputs:

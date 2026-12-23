@@ -74,7 +74,7 @@ export async function postPRComment(
         }
     } catch (error) {
         const hint = String(error).includes("Resource not accessible")
-            ? ". The token may not write to pull requests: give the job the permissions `contents: read` and `pull-requests: write`. Pull requests from forks get a read-only token by default."
+            ? ". The token can't write to pull requests. For GITHUB_TOKEN, give the job the permissions `contents: read` and `pull-requests: write`. Give any other token write access to pull requests itself. Pull requests from forks get a read-only token by default."
             : "";
         warning(`Failed to post PR comment: ${error}${hint}`);
     }
