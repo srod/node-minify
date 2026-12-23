@@ -445,7 +445,7 @@ import CopyLine from "./CopyLine.astro";
     for (const body of root.querySelectorAll<HTMLElement>("[data-set]")) {
       body.hidden = state.type !== "all" && body.dataset.set !== state.type;
       const current = [...body.querySelectorAll<HTMLElement>(".item")];
-      const items = current.toSorted((a, b) => {
+      const items = [...current].sort((a, b) => {
         const [x, y] = [a.dataset[state.sort]!, b.dataset[state.sort]!];
         return direction * (state.sort === "name" ? x.localeCompare(y) : Number(x) - Number(y));
       });
