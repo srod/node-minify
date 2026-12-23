@@ -199,7 +199,7 @@
       "version": "11.1.0",
       "dependencies": {
         "@node-minify/utils": "workspace:*",
-        "html-minifier-next": "^9.0.0",
+        "html-minifier": "^5.6.1",
       },
       "devDependencies": {
         "@node-minify/types": "workspace:*",
@@ -1581,7 +1581,7 @@
 
     "html-escaper": ["html-escaper@3.0.3", "", {}, "sha512-RuMffC89BOWQoY0WKGpIhn5gX3iI54O6nRA0yC124NYVtzjmFWBIiFd8M0x+ZdX0P9R4lADg1mgP8C7PxGOWuQ=="],
 
-    "html-minifier-next": ["html-minifier-next@9.1.4", "", { "dependencies": { "commander": "^15.1.0", "entities": "^9.0.0", "lightningcss": "^1.33.0", "svgo": "^4.1.0", "terser": "^5.51.4" }, "peerDependencies": { "@swc/core": "^1.15.7" }, "optionalPeers": ["@swc/core"], "bin": { "hmn": "cli.js", "html-minifier-next": "cli.js" } }, "sha512-otyPIfx6BtQ+PmPxX0qDYomi1GMeoIWbioi8ErcVHdMpv/NxNS32VV2XJFjxr7Gd7xDFZJKDA7pQZua4M4bHPw=="],
+    "html-minifier": ["html-minifier@5.6.1", "", { "dependencies": { "acorn": "^8.19.2", "commander": "^15.1.0", "entities": "^9.0.0", "lightningcss": "^1.33.0", "svgo": "^4.1.0", "terser": "^5.51.4" }, "peerDependencies": { "@swc/core": "^1.15.7" }, "optionalPeers": ["@swc/core"], "bin": { "hm": "cli.js", "html-minifier": "cli.js" } }, "sha512-HtqTiOsCkw/4Lv8RbRhLi31xnzHai1mwAY3yQ6X4ZucL6CaLAMnphFeMGOVWvho9hkd7gWgNxRkGqJOA0+JmgQ=="],
 
     "html-void-elements": ["html-void-elements@3.0.0", "", {}, "sha512-bEqo66MRXsUGxWHV5IP0PUiAWwoEjba4VCzg0LjFJBpchPaTfyfCKTG6bc5F8ucKec3q5y6qOdGyYTSBEvhCrg=="],
 
@@ -2579,7 +2579,7 @@
 
     "got/safe-buffer": ["safe-buffer@5.2.1", "", {}, "sha512-rp3So07KcdmmKbGvgaNxQSJr7bGVSVk5S9Eq1F+ppbRo70+YeaDxkw5Dd8NPN+GD6bjnYm2VuPuCXmpuYvmCXQ=="],
 
-    "html-minifier-next/commander": ["commander@15.1.0", "", {}, "sha512-cgnQ88TRrWcC7pVq46RzJVRMktu3W2RcbnoidnfBsl1bmDCBwJS/udcIZpKoCrbAYYaCqsz1yZCVIgbIaU3ddQ=="],
+    "html-minifier/commander": ["commander@15.1.0", "", {}, "sha512-cgnQ88TRrWcC7pVq46RzJVRMktu3W2RcbnoidnfBsl1bmDCBwJS/udcIZpKoCrbAYYaCqsz1yZCVIgbIaU3ddQ=="],
 
     "imagemin-mozjpeg/execa": ["execa@6.1.0", "", { "dependencies": { "cross-spawn": "^7.0.3", "get-stream": "^6.0.1", "human-signals": "^3.0.1", "is-stream": "^3.0.0", "merge-stream": "^2.0.0", "npm-run-path": "^5.1.0", "onetime": "^6.0.0", "signal-exit": "^3.0.7", "strip-final-newline": "^3.0.0" } }, "sha512-QVWlX2e50heYJcCPG0iWtf8r0xjEYfz/OYLGDYH+IyjWezzPNxz63qNFOu0l4YftGWuizFVZHHs8PrLU5p2IDA=="],
 

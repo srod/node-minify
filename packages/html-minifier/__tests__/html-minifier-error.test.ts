@@ -12,11 +12,11 @@ describe("Package: html-minifier error handling", () => {
     });
 
     afterEach(() => {
-        vi.doUnmock("html-minifier-next");
+        vi.doUnmock("html-minifier");
     });
 
     test("should throw when html-minifier returns empty result", async () => {
-        vi.doMock("html-minifier-next", () => ({
+        vi.doMock("html-minifier", () => ({
             minify: async () => undefined,
         }));
 
@@ -32,7 +32,7 @@ describe("Package: html-minifier error handling", () => {
     });
 
     test("should wrap unexpected errors", async () => {
-        vi.doMock("html-minifier-next", () => ({
+        vi.doMock("html-minifier", () => ({
             minify: async () => {
                 throw new Error("HTML parse error");
             },

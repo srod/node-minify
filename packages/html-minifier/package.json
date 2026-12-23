@@ -13,7 +13,7 @@
   "license": "MIT",
   "type": "module",
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=22.13.0"
   },
   "directories": {
     "lib": "dist",
@@ -53,7 +53,7 @@
   },
   "dependencies": {
     "@node-minify/utils": "workspace:*",
-    "html-minifier-next": "^9.0.0"
+    "html-minifier": "^5.6.1"
   },
   "devDependencies": {
     "@node-minify/types": "workspace:*"
