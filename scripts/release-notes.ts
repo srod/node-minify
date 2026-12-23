@@ -266,23 +266,65 @@ export function readChangelogs(packagesDir: string): PackageChangelog[] {
 }
 
 /**
+ * Run the GitHub CLI.
+ *
+ * @param args - The arguments for `gh`
+ * @returns What `gh` wrote to stdout; it throws when `gh` fails
+ */
+function runGh(args: string[]): string {
+    return execFileSync("gh", args, {
+        encoding: "utf-8",
+        stdio: ["ignore", "pipe", "ignore"],
+    });
+}
+
+/**
  * Look up the PR that introduced a commit through the GitHub API.
  *
  * @param hash - The commit hash
+ * @param gh - Runs the GitHub CLI with the given arguments and returns its stdout
  * @returns The PR number, or undefined when the lookup fails or finds no PR
  */
-export function findPrNumber(hash: string): number | undefined {
+export function findPrNumber(
+    hash: string,
+    gh: (args: string[]) => string = runGh
+): number | undefined {
     try {
-        const out = execFileSync(
-            "gh",
-            ["api", `repos/${REPO}/commits/${hash}/pulls`, "-q", ".[0].number"],
-            { encoding: "utf-8", stdio: ["ignore", "pipe", "ignore"] }
-        ).trim();
+        const out = gh([
+            "api",
+            `repos/${REPO}/commits/${hash}/pulls`,
+            "-q",
+            ".[0].number",
+        ]);
         const pr = Number.parseInt(out, 10);
         return Number.isInteger(pr) ? pr : undefined;
     } catch {
         return undefined;
     }
+}
+
+/**
+ * Build the GitHub release body for one version from a packages directory, with PR numbers.
+ *
+ * @param version - The released version, such as `11.1.0`
+ * @param packagesDir - The directory holding the workspace packages
+ * @param findPr - Returns the PR number of a commit hash, or undefined when there is none
+ * @returns The release body as Markdown
+ */
+export function releaseNotesFor(
+    version: string,
+    packagesDir: string,
+    findPr: (hash: string) => number | undefined = findPrNumber
+): string {
+    const changelogs = readChangelogs(packagesDir);
+    const prNumbers = new Map<string, number>();
+    for (const { hash } of collectEntries(version, changelogs)) {
+        const pr = hash === undefined ? undefined : findPr(hash);
+        if (hash !== undefined && pr !== undefined) {
+            prNumbers.set(hash, pr);
+        }
+    }
+    return buildReleaseNotes(version, changelogs, prNumbers);
 }
 
 if (import.meta.main) {
@@ -291,16 +333,5 @@ if (import.meta.main) {
         console.error("Usage: bun scripts/release-notes.ts <version>");
         process.exit(1);
     }
-    const changelogs = readChangelogs(join(REPO_ROOT, "packages"));
-    const prNumbers = new Map<string, number>();
-    for (const { hash } of collectEntries(version, changelogs)) {
-        if (!hash) {
-            continue;
-        }
-        const pr = findPrNumber(hash);
-        if (pr !== undefined) {
-            prNumbers.set(hash, pr);
-        }
-    }
-    console.log(buildReleaseNotes(version, changelogs, prNumbers));
+    console.log(releaseNotesFor(version, join(REPO_ROOT, "packages")));
 }
