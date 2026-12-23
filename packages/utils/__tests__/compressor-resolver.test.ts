@@ -417,7 +417,7 @@ describe("Package: utils/compressor-resolver", () => {
                 writeFile({ file: absolutePath, content: noFunctionModule });
 
                 await expect(resolveCompressor(relativePath)).rejects.toThrow(
-                    "doesn't export a valid compressor function"
+                    `Local file '${relativePath}' doesn't export a valid compressor function`
                 );
             });
         });
@@ -491,6 +491,7 @@ describe("Package: utils/compressor-resolver", () => {
 
             afterEach(async () => {
                 vi.restoreAllMocks();
+                vi.doUnmock("@node-minify/terser");
                 await rm(workspace, { recursive: true, force: true });
             });
 
@@ -505,6 +506,26 @@ describe("Package: utils/compressor-resolver", () => {
                 await expect(
                     compressor({ settings: { compressor }, content: "" })
                 ).resolves.toEqual({ code: "from workspace" });
+            });
+
+            test("should not use the raw minifier when its @node-minify package is missing", async () => {
+                const rawPackageDir = path.join(
+                    workspace,
+                    "node_modules/terser"
+                );
+                await mkdir(rawPackageDir, { recursive: true });
+                await writeFileFs(
+                    path.join(rawPackageDir, "index.js"),
+                    "exports.minify = () => {};"
+                );
+                vi.spyOn(process, "cwd").mockReturnValue(workspace);
+                vi.doMock("@node-minify/terser", () => {
+                    throw new Error("not installed");
+                });
+
+                await expect(resolveCompressor("terser")).rejects.toThrow(
+                    "Could not resolve compressor 'terser'"
+                );
             });
 
             test("should not find them from another directory", async () => {

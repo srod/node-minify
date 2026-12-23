@@ -308,10 +308,13 @@ export async function resolveCompressor(
         return builtIn;
     }
 
-    // 2. Try as npm package
-    const npmPackage = await tryResolveNpmPackage(name);
-    if (npmPackage) {
-        return npmPackage;
+    // 2. Try as npm package. A built-in name is skipped: `terser` would load the
+    // raw minifier, which is not a compressor.
+    if (!isBuiltInCompressor(name) && !isLocalPath(name)) {
+        const npmPackage = await tryResolveNpmPackage(name);
+        if (npmPackage) {
+            return npmPackage;
+        }
     }
 
     // 3. Try as local file path (throws if file exists but has invalid exports)
