@@ -397,20 +397,22 @@ The `type` parameter is **required** for:
 
 ### Multiple Files
 
-When `input` is a glob pattern, the action bundles every matching file into the one file named by `output`. To write one minified file per source file, use [zero-config mode](#zero-config-mode) instead.
+When `input` is a glob pattern, the action joins every matching file, in the order of their paths, into the one file named by `output`. It does not resolve `import` statements, so use a pattern for plain scripts and CSS, not for ES modules, JSON or images.
+
+To write one minified file per source file, use [zero-config mode](#zero-config-mode) instead.
 
 ```yaml
 - name: Install compressors
   run: npm install @node-minify/terser @node-minify/lightningcss
 
-- name: Minify JS bundle
+- name: Join and minify scripts
   uses: srod/node-minify@v11
   with:
     input: "src/**/*.js"
     output: "dist/bundle.min.js"
     compressor: "terser"
 
-- name: Minify CSS bundle
+- name: Join and minify styles
   uses: srod/node-minify@v11
   with:
     input: "src/**/*.css"

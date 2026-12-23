@@ -96,8 +96,8 @@ See [full zero-config documentation](https://node-minify.2clics.net/github-actio
 
 | Input | Description | Required | Default |
 |-------|-------------|----------|---------|
-| `input` | Files to minify (glob pattern or path) | Yes | - |
-| `output` | Output file path | Yes | - |
+| `input` | File to minify, or a glob pattern whose files are joined into `output` | Yes | - |
+| `output` | Output file path (not a directory) | Yes | - |
 | `compressor` | Compressor to use | No | `terser` |
 | `type` | File type: js or css | No | - |
 | `options` | Compressor options (JSON) | No | `{}` |

@@ -7,11 +7,8 @@
 import { stat } from "node:fs/promises";
 import { relative, resolve } from "node:path";
 import { minify } from "@node-minify/core";
-import {
-    getFilesizeGzippedRaw,
-    resolveCompressor,
-    wildcards,
-} from "@node-minify/utils";
+import { getFilesizeGzippedRaw, resolveCompressor } from "@node-minify/utils";
+import fg from "fast-glob";
 import type { ActionInputs, FileResult, MinifyResult } from "./types.ts";
 
 /**
@@ -38,39 +35,41 @@ function toRepositoryPath(filePath: string): string {
 /**
  * Expands the `input` of explicit mode into the files to read.
  *
- * The output file is left out of a glob's matches, so an earlier bundle is never bundled again.
+ * A glob's matches are sorted, since their order decides the order of the output. The output file
+ * is left out of them, so the result of an earlier run is never read back.
  *
  * @param inputs - Action inputs holding `input`, `output` and `workingDirectory`
- * @returns The path of a plain input, or the paths of every file a glob matches
+ * @returns The path of the file to read, or the paths when a glob matches several files
  * @throws Error if a glob matches no file
  */
 export function resolveInput(
     inputs: Pick<ActionInputs, "input" | "output" | "workingDirectory">
 ): string | string[] {
     const { input = "", output = "", workingDirectory } = inputs;
-    const inputPath = resolve(workingDirectory, input);
     if (!input.includes("*")) {
-        return inputPath;
+        return resolve(workingDirectory, input);
     }
 
     const outputPath = resolve(workingDirectory, output);
-    const files = (wildcards(inputPath).input ?? []).filter(
-        (file) => resolve(file) !== outputPath
-    );
-    if (files.length === 0) {
+    const files = fg
+        .globSync(input, { cwd: workingDirectory, absolute: true })
+        .filter((file) => resolve(file) !== outputPath)
+        .sort();
+    const [first, ...others] = files;
+    if (!first) {
         throw new Error(`No files matched input pattern: ${input}`);
     }
-    return files;
+    return others.length > 0 ? files : first;
 }
 
 /**
- * Minifies one file, or several files into one bundle, with the named compressor and measures the result.
+ * Minifies one file, or several files joined into one, with the named compressor and measures the result.
  *
  * The compressor is resolved before the input is read, so a removed or unknown
  * compressor fails before any file is touched.
  *
  * @param args.compressor - Compressor name to resolve
- * @param args.inputPath - Path of the file to minify, or paths of the files to bundle, absolute or relative to the cwd
+ * @param args.inputPath - Path of the file to minify, or paths of the files to join, absolute or relative to the cwd
  * @param args.outputPath - Path to write the minified file to, absolute or relative to the cwd
  * @param args.file - Name reported in the `FileResult`
  * @param args.type - File type hint passed to `minify`, when set
@@ -99,7 +98,8 @@ export async function minifyAndMeasure({
     const originalSizes = await Promise.all(
         [inputPath].flat().map(getFileSize)
     );
-    const originalSize = originalSizes.reduce((sum, size) => sum + size, 0);
+    // Files are joined with a newline, so each file after the first adds one byte.
+    const originalSize = originalSizes.reduce((sum, size) => sum + 1 + size);
 
     const startTime = performance.now();
 
@@ -140,7 +140,7 @@ export async function minifyAndMeasure({
 }
 
 /**
- * Minifies the input file, or the files a glob input matches into one bundle, and returns summary metrics.
+ * Minifies the input file, or the files a glob input matches joined into one, and returns summary metrics.
  *
  * Uses `inputs` to resolve input/output paths, run the selected compressor with optional type and options,
  * and optionally computes gzipped size. The result includes per-file metrics and aggregated totals.

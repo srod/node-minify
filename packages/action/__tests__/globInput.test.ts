@@ -16,7 +16,10 @@ describe("explicit mode with a glob input", () => {
     let inputs: ActionInputs;
 
     beforeEach(async () => {
-        workingDirectory = await mkdtemp(path.join(tmpdir(), "nm-glob-"));
+        workingDirectory = path.join(
+            await mkdtemp(path.join(tmpdir(), "nm-glob-")),
+            "app (1)"
+        );
         await mkdir(path.join(workingDirectory, "src/nested"), {
             recursive: true,
         });
@@ -46,10 +49,13 @@ describe("explicit mode with a glob input", () => {
     });
 
     afterEach(async () => {
-        await rm(workingDirectory, { recursive: true, force: true });
+        await rm(path.dirname(workingDirectory), {
+            recursive: true,
+            force: true,
+        });
     });
 
-    test("bundles every matching file into the output", async () => {
+    test("joins every matching file into the output", async () => {
         const result = await runMinification(inputs);
 
         const bundle = await readFile(
@@ -60,11 +66,26 @@ describe("explicit mode with a glob input", () => {
         expect(bundle).toContain("second=2");
         expect(result.files).toHaveLength(1);
         expect(result.files[0]?.file).toBe("src/**/*.js");
-        expect(result.totalOriginalSize).toBe(FIRST.length + SECOND.length);
+        expect(result.totalOriginalSize).toBe(`${FIRST}\n${SECOND}`.length);
         expect(result.totalMinifiedSize).toBe(bundle.length);
     });
 
-    test("does not bundle a previous output that matches the pattern", async () => {
+    test("joins the files in the order of their paths", async () => {
+        await writeFile(
+            path.join(workingDirectory, "src/zlast.js"),
+            "var last = 3;"
+        );
+
+        await runMinification(inputs);
+
+        const bundle = await readFile(
+            path.join(workingDirectory, "bundle.js"),
+            "utf8"
+        );
+        expect(bundle).toMatch(/first=1.*second=2.*last=3/);
+    });
+
+    test("does not include a previous output that matches the pattern", async () => {
         const output = "src/bundle.js";
         await writeFile(
             path.join(workingDirectory, output),
@@ -87,9 +108,27 @@ describe("explicit mode with a glob input", () => {
         ).rejects.toThrow("No files matched input pattern: src/**/*.css");
     });
 
-    test("benchmarks the same bundle", async () => {
+    test("benchmarks a pattern that matches one image", async () => {
+        const png = Buffer.from(
+            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+            "base64"
+        );
+        await writeFile(path.join(workingDirectory, "src/pixel.png"), png);
+
+        const result = await runBenchmark({
+            ...inputs,
+            input: "src/*.png",
+            output: "pixel.webp",
+            benchmarkCompressors: ["sharp"],
+        });
+
+        expect(result.originalSize).toBe(png.length);
+        expect(result.compressors[0]?.error).toBeUndefined();
+    });
+
+    test("benchmarks the same content", async () => {
         const output = "src/bundle.js";
-        const { totalMinifiedSize } = await runMinification({
+        const { totalMinifiedSize, totalOriginalSize } = await runMinification({
             ...inputs,
             output,
         });
@@ -97,6 +136,7 @@ describe("explicit mode with a glob input", () => {
         const result = await runBenchmark({ ...inputs, output });
 
         expect(result.file).toBe("src/**/*.js");
+        expect(result.originalSize).toBe(totalOriginalSize);
         expect(result.compressors).toHaveLength(1);
         expect(result.compressors[0]?.size).toBe(totalMinifiedSize);
     });

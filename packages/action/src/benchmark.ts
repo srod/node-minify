@@ -30,9 +30,9 @@ async function benchmarkInput(
 
     const tempDir = await mkdtemp(join(tmpdir(), "node-minify-action-"));
     try {
-        const bundle = join(tempDir, `bundle${extname(inputPath[0] ?? "")}`);
-        await writeFile(bundle, await getContentFromFilesAsync(inputPath));
-        return await benchmark({ ...options, input: bundle });
+        const joined = join(tempDir, `joined${extname(inputPath[0] ?? "")}`);
+        await writeFile(joined, await getContentFromFilesAsync(inputPath));
+        return await benchmark({ ...options, input: joined });
     } finally {
         await rm(tempDir, { recursive: true, force: true });
     }
