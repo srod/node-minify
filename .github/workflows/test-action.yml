@@ -103,6 +103,7 @@ jobs:
 
           helloWorld();
           EOF
+          echo 'console.log("second file");' > test-action/input2.js
 
       - name: Minify with terser
         id: minify-terser
@@ -157,6 +158,24 @@ jobs:
           output-dir: 'dist'
           ignore: ''
           dry-run: 'false'
+
+      - name: Join the files of a glob input
+        id: minify-glob
+        uses: ./../node-minify-action
+        with:
+          input: "test-action/input*.js"
+          output: "test-action/joined.js"
+          compressor: "terser"
+          benchmark: "true"
+          benchmark-compressors: "terser"
+
+      - name: Verify joined output
+        env:
+          BENCHMARK_WINNER: ${{ steps.minify-glob.outputs.benchmark-winner }}
+        run: |
+          grep -q "Hello, World!" test-action/joined.js
+          grep -q "second file" test-action/joined.js
+          test "$BENCHMARK_WINNER" = "terser"
 
       - name: Compare results
         env:
