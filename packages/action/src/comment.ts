@@ -73,9 +73,10 @@ export async function postPRComment(
             info(`Created new PR comment #${newComment.id}`);
         }
     } catch (error) {
-        warning(
-            `Failed to post PR comment (this is common with read-only tokens on forked PRs): ${error}`
-        );
+        const hint = String(error).includes("Resource not accessible")
+            ? ". The token may not write to pull requests: give the job the permissions `contents: read` and `pull-requests: write`. Pull requests from forks get a read-only token by default."
+            : "";
+        warning(`Failed to post PR comment: ${error}${hint}`);
     }
 }
 

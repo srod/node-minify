@@ -166,7 +166,20 @@ describe("postPRComment", () => {
         paginate.mockRejectedValue(new Error("boom"));
         await expect(postPRComment(result, "token")).resolves.toBeUndefined();
         expect(warning).toHaveBeenCalledWith(
-            expect.stringContaining("Failed to post PR comment")
+            "Failed to post PR comment: Error: boom"
         );
+    });
+
+    test("names the missing permissions when the token may not write the comment", async () => {
+        const { createComment } = mockOctokit([]);
+        createComment.mockRejectedValue(
+            new Error("Resource not accessible by integration")
+        );
+        await postPRComment(result, "token");
+        const message = vi.mocked(warning).mock.calls[0]?.[0];
+        expect(message).toContain("Resource not accessible by integration");
+        expect(message).toContain("`contents: read`");
+        expect(message).toContain("`pull-requests: write`");
+        expect(message).toContain("forks");
     });
 });
