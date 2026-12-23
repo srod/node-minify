@@ -7,10 +7,10 @@ description: "html-minifier for node-minify"
 
 `html-minifier` can compress only HTML files.
 
-[https://github.com/terser/html-minifier-terser](https://github.com/terser/html-minifier-terser)
+[https://github.com/j9t/html-minifier](https://github.com/j9t/html-minifier)
 
 :::note
-In v10, `html-minifier` was replaced with `html-minifier-terser` for security reasons. The API remains the same.
+In v10, `html-minifier` was replaced with `html-minifier-next` for security reasons. Since v11.1.1, this package uses `html-minifier` 5, the maintained continuation of `html-minifier-next`. The `htmlMinifier` function is used the same way, but it requires Node.js 22.13 or later.
 :::
 
 ## Installation
@@ -68,4 +68,18 @@ const result = await minify({
 });
 ```
 
-[Check all options](https://github.com/terser/html-minifier-terser#options-quick-reference)
+[Check all options](https://github.com/j9t/html-minifier#options-quick-reference)
+
+### Old option names
+
+These names still work:
+
+| Old name | Passed on as |
+| --- | --- |
+| `sortClassName` | `sortClassNames` |
+| `removeScriptTypeAttributes` | `removeDefaultTypeAttributes` |
+| `removeStyleLinkTypeAttributes` | `removeDefaultTypeAttributes` |
+
+If either type option is falsy (such as `false` or `null`), default `type` attributes are kept on `script`, `style` and `link` elements. If you pass both an old name and its new name, the new name wins.
+
+These options no longer do anything and log a warning: `processConditionalComments`, `html5`, `customFragmentQuantifierLimit` and `name`.

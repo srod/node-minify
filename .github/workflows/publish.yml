@@ -24,15 +24,15 @@ jobs:
       published: ${{ steps.changesets.outputs.published }}
     steps:
       - name: ⬇️ Checkout Repo
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
       - name: 📦 Setup Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          bun-version: "1.4.5"
+          bun-version: "1.5.0"
 
       - name: ⚙️ Setup Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: "22"
           registry-url: "https://registry.npmjs.org"
@@ -58,33 +58,12 @@ jobs:
         if: steps.changesets.outputs.published == 'true'
         run: |
           VERSION=$(jq -r '.version' packages/core/package.json)
-          PACKAGES='${{ steps.changesets.outputs.publishedPackages }}'
 
-          # Format package list as markdown
-          PACKAGE_LIST=$(echo "$PACKAGES" | jq -r '.[] | "- `\(.name)@\(.version)`"')
-
-          # Lead with this version's own CHANGELOG entry so breaking changes are
-          # visible on the releases page instead of only in the package files.
-          # awk prints the body between this version's heading and the next one.
-          NOTES=$(awk -v ver="## ${VERSION}" '
-            $0 == ver { capture = 1; next }
-            capture && /^## / { exit }
-            capture { print }
-          ' packages/core/CHANGELOG.md)
-
-          : > /tmp/release-notes.md
-          if [ -n "$(echo "$NOTES" | tr -d '[:space:]')" ]; then
-            echo "$NOTES" >> /tmp/release-notes.md
-            echo "" >> /tmp/release-notes.md
-            echo "---" >> /tmp/release-notes.md
-            echo "" >> /tmp/release-notes.md
-          fi
-
-          echo "## Published Packages" >> /tmp/release-notes.md
-          echo "" >> /tmp/release-notes.md
-          echo "$PACKAGE_LIST" >> /tmp/release-notes.md
-          echo "" >> /tmp/release-notes.md
-          echo "See individual package CHANGELOGs for details." >> /tmp/release-notes.md
+          # One body from every package CHANGELOG: changesets writes a
+          # change only into the packages it touches, so core's file alone
+          # misses most of them. The script looks up each change's PR with
+          # `gh api`, which needs GITHUB_TOKEN.
+          bun scripts/release-notes.ts "$VERSION" > /tmp/release-notes.md
 
           gh release create "v${VERSION}" \
             --title "v${VERSION}" \
