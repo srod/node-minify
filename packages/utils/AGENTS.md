@@ -14,6 +14,8 @@ isBuiltInCompressor(name)
 tryResolveBuiltIn/NpmPackage/LocalFile()  // @deprecated, removed in v12: use resolveCompressor
 getCompressorEntry(name) // Matches name or packageName
 ```
+Built-in and npm packages are looked up from this module first, then from `process.cwd()`: the GitHub Action runs from its own folder, outside the user's repository.
+
 `resolveCompressor` is the only place a removed compressor is rejected (`Compressor '<name>' was removed in v11. Use '<replacement>' instead.`).
 
 ### 2. Compression Orchestration

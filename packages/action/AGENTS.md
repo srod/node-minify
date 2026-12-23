@@ -17,7 +17,7 @@ src/
 ├── index.ts        # Orchestrator: explicit/auto modes
 ├── types.ts        # ActionInputs, MinifyResult, BenchmarkResult
 ├── inputs.ts       # Parse GitHub Actions inputs
-├── minify.ts       # Single-file compression
+├── minify.ts       # Compress one file, or join the files of a `*` pattern into one
 ├── discover.ts     # File discovery (auto mode)
 ├── autoDetect.ts   # Type detection, compressor selection
 ├── outputs.ts      # Set GitHub Actions outputs
@@ -35,7 +35,7 @@ src/
 
 | Mode | Trigger | Flow |
 |------|---------|------|
-| **Explicit** | `input` + `output` provided | Single file → minify → report |
+| **Explicit** | `input` + `output` provided | One file, or the files of a `*` pattern joined → minify → report |
 | **Auto** | `auto: true` | Discover → group by type → batch compress (4 concurrent) |
 
 Both converge on same reporting pipeline.

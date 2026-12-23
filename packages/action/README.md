@@ -15,13 +15,13 @@ GitHub Action for minifying JavaScript, CSS, and HTML files with detailed report
 
 ### Prerequisites
 
-Compressor packages contain native dependencies that cannot be bundled into the action. You must install the compressor package you want to use before running the action:
+Compressor packages contain native dependencies that cannot be bundled into the action. You must install the compressor package you want to use at the root of your repository before running the action. The compressor packages need Node.js 22 or higher:
 
 ```yaml
 - name: Setup Node.js
-  uses: actions/setup-node@v4
+  uses: actions/setup-node@v6
   with:
-    node-version: "20"
+    node-version: "22"
 
 - name: Install compressor
   run: npm install @node-minify/terser
@@ -96,8 +96,8 @@ See [full zero-config documentation](https://node-minify.2clics.net/github-actio
 
 | Input | Description | Required | Default |
 |-------|-------------|----------|---------|
-| `input` | Files to minify (glob pattern or path) | Yes | - |
-| `output` | Output file path | Yes | - |
+| `input` | File to minify, or a pattern with `*` whose files are joined into `output` | Yes | - |
+| `output` | Output file path (not a directory) | Yes | - |
 | `compressor` | Compressor to use | No | `terser` |
 | `type` | File type: js or css | No | - |
 | `options` | Compressor options (JSON) | No | `{}` |

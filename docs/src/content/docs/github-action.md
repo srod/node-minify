@@ -168,7 +168,7 @@ For a project with JavaScript, CSS, and HTML:
     compressor: "terser"
 ```
 
-> **Note:** Compressor packages contain native dependencies that cannot be bundled. You must install the compressor package before running the action.
+> **Note:** Compressor packages contain native dependencies that cannot be bundled. You must install the compressor package at the root of your repository before running the action.
 
 ## Usage Examples
 
@@ -271,8 +271,8 @@ Compare multiple compressors to find the best one for your project:
 
 | Input | Description | Required | Default |
 |-------|-------------|----------|---------|
-| `input` | Files to minify (glob pattern or path) | Yes | - |
-| `output` | Output file path | Yes | - |
+| `input` | File to minify, or a pattern with `*` whose files are joined into `output` | Yes | - |
+| `output` | Output file path (not a directory) | Yes | - |
 | `compressor` | Compressor to use | No | `terser` |
 | `type` | File type: `js` or `css` | No | - |
 | `options` | Compressor options (JSON) | No | `{}` |
@@ -397,18 +397,22 @@ The `type` parameter is **required** for:
 
 ### Multiple Files
 
+When `input` contains `*`, the action joins every matching file, in the order of their paths, into the one file named by `output`. If `output` matches the pattern too, it is left out. The action does not resolve `import` statements, so use a pattern for plain scripts and CSS, not for ES modules, JSON or images.
+
+To write one minified file per source file, use [zero-config mode](#zero-config-mode) instead.
+
 ```yaml
 - name: Install compressors
   run: npm install @node-minify/terser @node-minify/lightningcss
 
-- name: Minify JS bundle
+- name: Join and minify scripts
   uses: srod/node-minify@v11
   with:
     input: "src/**/*.js"
     output: "dist/bundle.min.js"
     compressor: "terser"
 
-- name: Minify CSS bundle
+- name: Join and minify styles
   uses: srod/node-minify@v11
   with:
     input: "src/**/*.css"
@@ -451,7 +455,7 @@ jobs:
           input: "dist/**/*.js"
           compressor: "esbuild"
           type: "js"
-          output: "dist/"
+          output: "dist/bundle.min.js"
           report-summary: "true"
           report-pr-comment: ${{ github.event_name == 'pull_request' }}
           report-annotations: "true"

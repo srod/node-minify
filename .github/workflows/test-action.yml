@@ -8,15 +8,28 @@ on:
     branches: [main, develop, feature/github-action-package]
     paths:
       - "packages/action/**"
+      # Bundled into the action
+      - "packages/benchmark/**"
+      - "packages/core/**"
+      - "packages/utils/**"
+      - "bun.lock"
       - "action.yml"
       - ".github/workflows/test-action.yml"
   pull_request:
     paths:
       - "packages/action/**"
+      - "packages/benchmark/**"
+      - "packages/core/**"
+      - "packages/utils/**"
+      - "bun.lock"
       - "action.yml"
       - ".github/workflows/test-action.yml"
   workflow_dispatch:
 
+# The test jobs copy a user's setup: no checkout of this repository, compressors
+# installed in the workspace, and the action in a folder outside it. With
+# `uses: ./` the action sits inside the workspace and finds the compressors
+# there, which hides lookup bugs that every user would hit.
 jobs:
   build-action:
     name: Build Action
@@ -46,7 +59,10 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: action-dist
-          path: packages/action/dist/
+          path: |
+            action.yml
+            packages/action/package.json
+            packages/action/dist/
           retention-days: 1
 
   test-js-minification:
@@ -54,13 +70,11 @@ jobs:
     runs-on: ubuntu-latest
     needs: build-action
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-
       - name: Download built action
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: action-dist
-          path: packages/action/dist/
+          path: ${{ github.workspace }}/../node-minify-action
 
       - name: Setup Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
@@ -71,14 +85,7 @@ jobs:
         # Compressors contain native dependencies (esbuild binaries, swc binaries, etc.)
         # that cannot be bundled. Users must install the compressor package they need.
         # See packages/action/README.md for documentation.
-        run: |
-          mkdir -p /tmp/compressors && cd /tmp/compressors
-          npm init -y
-          npm install @node-minify/terser @node-minify/esbuild
-          
-          # Create node_modules and copy packages
-          mkdir -p $GITHUB_WORKSPACE/node_modules
-          cp -r /tmp/compressors/node_modules/* $GITHUB_WORKSPACE/node_modules/
+        run: npm init -y && npm install @node-minify/terser @node-minify/esbuild
 
       - name: Create test file
         run: |
@@ -96,10 +103,11 @@ jobs:
 
           helloWorld();
           EOF
+          echo 'console.log("second file");' > test-action/input2.js
 
       - name: Minify with terser
         id: minify-terser
-        uses: ./
+        uses: ./../node-minify-action
         with:
           input: "test-action/input.js"
           output: "test-action/output.min.js"
@@ -139,7 +147,7 @@ jobs:
 
       - name: Minify with esbuild
         id: minify-esbuild
-        uses: ./
+        uses: ./../node-minify-action
         with:
           input: "test-action/input.js"
           output: "test-action/output.esbuild.js"
@@ -150,6 +158,24 @@ jobs:
           output-dir: 'dist'
           ignore: ''
           dry-run: 'false'
+
+      - name: Join the files of a glob input
+        id: minify-glob
+        uses: ./../node-minify-action
+        with:
+          input: "test-action/input*.js"
+          output: "test-action/joined.js"
+          compressor: "terser"
+          benchmark: "true"
+          benchmark-compressors: "terser"
+
+      - name: Verify joined output
+        env:
+          BENCHMARK_WINNER: ${{ steps.minify-glob.outputs.benchmark-winner }}
+        run: |
+          grep -q "Hello, World!" test-action/joined.js
+          grep -q "second file" test-action/joined.js
+          test "$BENCHMARK_WINNER" = "terser"
 
       - name: Compare results
         env:
@@ -170,13 +196,11 @@ jobs:
     runs-on: ubuntu-latest
     needs: build-action
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-
       - name: Download built action
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: action-dist
-          path: packages/action/dist/
+          path: ${{ github.workspace }}/../node-minify-action
 
       - name: Setup Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
@@ -186,14 +210,7 @@ jobs:
       - name: Install compressor packages
         # Compressors contain native dependencies that cannot be bundled.
         # See packages/action/README.md for documentation.
-        run: |
-          mkdir -p /tmp/compressors && cd /tmp/compressors
-          npm init -y
-          npm install @node-minify/lightningcss
-          
-          # Create node_modules and copy packages
-          mkdir -p $GITHUB_WORKSPACE/node_modules
-          cp -r /tmp/compressors/node_modules/* $GITHUB_WORKSPACE/node_modules/
+        run: npm init -y && npm install @node-minify/lightningcss
 
       - name: Create test CSS file
         run: |
@@ -224,7 +241,7 @@ jobs:
 
       - name: Minify CSS with lightningcss
         id: minify-css
-        uses: ./
+        uses: ./../node-minify-action
         with:
           input: "test-action/input.css"
           output: "test-action/output.min.css"
@@ -254,13 +271,11 @@ jobs:
     runs-on: ubuntu-latest
     needs: build-action
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-
       - name: Download built action
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: action-dist
-          path: packages/action/dist/
+          path: ${{ github.workspace }}/../node-minify-action
 
       - name: Setup Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
@@ -268,12 +283,7 @@ jobs:
           node-version: "24"
 
       - name: Install compressors
-        run: |
-          mkdir -p /tmp/compressors && cd /tmp/compressors
-          npm init -y
-          npm install @node-minify/terser @node-minify/lightningcss
-          mkdir -p $GITHUB_WORKSPACE/node_modules
-          cp -r /tmp/compressors/node_modules/* $GITHUB_WORKSPACE/node_modules/
+        run: npm init -y && npm install @node-minify/terser @node-minify/lightningcss
 
       - name: Create test files
         run: |
@@ -291,7 +301,7 @@ jobs:
           EOF
 
       - name: Run auto mode
-        uses: ./
+        uses: ./../node-minify-action
         with:
           auto: "true"
           output-dir: "dist"
@@ -308,13 +318,11 @@ jobs:
     runs-on: ubuntu-latest
     needs: build-action
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-
       - name: Download built action
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: action-dist
-          path: packages/action/dist/
+          path: ${{ github.workspace }}/../node-minify-action
 
       - name: Setup Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
@@ -322,12 +330,7 @@ jobs:
           node-version: "24"
 
       - name: Install compressor
-        run: |
-          mkdir -p /tmp/compressors && cd /tmp/compressors
-          npm init -y
-          npm install @node-minify/terser
-          mkdir -p $GITHUB_WORKSPACE/node_modules
-          cp -r /tmp/compressors/node_modules/* $GITHUB_WORKSPACE/node_modules/
+        run: npm init -y && npm install @node-minify/terser
 
       - name: Create test file
         run: |
@@ -337,7 +340,7 @@ jobs:
           EOF
 
       - name: Run dry-run mode
-        uses: ./
+        uses: ./../node-minify-action
         with:
           auto: "true"
           dry-run: "true"
@@ -353,13 +356,11 @@ jobs:
     runs-on: ubuntu-latest
     needs: build-action
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-
       - name: Download built action
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: action-dist
-          path: packages/action/dist/
+          path: ${{ github.workspace }}/../node-minify-action
 
       - name: Setup Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
@@ -367,12 +368,7 @@ jobs:
           node-version: "24"
 
       - name: Install compressor
-        run: |
-          mkdir -p /tmp/compressors && cd /tmp/compressors
-          npm init -y
-          npm install @node-minify/terser
-          mkdir -p $GITHUB_WORKSPACE/node_modules
-          cp -r /tmp/compressors/node_modules/* $GITHUB_WORKSPACE/node_modules/
+        run: npm init -y && npm install @node-minify/terser
 
       - name: Create files in custom directory
         run: |
@@ -382,7 +378,7 @@ jobs:
           EOF
 
       - name: Run with custom patterns
-        uses: ./
+        uses: ./../node-minify-action
         with:
           auto: "true"
           patterns: "custom/**/*.js"
