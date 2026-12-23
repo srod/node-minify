@@ -83,7 +83,7 @@ jobs:
         # Compressors contain native dependencies (esbuild binaries, swc binaries, etc.)
         # that cannot be bundled. Users must install the compressor package they need.
         # See packages/action/README.md for documentation.
-        run: npm install @node-minify/terser @node-minify/esbuild
+        run: npm init -y && npm install @node-minify/terser @node-minify/esbuild
 
       - name: Create test file
         run: |
@@ -189,7 +189,7 @@ jobs:
       - name: Install compressor packages
         # Compressors contain native dependencies that cannot be bundled.
         # See packages/action/README.md for documentation.
-        run: npm install @node-minify/lightningcss
+        run: npm init -y && npm install @node-minify/lightningcss
 
       - name: Create test CSS file
         run: |
@@ -262,7 +262,7 @@ jobs:
           node-version: "24"
 
       - name: Install compressors
-        run: npm install @node-minify/terser @node-minify/lightningcss
+        run: npm init -y && npm install @node-minify/terser @node-minify/lightningcss
 
       - name: Create test files
         run: |
@@ -309,7 +309,7 @@ jobs:
           node-version: "24"
 
       - name: Install compressor
-        run: npm install @node-minify/terser
+        run: npm init -y && npm install @node-minify/terser
 
       - name: Create test file
         run: |
@@ -347,7 +347,7 @@ jobs:
           node-version: "24"
 
       - name: Install compressor
-        run: npm install @node-minify/terser
+        run: npm init -y && npm install @node-minify/terser
 
       - name: Create files in custom directory
         run: |
