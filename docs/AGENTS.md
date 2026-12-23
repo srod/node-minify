@@ -1,43 +1,44 @@
 # docs/AGENTS.md
 
-Astro documentation site for node-minify. **Separate from main monorepo build.**
+Astro + Starlight documentation site for node-minify. **Separate from main monorepo build.**
 
 ## Commands
+
 ```bash
-bun run dev      # Local dev server at localhost:4321
+bun run dev      # Local dev server at localhost:4321 (search needs a build)
 bun run build    # Production build to ./dist/
-bun run preview  # Preview production build
+bun run preview  # Build, then serve with the headers from public/_headers
 ```
 
 ## Structure
+
 ```
 docs/
-├── src/
-│   ├── content/docs/   # Markdown content (compressors/, guides/)
-│   ├── components/     # Astro/React components
-│   ├── layouts/        # Page layouts
-│   └── styles/         # CSS (theme.css)
-├── public/             # Static assets, JS utilities
-└── astro.config.mjs    # Astro configuration
+├── astro.config.ts     # Starlight configuration
+├── benchmark/          # Measures the published packages (own lockfile, not in the workspace)
+├── public/             # Static assets and _headers
+└── src/
+    ├── content/docs/   # Markdown pages (compressors/, guides/)
+    ├── pages/index.astro   # Home page: Race + CompareTable
+    ├── components/     # Home page parts and Starlight overrides (Head, PageTitle, SiteTitle)
+    ├── utils/          # Compressor list, benchmark numbers, sidebar
+    ├── data/benchmark.json # Written by benchmark/run.ts, never by hand
+    └── styles/theme.css
 ```
 
 ## Content
-- **Add page**: Create `.md` in `src/content/docs/{section}/`
-- **Sidebar**: Edit `src/consts.ts` → `SIDEBAR` object
-- **Frontmatter**: `title`, `description`, `layout` (optional)
+
+- **Add page**: Create `.md` in `src/content/docs/{section}/` with `title` and `description`, then add it to `src/utils/sidebar.ts`
+- **Add compressor**: Add its page in `compressors/` and its name to `FILE_TYPES` in `src/utils/compressors.ts`. The build fails if a compressor from the registry is missing there or has no page. To show its numbers, add it to `benchmark/run.ts`
+- **Status, v12 replacement, package and export names**: Read from `COMPRESSOR_REGISTRY` in `packages/utils/src/compressor-registry.ts`. Don't repeat them in `src/utils/`
+- **Sizes and times**: Follow `benchmark/README.md` after a release
 
 ## Code Style
-- **Components**: `.astro` for static, `.tsx` for interactive
+
+- **Components**: `.astro` files with plain `<script>` for behavior. No UI framework
 - **Biome overrides**: Relaxed rules for `.astro` files (unused imports allowed)
-- **CSS**: Use variables from `src/styles/theme.css`
+- **CSS**: Use the variables from `src/styles/theme.css`, and check both themes
 
 ## Deploy
-Cloudflare Pages auto-deploys on push to `main`/`develop`. Headers in `public/_headers`.
 
-## Key Files
-| File | Purpose |
-|------|---------|
-| `src/consts.ts` | Site config, sidebar navigation |
-| `public/make-scrollable-code-focusable.js` | A11y for code blocks |
-| `public/copy-code.js` | Copy button for code blocks |
-| `public/_headers` | CSP, HSTS security headers |
+Cloudflare Pages auto-deploys on push to `main`/`develop`. Headers in `public/_headers`. Search needs `'wasm-unsafe-eval'` in the CSP.

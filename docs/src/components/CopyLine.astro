@@ -1,0 +1,67 @@
+---
+interface Props {
+    text: string;
+}
+const { text } = Astro.props;
+---
+
+<div class="copy-line">
+  <code>{text}</code>
+  <button type="button" data-copy={text}><span aria-live="polite">Copy</span><span class="sr-only"> command</span></button>
+</div>
+
+<style>
+  .copy-line {
+    display: flex;
+    align-items: stretch;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--code-bg);
+  }
+
+  code {
+    flex: 1;
+    min-width: 0;
+    padding: 0.625rem 0.875rem;
+    overflow-wrap: anywhere;
+    font-family: var(--__sl-font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--sl-color-white);
+  }
+
+  button {
+    flex: none;
+    min-width: 5rem;
+    border: 0;
+    border-inline-start: 1px solid var(--line);
+    background: none;
+    color: var(--sl-color-gray-2);
+    font: inherit;
+    font-size: 0.8125rem;
+    cursor: pointer;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    button:hover {
+      color: var(--sl-color-white);
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener("click", async (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLElement>("[data-copy]");
+    if (!button) return;
+    const label = button.querySelector("[aria-live]")!;
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy ?? "");
+      label.textContent = "Copied";
+    } catch {
+      label.textContent = "Not copied";
+    }
+    setTimeout(() => {
+      label.textContent = "Copy";
+    }, 1500);
+  });
+</script>

@@ -1,0 +1,509 @@
+---
+import { Code } from "@astrojs/starlight/components";
+import {
+    BENCHMARKS,
+    formatSize,
+    formatTime,
+    METHOD,
+    sizeNote,
+    timeNote,
+} from "../utils/benchmark.ts";
+import {
+    docsUrl,
+    installCommand,
+    statusLabel,
+    usageExample,
+} from "../utils/compressors.ts";
+import CopyLine from "./CopyLine.astro";
+---
+
+<section class="compare" aria-labelledby="compare">
+  <h2 id="compare">Compare compressors</h2>
+  <div class="tools">
+    <div class="types" role="group" aria-label="File type">
+      <button type="button" data-type="all" aria-pressed="true">All types</button>
+      {
+        BENCHMARKS.map((set) => (
+          <button type="button" data-type={set.type} aria-pressed="false">
+            {set.label}
+          </button>
+        ))
+      }
+    </div>
+    <label><input type="checkbox" id="legacy" /> Show legacy</label>
+  </div>
+
+  <table class="sheet main">
+    <thead>
+      <tr>
+        <th scope="col" data-column="name"><button type="button">Compressor</button></th>
+        <th scope="col" class="wide status">Status</th>
+        <th scope="col" class="wide" data-column="bytes"><button type="button">Minified</button></th>
+        <th scope="col" data-column="gzip" aria-sort="ascending"><button type="button">After gzip</button></th>
+        <th scope="col" data-column="ms"><button type="button">Time</button></th>
+      </tr>
+    </thead>
+    {
+      BENCHMARKS.map((set) => (
+        <tbody data-set={set.type}>
+          <tr class="group">
+            <th colspan="5" scope="rowgroup">
+              <b>{set.label}</b> {set.fileVersions}, {formatSize(set.before)} before
+            </th>
+          </tr>
+          {set.rows.map((row) => {
+            const { compressor } = row;
+            const id = `${set.type}-${compressor.slug}`;
+            const legacy = compressor.status === "legacy" ? "" : undefined;
+            const isRanked = set.rows.length > 1;
+            return (
+              <>
+                <tr class="item" data-id={id} data-legacy={legacy} data-name={compressor.label.toLowerCase()} data-bytes={row.bytes} data-gzip={row.gzip} data-ms={row.ms}>
+                  <th scope="row">
+                    <button type="button" aria-expanded="false" aria-controls={id}>
+                      <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                        <path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                      {compressor.label}
+                    </button>
+                  </th>
+                  <td class="wide status">{statusLabel(compressor)}</td>
+                  <td class="wide">{formatSize(row.bytes)}</td>
+                  <td data-best={isRanked && row.overSmallest === 0 ? "" : undefined}>
+                    {formatSize(row.gzip)}
+                    <span class="note">{isRanked && sizeNote(row)}</span>
+                  </td>
+                  <td data-best={isRanked && row.overFastest === 1 ? "" : undefined}>
+                    {formatTime(row.ms)}
+                    <span class="note">{isRanked && timeNote(row)}</span>
+                  </td>
+                </tr>
+                <tr class="detail" id={id} hidden data-legacy={legacy}>
+                  <td colspan="5">
+                    <div class="columns">
+                      <div>
+                        {compressor.replacement && <p class="warning">Removed in v12. Use {compressor.replacement} instead.</p>}
+                        <table class="files">
+                          <thead>
+                            <tr>
+                              <th scope="col">File</th>
+                              <th scope="col">Before</th>
+                              <th scope="col">Minified</th>
+                              <th scope="col">Gzip</th>
+                              <th scope="col">Time</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {row.files.map((file) => (
+                              <tr>
+                                <th scope="row">{file.label}</th>
+                                <td>{formatSize(file.before)}</td>
+                                <td>{formatSize(file.bytes)}</td>
+                                <td>{formatSize(file.gzip)}</td>
+                                <td>{formatTime(file.ms)}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                        <a href={docsUrl(compressor)}>Read the {compressor.label} docs</a>
+                      </div>
+                      <div>
+                        <CopyLine text={installCommand(compressor)} />
+                        <Code lang="js" code={usageExample(compressor, set.type)} />
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </>
+            );
+          })}
+        </tbody>
+      ))
+    }
+  </table>
+
+  <footer>
+    <p>
+      {METHOD} Each output was run or parsed to check that it still works. Size gaps under 1% rarely matter. <a href="/benchmark/">Run the benchmark on your own files</a>.
+    </p>
+    <p>Not writing a build script? Use the <a href="/cli/">CLI</a> or the <a href="/github-action/">GitHub Action</a>.</p>
+  </footer>
+</section>
+
+<style>
+  .compare {
+    padding-block: clamp(2.5rem, 5vw, 3.5rem) 1rem;
+  }
+
+  h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.625rem, 3vw, 2.125rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--sl-color-white);
+  }
+
+  a {
+    color: var(--sl-color-text-accent);
+    text-underline-offset: 3px;
+  }
+
+  button {
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .types {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+  }
+
+  .types button {
+    min-height: 2.5rem;
+    padding: 0;
+    border-bottom: 2px solid transparent;
+    color: var(--sl-color-gray-3);
+  }
+
+  .types button[aria-pressed="true"] {
+    border-color: var(--sl-color-text-accent);
+    color: var(--sl-color-white);
+    font-weight: 600;
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    cursor: pointer;
+  }
+
+  input {
+    accent-color: var(--sl-color-accent);
+  }
+
+  .main {
+    margin-top: 0.5rem;
+  }
+
+  /* Column headings: sort buttons that stay in view */
+  .main > thead th {
+    position: sticky;
+    top: var(--sl-nav-height);
+    z-index: 1;
+    padding: 0;
+    background: var(--sl-color-bg);
+    box-shadow: inset 0 -1px var(--sl-color-gray-4);
+    font-size: 0.875rem;
+  }
+
+  .main > thead .status {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .main > thead button {
+    width: 100%;
+    min-height: 2.5rem;
+    padding: 0 0.75rem;
+    color: var(--sl-color-gray-2);
+    text-align: inherit;
+  }
+
+  .main > thead button::after {
+    content: "";
+    display: inline-block;
+    margin-inline-start: 0.375rem;
+    border-inline: 4px solid transparent;
+    border-bottom: 5px solid currentColor;
+    vertical-align: middle;
+    opacity: 0;
+  }
+
+  .main > thead [aria-sort] button {
+    color: var(--sl-color-white);
+    font-weight: 600;
+  }
+
+  .main > thead [aria-sort] button::after {
+    opacity: 1;
+  }
+
+  .main > thead [aria-sort="descending"] button::after {
+    transform: rotate(180deg);
+  }
+
+  .main .status {
+    text-align: start;
+    color: var(--sl-color-gray-3);
+  }
+
+  .group th {
+    padding-top: 1.75rem;
+    white-space: normal;
+    font-size: 0.875rem;
+    color: var(--sl-color-gray-3);
+  }
+
+  .group b {
+    margin-inline-end: 0.5rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+
+  /* One compressor, with a row under it that opens */
+  .item {
+    border-top: 1px solid var(--line);
+  }
+
+  .main .item th {
+    padding: 0;
+  }
+
+  .item button {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    width: 100%;
+    min-height: 2.625rem;
+    padding: 0 0.75rem;
+    color: var(--sl-color-white);
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: start;
+  }
+
+  .item svg {
+    flex: none;
+    color: var(--sl-color-gray-3);
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .item [aria-expanded="true"] svg {
+    transform: rotate(90deg);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .item:hover {
+      background: var(--sl-color-gray-7);
+    }
+
+    .types button:hover,
+    .main > thead button:hover {
+      color: var(--sl-color-white);
+    }
+  }
+
+  .main .detail > td {
+    padding: 0.75rem 0.75rem 1.5rem 2.125rem;
+    white-space: normal;
+    text-align: start;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .columns > div > :global(* + *) {
+    margin-top: 0.875rem;
+  }
+
+  .columns a {
+    display: inline-block;
+  }
+
+  .files {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  .main .files :is(th, td) {
+    padding: 0.3125rem 0.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .main .files :is(th, td):first-child {
+    padding-inline-start: 0;
+    white-space: normal;
+  }
+
+  .files thead th {
+    color: var(--sl-color-gray-3);
+  }
+
+  .warning {
+    font-weight: 600;
+    color: var(--sl-color-text-accent);
+  }
+
+  .compare:not(.show-legacy) [data-legacy] {
+    display: none;
+  }
+
+  footer {
+    max-width: 46rem;
+    margin-top: 2.5rem;
+    font-size: 0.9375rem;
+    color: var(--sl-color-gray-3);
+  }
+
+  footer p + p {
+    margin-top: 0.5rem;
+  }
+
+  @media (max-width: 50rem) {
+    .columns {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+
+    .main .detail > td {
+      padding-inline: 0.5rem;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .wide {
+      display: none;
+    }
+
+    .item button {
+      padding-inline: 0.25rem;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .files :is(th, td):nth-child(2) {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .item svg {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // The filter, sort order and open row live in the URL, so a view can be shared.
+  const root = document.querySelector<HTMLElement>(".compare")!;
+  const legacy = root.querySelector<HTMLInputElement>("#legacy")!;
+  const DEFAULTS = { type: "all", sort: "gzip", dir: "ascending", open: "", legacy: "" };
+  const state = { ...DEFAULTS };
+
+  function readUrl() {
+    Object.assign(state, DEFAULTS);
+    const params = new URLSearchParams(location.search);
+    const pick = (key: keyof typeof DEFAULTS, attribute: string) => {
+      const value = params.get(key);
+      const isKnown = value !== null && [...root.querySelectorAll(`[${attribute}]`)].some((el) => el.getAttribute(attribute) === value);
+      if (isKnown) state[key] = value;
+    };
+    pick("type", "data-type");
+    pick("sort", "data-column");
+    pick("open", "data-id");
+    if (params.get("dir") === "descending") state.dir = "descending";
+    if (params.has("legacy")) state.legacy = "1";
+    legacy.checked = state.legacy === "1";
+  }
+
+  function writeUrl() {
+    const url = new URL(location.href);
+    for (const [key, value] of Object.entries(state)) {
+      if (value === DEFAULTS[key as keyof typeof DEFAULTS]) url.searchParams.delete(key);
+      else url.searchParams.set(key, value);
+    }
+    history.replaceState(null, "", url);
+  }
+
+  function render() {
+    root.classList.toggle("show-legacy", state.legacy === "1");
+    for (const button of root.querySelectorAll<HTMLElement>("[data-type]")) button.setAttribute("aria-pressed", String(button.dataset.type === state.type));
+    for (const heading of root.querySelectorAll<HTMLElement>("[data-column]")) {
+      if (heading.dataset.column === state.sort) heading.setAttribute("aria-sort", state.dir);
+      else heading.removeAttribute("aria-sort");
+    }
+    const direction = state.dir === "ascending" ? 1 : -1;
+    for (const body of root.querySelectorAll<HTMLElement>("[data-set]")) {
+      body.hidden = state.type !== "all" && body.dataset.set !== state.type;
+      const items = [...body.querySelectorAll<HTMLElement>(".item")].sort((a, b) => {
+        const [x, y] = [a.dataset[state.sort]!, b.dataset[state.sort]!];
+        return direction * (state.sort === "name" ? x.localeCompare(y) : Number(x) - Number(y));
+      });
+      for (const item of items) {
+        const isOpen = item.dataset.id === state.open;
+        const detail = document.getElementById(item.dataset.id!)!;
+        detail.hidden = !isOpen;
+        item.querySelector("button")!.setAttribute("aria-expanded", String(isOpen));
+        body.append(item, detail);
+      }
+    }
+  }
+
+  /** Rows glide to their new place, from wherever they are now, so one can be followed through a sort. */
+  function renderWithGlide() {
+    const rows = [...root.querySelectorAll<HTMLElement>(".item, .detail")].filter((row) => row.offsetParent);
+    const before = rows.map((row) => row.getBoundingClientRect().top);
+    for (const row of rows) for (const animation of row.getAnimations()) animation.cancel();
+    render();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    rows.forEach((row, i) => {
+      const distance = before[i] - row.getBoundingClientRect().top;
+      if (distance === 0) return;
+      row.animate([{ transform: `translateY(${distance}px)` }, { transform: "none" }], { duration: 320, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
+    });
+  }
+
+  root.addEventListener("click", (event) => {
+    const button = (event.target as HTMLElement).closest("button");
+    const column = button?.closest<HTMLElement>("[data-column]")?.dataset.column;
+    const item = button?.closest<HTMLElement>(".item")?.dataset.id;
+    if (!button) return;
+    if (button.dataset.type) {
+      state.type = button.dataset.type;
+      render();
+    } else if (column) {
+      state.dir = column === state.sort && state.dir === "ascending" ? "descending" : "ascending";
+      state.sort = column;
+      renderWithGlide();
+    } else if (item) {
+      state.open = state.open === item ? "" : item;
+      render();
+    } else {
+      return;
+    }
+    writeUrl();
+    // Moving a row in the page drops focus from the button inside it.
+    button.focus({ preventScroll: true });
+  });
+  legacy.addEventListener("change", () => {
+    state.legacy = legacy.checked ? "1" : "";
+    render();
+    writeUrl();
+  });
+
+  function showUrl() {
+    readUrl();
+    render();
+  }
+  addEventListener("popstate", showUrl);
+  showUrl();
+</script>

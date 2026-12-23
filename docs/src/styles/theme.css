@@ -1,158 +1,187 @@
 :root {
-    --font: "Source Sans Pro", "Source Sans Pro override", sans-serif;
-    --font-body: var(--font);
-    --font-mono: Menlo, Monaco, Consolas, "Courier New", monospace;
-    /* --font-fallback: -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif,
-    Apple Color Emoji, Segoe UI Emoji;
-  --font-body: system-ui, var(--font-fallback);
-  --font-mono: 'IBM Plex Mono', Consolas, 'Andale Mono WT', 'Andale Mono', 'Lucida Console',
-    'Lucida Sans Typewriter', 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Liberation Mono',
-    'Nimbus Mono L', Monaco, 'Courier New', Courier, monospace; */
+    --sl-font: "IBM Plex Sans Variable";
+    --sl-font-mono: "IBM Plex Mono";
+    --font-heading: "Schibsted Grotesk Variable", var(--__sl-font);
+    --sl-content-width: 45rem;
+    --sl-sidebar-width: 14.5rem;
+    --sl-line-height: 1.6;
+    --sl-text-h1: 1.875rem;
+    --sl-text-h2: 1.375rem;
+    --sl-text-h3: 1.125rem;
+    --sl-text-h4: 1rem;
 
-    /*
-   * Variables with --color-base prefix define
-   * the hue, and saturation values to be used for
-   * hsla colors.
-   *
-   * ex:
-   *
-   * --color-base-{color}: {hue}, {saturation};
-   *
-   */
+    --sl-color-white: #f3f5fb;
+    --sl-color-gray-1: #dfe3ee;
+    --sl-color-gray-2: #b9c0d1;
+    --sl-color-gray-3: #929bb0;
+    --sl-color-gray-4: #5d667c;
+    --sl-color-gray-5: #363d50;
+    --sl-color-gray-6: #242a3a;
+    --sl-color-gray-7: #1e2331;
+    --sl-color-black: #171b27;
+    --sl-color-accent-low: #232f68;
+    --sl-color-accent: #4c68f5;
+    --sl-color-accent-high: #aab8ff;
+    --sl-color-bg-nav: #1b202d;
+    --sl-color-bg-sidebar: #1b202d;
 
-    --color-base-white: 0, 0%;
-    --color-base-black: 240, 100%;
-    --color-base-gray: 215, 14%;
-    --color-base-blue: 212, 100%;
-    --color-base-blue-dark: 212, 72%;
-    --color-base-green: 158, 79%;
-    --color-base-orange: 22, 100%;
-    --color-base-purple: 269, 79%;
-    --color-base-red: 351, 100%;
-    --color-base-yellow: 41, 100%;
-
-    /*
-   * Color palettes are made using --color-base
-   * variables, along with a lightness value to
-   * define different variants.
-   *
-   */
-
-    --color-gray-5: var(--color-base-gray), 5%;
-    --color-gray-10: var(--color-base-gray), 10%;
-    --color-gray-20: var(--color-base-gray), 20%;
-    --color-gray-30: var(--color-base-gray), 30%;
-    --color-gray-40: var(--color-base-gray), 40%;
-    --color-gray-50: var(--color-base-gray), 50%;
-    --color-gray-60: var(--color-base-gray), 60%;
-    --color-gray-70: var(--color-base-gray), 70%;
-    --color-gray-80: var(--color-base-gray), 80%;
-    --color-gray-90: var(--color-base-gray), 90%;
-    --color-gray-95: var(--color-base-gray), 95%;
-
-    --color-blue: var(--color-base-blue), 61%;
-    --color-blue-dark: var(--color-base-blue-dark), 39%;
-    --color-green: var(--color-base-green), 42%;
-    --color-orange: var(--color-base-orange), 50%;
-    --color-purple: var(--color-base-purple), 54%;
-    --color-red: var(--color-base-red), 54%;
-    --color-yellow: var(--color-base-yellow), 59%;
+    --line: #2f3648;
+    --code-bg: #1d2230;
+    /* Best value in a table */
+    --best-bg: var(--sl-color-accent-low);
+    --best-text: #cdd6ff;
+    /* Home page race, and the solid button */
+    --race-track: #262d3f;
+    --race-bar: #3b4878;
+    --solid: #3f5ae0;
 }
 
-:root {
-    color-scheme: light;
-    --theme-accent: hsla(var(--color-blue), 1);
-    --theme-text-accent: hsla(var(--color-blue), 1);
-    --theme-accent-opacity: 0.15;
-    --theme-divider: hsla(var(--color-gray-95), 1);
-    --theme-text: hsla(var(--color-gray-10), 1);
-    --theme-text-light: hsla(var(--color-gray-40), 1);
-    /* @@@: not used anywhere */
-    --theme-text-lighter: hsla(var(--color-gray-80), 1);
-    --theme-bg: hsla(var(--color-base-white), 100%, 1);
-    --theme-bg-hover: hsla(var(--color-gray-95), 1);
-    --theme-bg-offset: hsla(var(--color-gray-90), 1);
-    --theme-bg-accent: hsla(var(--color-blue), var(--theme-accent-opacity));
-    --theme-code-inline-bg: hsla(var(--color-gray-95), 1);
-    --theme-code-inline-text: var(--theme-text);
-    --theme-code-bg: hsla(217, 19%, 27%, 1);
-    --theme-code-text: hsla(var(--color-gray-95), 1);
-    --theme-navbar-bg: hsla(var(--color-base-white), 100%, 1);
-    --theme-navbar-height: 6rem;
-    --theme-selection-color: hsla(var(--color-blue), 1);
-    --theme-selection-bg: hsla(var(--color-blue), var(--theme-accent-opacity));
+:root[data-theme="light"] {
+    --sl-color-white: #12172a;
+    --sl-color-gray-1: #232941;
+    --sl-color-gray-2: #3b435c;
+    --sl-color-gray-3: #5a637c;
+    --sl-color-gray-4: #868ea5;
+    --sl-color-gray-5: #c6ccdb;
+    --sl-color-gray-6: #e6e9f1;
+    --sl-color-gray-7: #f4f6fa;
+    --sl-color-black: #ffffff;
+    --sl-color-accent-low: #e3e8ff;
+    --sl-color-accent: #2443d8;
+    --sl-color-accent-high: #1a329f;
+    --sl-color-bg-nav: #f4f6fa;
+    --sl-color-bg-sidebar: #f4f6fa;
+
+    --line: #d9deea;
+    --code-bg: #f7f8fc;
+    --best-text: var(--sl-color-accent-high);
+    --race-track: #e4e8f2;
+    --race-bar: #c3cef5;
+    --solid: #2443d8;
 }
 
-body {
-    background: var(--theme-bg);
-    color: var(--theme-text);
+@media (min-width: 50em) {
+    :root {
+        --sl-nav-height: 3.5rem;
+        --sl-text-h1: 2.25rem;
+        --sl-text-h2: 1.4375rem;
+        --sl-text-h3: 1.1875rem;
+        --sl-text-h4: 1rem;
+    }
 }
 
-:root.theme-dark {
-    color-scheme: dark;
-    --theme-accent-opacity: 0.15;
-    --theme-accent: hsla(var(--color-blue), 1);
-    --theme-text-accent: hsla(var(--color-blue), 1);
-    --theme-divider: hsla(var(--color-gray-10), 1);
-    --theme-text: hsla(var(--color-gray-90), 1);
-    --theme-text-light: hsla(var(--color-gray-80), 1);
-
-    /* @@@: not used anywhere */
-    --theme-text-lighter: hsla(var(--color-gray-40), 1);
-    /* --theme-bg: hsla(215, 28%, 17%, 1); */
-    --theme-bg: hsla(var(--color-gray-10), 1);
-    --theme-bg-hover: hsla(var(--color-gray-40), 1);
-    --theme-bg-offset: hsla(var(--color-gray-5), 1);
-    --theme-code-inline-bg: hsla(var(--color-gray-10), 1);
-    --theme-code-inline-text: hsla(var(--color-base-white), 100%, 1);
-    --theme-code-bg: hsla(var(--color-gray-5), 1);
-    --theme-code-text: hsla(var(--color-base-white), 100%, 1);
-    /* --theme-navbar-bg: hsla(215, 28%, 17%, 1); */
-    --theme-navbar-bg: hsla(var(--color-gray-10), 1);
-    --theme-selection-color: hsla(var(--color-base-white), 100%, 1);
-    --theme-selection-bg: hsla(
-        var(--color-purple),
-        var(--theme-accent-opacity)
-    );
+/* Type */
+h1,
+.sl-markdown-content :is(h2, h3) {
+    font-family: var(--font-heading);
+    text-wrap: balance;
 }
 
-/* Copy Code Button */
-.copy-code-button {
-    position: sticky;
-    float: right;
-    top: 0.5rem;
-    right: 0.5rem;
-    margin-top: -0.5rem; /* Offset for sticky/float behavior */
-    font-size: 0.75rem;
-    padding: 0.25rem 0.5rem;
-    border-radius: 4px;
-    opacity: 0;
-    transition:
-        opacity 0.2s,
-        background-color 0.2s;
-    background-color: var(--theme-bg);
-    border: 1px solid var(--theme-divider);
-    cursor: pointer;
-    z-index: 10;
-    color: var(--theme-text);
+h1 {
+    font-weight: 700;
+    letter-spacing: -0.025em;
 }
 
-pre:hover .copy-code-button,
-.copy-code-button:focus {
-    opacity: 1;
+.sl-markdown-content p {
+    text-wrap: pretty;
 }
 
-.copy-code-button:hover {
-    background-color: var(--theme-bg-hover);
+/* Keep characters such as >= apart in code. */
+code,
+pre,
+kbd {
+    font-variant-ligatures: none;
 }
 
-.copy-code-button.copied {
-    background-color: var(--theme-bg-accent);
-    color: var(--theme-text-accent);
-    border-color: transparent;
+/* Page: no rule between the title and the text */
+.content-panel + .content-panel {
+    border-top: 0;
+    padding-top: 0;
 }
 
-::selection {
-    color: var(--theme-selection-color);
-    background-color: var(--theme-selection-bg);
+.content-panel:first-child {
+    padding-bottom: 1rem;
+}
+
+.sl-markdown-content [align="center"] svg {
+    margin-inline: auto;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Sidebar */
+.sidebar-content {
+    gap: 0.5rem;
+}
+
+.sidebar-content :is(a, summary) {
+    padding-block: 0.1875rem;
+}
+
+.sidebar-content .large {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.sidebar-content a[aria-current="page"] {
+    background: var(--best-bg);
+    color: var(--best-text);
+}
+
+.right-sidebar-panel h2 {
+    font-size: 0.875rem;
+}
+
+/* Benchmark tables: the home page and every compressor page */
+.sheet {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.sheet :is(th, td) {
+    padding: 0.5rem 0.75rem;
+    text-align: end;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.sheet :is(th, td):first-child {
+    text-align: start;
+}
+
+.sheet .note {
+    display: inline-block;
+    min-width: 3.5rem;
+    margin-inline-start: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--sl-color-gray-3);
+}
+
+.sheet [data-best] {
+    background: var(--best-bg);
+    color: var(--best-text);
+    font-weight: 600;
+}
+
+.sheet [data-best] .note {
+    color: inherit;
+    font-weight: 400;
+}
+
+@media (max-width: 40rem) {
+    .sheet :is(th, td) {
+        padding-inline: 0.5rem;
+    }
+
+    .sheet tbody th {
+        white-space: normal;
+    }
+
+    .sheet .note {
+        display: block;
+        min-width: 0;
+        margin: 0;
+    }
 }

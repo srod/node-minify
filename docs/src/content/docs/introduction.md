@@ -7,8 +7,7 @@ description: 'Documentation for node-minify'
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 347.9 79.42" width="348" height="80">
   <defs>
     <style>
-      .cls-1 {fill: #000;}
-      :root.theme-dark .cls-1{fill: #fff;}
+      .cls-1 {fill: currentColor;}
     </style>
   </defs>
   <path class="cls-1" d="M6.91,25.34h1.87l.29,5.47h.14c1.82-1.82,3.67-3.34,5.54-4.54,1.87-1.2,4.01-1.8,6.41-1.8,3.55,0,6.17,1.06,7.85,3.17,1.68,2.11,2.52,5.42,2.52,9.94v22.18h-2.16v-21.89c0-3.84-.65-6.7-1.94-8.57s-3.43-2.81-6.41-2.81c-2.16,0-4.14,.58-5.94,1.73-1.8,1.15-3.8,2.88-6.01,5.18v26.35h-2.16V25.34Z"/>

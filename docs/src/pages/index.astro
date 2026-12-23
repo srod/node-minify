@@ -1,5 +1,117 @@
-<script is:inline>
-  // Redirect your homepage to the first page of documentation.
-  // If you have a landing page, remove this script and add it here!
-  window.location.pathname = `/introduction`;
-</script>
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import CompareTable from "../components/CompareTable.astro";
+import Race from "../components/Race.astro";
+import { CURRENT_COUNT } from "../utils/compressors.ts";
+
+const title = `${CURRENT_COUNT} compressors, one function`;
+---
+
+<StarlightPage
+  frontmatter={{
+    title,
+    description: "Minify JavaScript, CSS, HTML, JSON and images with one Node.js function. Compare every compressor by size and speed on real files.",
+    tableOfContents: false,
+    pagefind: false,
+    prev: false,
+    next: false,
+  }}
+>
+  <div class="home not-content">
+    <div class="hero">
+      <div class="inner">
+        <h1 id="_top">{title}</h1>
+        <div class="intro">
+          <p>node-minify runs them all with the same few lines of code, so you can choose by the numbers and change your mind later.</p>
+          <a href="/getting-started/">Get started</a>
+        </div>
+        <Race />
+      </div>
+    </div>
+    <div class="inner">
+      <CompareTable />
+    </div>
+  </div>
+</StarlightPage>
+
+<style>
+  .hero {
+    padding-block: clamp(2.25rem, 5vw, 4rem) clamp(2rem, 4vw, 3rem);
+    background: var(--sl-color-bg-nav);
+  }
+
+  .inner {
+    max-width: 73rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2.5rem);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2.25rem, 5.2vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--sl-color-white);
+  }
+
+  .intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    margin-top: 1.25rem;
+  }
+
+  .intro p {
+    max-width: 38rem;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .intro a {
+    padding: 0.75rem 1.375rem;
+    border-radius: 6px;
+    background: var(--solid);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .intro a:active {
+    transform: scale(0.97);
+  }
+</style>
+
+<style is:global>
+  /* The home page is full width: no title panel, page padding, sidebar column or footer. */
+  :root:has(.home) {
+    --sl-content-width: 200rem;
+  }
+
+  :root:has(.home) .content-panel {
+    padding: 0;
+  }
+
+  :root:has(.home) .content-panel:first-child,
+  .sl-markdown-content:has(.home) + footer {
+    display: none;
+  }
+
+  :root:has(.home) header.header {
+    border-bottom-color: transparent;
+  }
+
+  /* Phones keep the sidebar, which is their menu. */
+  @media (min-width: 50rem) {
+    :root:has(.home) {
+      --sl-content-inline-start: 0rem;
+    }
+
+    :root:has(.home) nav.sidebar {
+      display: none;
+    }
+  }
+</style>
