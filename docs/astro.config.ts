@@ -49,8 +49,8 @@ export default defineConfig({
                 }),
             ],
             head: [
-                themeColor("light", "#f4f6fa"),
-                themeColor("dark", "#1b202d"),
+                themeColor("light", "#ffffff"),
+                themeColor("dark", "#0a0a0a"),
             ],
             customCss: [
                 "@fontsource-variable/ibm-plex-sans/wght.css",

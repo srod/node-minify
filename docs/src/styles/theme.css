@@ -10,54 +10,56 @@
     --sl-text-h3: 1.125rem;
     --sl-text-h4: 1rem;
 
-    --sl-color-white: #f3f5fb;
-    --sl-color-gray-1: #dfe3ee;
-    --sl-color-gray-2: #b9c0d1;
-    --sl-color-gray-3: #929bb0;
-    --sl-color-gray-4: #5d667c;
-    --sl-color-gray-5: #363d50;
-    --sl-color-gray-6: #242a3a;
-    --sl-color-gray-7: #1e2331;
-    --sl-color-black: #171b27;
-    --sl-color-accent-low: #232f68;
-    --sl-color-accent: #4c68f5;
-    --sl-color-accent-high: #aab8ff;
-    --sl-color-bg-nav: #1b202d;
-    --sl-color-bg-sidebar: #1b202d;
+    /* Neutral greys. Blue marks only the best result and links in text. */
+    --sl-color-white: #fafafa;
+    --sl-color-gray-1: #e4e4e4;
+    --sl-color-gray-2: #b8b8b8;
+    --sl-color-gray-3: #949494;
+    --sl-color-gray-4: #5e5e5e;
+    --sl-color-gray-5: #333333;
+    --sl-color-gray-6: #1f1f1f;
+    --sl-color-gray-7: #161616;
+    --sl-color-black: #0a0a0a;
+    --sl-color-accent-low: #222222;
+    --sl-color-accent: #d4d4d4;
+    --sl-color-accent-high: #ffffff;
+    --sl-color-bg-nav: var(--sl-color-black);
+    --sl-color-bg-sidebar: var(--sl-color-black);
 
-    --line: #2f3648;
-    --code-bg: #1d2230;
+    --line: #262626;
+    --code-bg: #121212;
+    --link: #a9b8ff;
     /* Best value in a table */
-    --best-bg: var(--sl-color-accent-low);
+    --best-bg: #18204a;
     --best-text: #cdd6ff;
-    /* Home page race, and the solid button */
-    --race-track: #262d3f;
-    --race-bar: #3b4878;
-    --solid: #3f5ae0;
+    /* Home page race */
+    --race-track: #1a1a1a;
+    --race-bar: #4a4a4a;
+    --race-winner: #5b76ff;
 }
 
 :root[data-theme="light"] {
-    --sl-color-white: #12172a;
-    --sl-color-gray-1: #232941;
-    --sl-color-gray-2: #3b435c;
-    --sl-color-gray-3: #5a637c;
-    --sl-color-gray-4: #868ea5;
-    --sl-color-gray-5: #c6ccdb;
-    --sl-color-gray-6: #e6e9f1;
-    --sl-color-gray-7: #f4f6fa;
+    --sl-color-white: #0a0a0a;
+    --sl-color-gray-1: #1f1f1f;
+    --sl-color-gray-2: #3d3d3d;
+    --sl-color-gray-3: #616161;
+    --sl-color-gray-4: #8f8f8f;
+    --sl-color-gray-5: #cfcfcf;
+    --sl-color-gray-6: #ebebeb;
+    --sl-color-gray-7: #f6f6f6;
     --sl-color-black: #ffffff;
-    --sl-color-accent-low: #e3e8ff;
-    --sl-color-accent: #2443d8;
-    --sl-color-accent-high: #1a329f;
-    --sl-color-bg-nav: #f4f6fa;
-    --sl-color-bg-sidebar: #f4f6fa;
+    --sl-color-accent-low: #f0f0f0;
+    --sl-color-accent: #0a0a0a;
+    --sl-color-accent-high: #0a0a0a;
 
-    --line: #d9deea;
-    --code-bg: #f7f8fc;
-    --best-text: var(--sl-color-accent-high);
-    --race-track: #e4e8f2;
-    --race-bar: #c3cef5;
-    --solid: #2443d8;
+    --line: #e4e4e4;
+    --code-bg: #fafafa;
+    --link: #2443d8;
+    --best-bg: #edf1ff;
+    --best-text: #1a329f;
+    --race-track: #f0f0f0;
+    --race-bar: #cbcbcb;
+    --race-winner: #2443d8;
 }
 
 @media (min-width: 50em) {
@@ -103,6 +105,10 @@ h1 {
     text-wrap: pretty;
 }
 
+.sl-markdown-content:not(:has(.home)) {
+    --sl-color-text-accent: var(--link);
+}
+
 /* Keep characters such as >= apart in code. */
 code,
 pre,
@@ -141,8 +147,8 @@ kbd {
 }
 
 .sidebar-content a[aria-current="page"] {
-    background: var(--best-bg);
-    color: var(--best-text);
+    background: var(--sl-color-accent-low);
+    color: var(--sl-color-white);
 }
 
 .right-sidebar-panel h2 {
