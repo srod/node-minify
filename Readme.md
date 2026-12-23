@@ -172,6 +172,35 @@ console.log(min);
 
 [More examples](https://github.com/srod/node-minify/blob/main/examples/server.js)
 
+## GitHub Action
+
+Minify files in a workflow. Install the compressor packages you need at the root of your repository, then run the action:
+
+```yaml
+name: Minify
+on: [push]
+
+jobs:
+  minify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+
+      - run: npm install @node-minify/terser
+
+      - uses: srod/node-minify@v11
+        with:
+          input: "src/app.js"
+          output: "dist/app.min.js"
+          compressor: "terser"
+```
+
+The action writes the sizes to the job summary. It can also find your files by itself, comment on pull requests, compare compressors and fail the job when a file gets bigger. See the [GitHub Action documentation](https://node-minify.2clics.net/github-action) for every option.
+
 ## Documentation
 
 Visit https://node-minify.2clics.net for full documentation.
