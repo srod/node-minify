@@ -9,17 +9,19 @@ on:
     paths:
       - "packages/action/**"
       # Bundled into the action
-      - "packages/benchmark/src/**"
-      - "packages/core/src/**"
-      - "packages/utils/src/**"
+      - "packages/benchmark/**"
+      - "packages/core/**"
+      - "packages/utils/**"
+      - "bun.lock"
       - "action.yml"
       - ".github/workflows/test-action.yml"
   pull_request:
     paths:
       - "packages/action/**"
-      - "packages/benchmark/src/**"
-      - "packages/core/src/**"
-      - "packages/utils/src/**"
+      - "packages/benchmark/**"
+      - "packages/core/**"
+      - "packages/utils/**"
+      - "bun.lock"
       - "action.yml"
       - ".github/workflows/test-action.yml"
   workflow_dispatch:
