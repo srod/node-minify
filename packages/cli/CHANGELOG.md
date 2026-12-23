@@ -1,5 +1,11 @@
 # @node-minify/cli
 
+## 11.1.2
+
+### Patch Changes
+
+- Updated `@node-minify/*` dependencies to 11.1.2.
+
 ## 11.1.1
 
 ### Patch Changes
