@@ -15,13 +15,13 @@ GitHub Action for minifying JavaScript, CSS, and HTML files with detailed report
 
 ### Prerequisites
 
-Compressor packages contain native dependencies that cannot be bundled into the action. You must install the compressor package you want to use before running the action:
+Compressor packages contain native dependencies that cannot be bundled into the action. You must install the compressor package you want to use at the root of your repository before running the action. The compressor packages need Node.js 22 or higher:
 
 ```yaml
 - name: Setup Node.js
-  uses: actions/setup-node@v4
+  uses: actions/setup-node@v6
   with:
-    node-version: "20"
+    node-version: "22"
 
 - name: Install compressor
   run: npm install @node-minify/terser

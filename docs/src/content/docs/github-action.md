@@ -168,7 +168,7 @@ For a project with JavaScript, CSS, and HTML:
     compressor: "terser"
 ```
 
-> **Note:** Compressor packages contain native dependencies that cannot be bundled. You must install the compressor package before running the action.
+> **Note:** Compressor packages contain native dependencies that cannot be bundled. You must install the compressor package at the root of your repository before running the action.
 
 ## Usage Examples
 
