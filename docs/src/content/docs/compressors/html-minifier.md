@@ -10,7 +10,7 @@ description: "html-minifier for node-minify"
 [https://github.com/j9t/html-minifier](https://github.com/j9t/html-minifier)
 
 :::note
-In v10, `html-minifier` was replaced with `html-minifier-next` for security reasons. Since v11.1.1, this package uses `html-minifier` 5, the maintained continuation of `html-minifier-next`. The `htmlMinifier` function is used the same way.
+In v10, `html-minifier` was replaced with `html-minifier-next` for security reasons. Since v11.1.1, this package uses `html-minifier` 5, the maintained continuation of `html-minifier-next`. The `htmlMinifier` function is used the same way, but it requires Node.js 22.13 or later.
 :::
 
 ## Installation

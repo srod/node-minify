@@ -36,4 +36,4 @@ Output changes you may notice:
 - An object passed to `minifyURLs` only reads `site`.
 - `minifyURLs` writes links on the same site root-relative (`/blog/post.html`, not `post.html`).
 
-`html-minifier` 5 declares Node.js >=22.13. This package still declares >=22.0.0.
+This package now requires Node.js >=22.13, the minimum that `html-minifier` 5 supports.
