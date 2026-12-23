@@ -5,6 +5,8 @@
  */
 
 import { existsSync } from "node:fs";
+import { mkdir, mkdtemp, rm, writeFile as writeFileFs } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -460,6 +462,55 @@ describe("Package: utils/compressor-resolver", () => {
                 await expect(
                     resolveCompressor(syntaxErrorPath)
                 ).rejects.toThrow("Could not load local compressor");
+            });
+        });
+
+        describe("packages installed only in the working directory", () => {
+            let workspace: string;
+
+            beforeEach(async () => {
+                workspace = await mkdtemp(path.join(tmpdir(), "nm-workspace-"));
+                const packageDir = path.join(
+                    workspace,
+                    "node_modules/workspace-only-compressor"
+                );
+                await mkdir(packageDir, { recursive: true });
+                await writeFileFs(
+                    path.join(packageDir, "package.json"),
+                    JSON.stringify({
+                        name: "workspace-only-compressor",
+                        type: "module",
+                        exports: { default: "./index.js" },
+                    })
+                );
+                await writeFileFs(
+                    path.join(packageDir, "index.js"),
+                    `export async function compressor() { return { code: "from workspace" }; }`
+                );
+            });
+
+            afterEach(async () => {
+                vi.restoreAllMocks();
+                await rm(workspace, { recursive: true, force: true });
+            });
+
+            test("should resolve them from there", async () => {
+                vi.spyOn(process, "cwd").mockReturnValue(workspace);
+
+                const { compressor, label } = await resolveCompressor(
+                    "workspace-only-compressor"
+                );
+
+                expect(label).toBe("workspace-only-compressor");
+                await expect(
+                    compressor({ settings: { compressor }, content: "" })
+                ).resolves.toEqual({ code: "from workspace" });
+            });
+
+            test("should not find them from another directory", async () => {
+                await expect(
+                    resolveCompressor("workspace-only-compressor")
+                ).rejects.toThrow("Could not resolve compressor");
             });
         });
 
