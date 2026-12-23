@@ -271,7 +271,7 @@ Compare multiple compressors to find the best one for your project:
 
 | Input | Description | Required | Default |
 |-------|-------------|----------|---------|
-| `input` | Files to minify (glob pattern or path) | Yes | - |
+| `input` | File to minify, or a pattern with `*` whose files are joined into `output` | Yes | - |
 | `output` | Output file path (not a directory) | Yes | - |
 | `compressor` | Compressor to use | No | `terser` |
 | `type` | File type: `js` or `css` | No | - |
@@ -397,7 +397,7 @@ The `type` parameter is **required** for:
 
 ### Multiple Files
 
-When `input` is a glob pattern, the action joins every matching file, in the order of their paths, into the one file named by `output`. It does not resolve `import` statements, so use a pattern for plain scripts and CSS, not for ES modules, JSON or images.
+When `input` contains `*`, the action joins every matching file, in the order of their paths, into the one file named by `output`. If `output` matches the pattern too, it is left out. The action does not resolve `import` statements, so use a pattern for plain scripts and CSS, not for ES modules, JSON or images.
 
 To write one minified file per source file, use [zero-config mode](#zero-config-mode) instead.
 

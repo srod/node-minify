@@ -7,7 +7,7 @@ branding:
 
 inputs:
   input:
-    description: "Files to minify (glob pattern or path)"
+    description: "File to minify, or a pattern with * whose files are joined into the output"
     required: false
   output:
     description: "Output file path"
