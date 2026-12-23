@@ -4,10 +4,39 @@
  * MIT Licensed
  */
 
-import { resolve } from "node:path";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { extname, join } from "node:path";
 import { benchmark } from "@node-minify/benchmark";
+import { getContentFromFilesAsync } from "@node-minify/utils";
 import { TYPE_REQUIRED_COMPRESSORS } from "./inputs.ts";
+import { resolveInput } from "./minify.ts";
 import type { ActionInputs, BenchmarkResult } from "./types.ts";
+
+/**
+ * Benchmarks one file, or several files joined into one as `minify` does.
+ *
+ * @param inputPath - Path of the file, or paths of the files to join
+ * @param options - Benchmark options other than the input
+ * @returns The benchmark package's result, with a single entry in `files`
+ */
+async function benchmarkInput(
+    inputPath: string | string[],
+    options: Omit<Parameters<typeof benchmark>[0], "input">
+): ReturnType<typeof benchmark> {
+    if (!Array.isArray(inputPath)) {
+        return benchmark({ ...options, input: inputPath });
+    }
+
+    const tempDir = await mkdtemp(join(tmpdir(), "node-minify-action-"));
+    try {
+        const bundle = join(tempDir, `bundle${extname(inputPath[0] ?? "")}`);
+        await writeFile(bundle, await getContentFromFilesAsync(inputPath));
+        return await benchmark({ ...options, input: bundle });
+    } finally {
+        await rm(tempDir, { recursive: true, force: true });
+    }
+}
 
 /**
  * Run benchmark comparison across multiple compressors.
@@ -25,7 +54,6 @@ export async function runBenchmark(
     if (!input) {
         throw new Error("Input file is required for benchmark mode");
     }
-    const inputPath = resolve(inputs.workingDirectory, input);
 
     // Filter out compressors that require 'type' when type is not provided
     const compressors = inputs.type
@@ -34,8 +62,7 @@ export async function runBenchmark(
               (c) => !TYPE_REQUIRED_COMPRESSORS.some((r) => r === c)
           );
 
-    const result = await benchmark({
-        input: inputPath,
+    const result = await benchmarkInput(resolveInput(inputs), {
         compressors,
         includeGzip: inputs.includeGzip,
         type: inputs.type,
@@ -43,7 +70,6 @@ export async function runBenchmark(
     });
 
     // Convert benchmark package result to action's BenchmarkResult type
-    // The benchmark package returns results per-file, we take the first file
     const fileResult = result.files[0];
     if (!fileResult) {
         throw new Error(
