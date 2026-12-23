@@ -101,6 +101,7 @@ jobs:
 
           helloWorld();
           EOF
+          echo 'console.log("second file");' > test-action/input2.js
 
       - name: Minify with terser
         id: minify-terser
@@ -155,6 +156,20 @@ jobs:
           output-dir: 'dist'
           ignore: ''
           dry-run: 'false'
+
+      - name: Bundle a glob input
+        uses: ./../node-minify-action
+        with:
+          input: "test-action/input*.js"
+          output: "test-action/bundle.js"
+          compressor: "terser"
+          benchmark: "true"
+          benchmark-compressors: "terser"
+
+      - name: Verify bundle
+        run: |
+          grep -q "Hello, World!" test-action/bundle.js
+          grep -q "second file" test-action/bundle.js
 
       - name: Compare results
         env:
