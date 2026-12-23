@@ -1,0 +1,370 @@
+{
+    "date": "2026-12-23",
+    "nodeMinify": "11.1.1",
+    "cpu": "Apple M1 Pro",
+    "node": "26.13.0",
+    "rounds": 7,
+    "provisional": true,
+    "results": [
+        {
+            "type": "js",
+            "label": "jQuery",
+            "version": "3.8.0",
+            "bytes": 288757,
+            "rows": [
+                {
+                    "name": "terser",
+                    "bytes": 87623,
+                    "gzip": 30532,
+                    "ms": 256.57,
+                    "min": 215.64,
+                    "max": 326.71
+                },
+                {
+                    "name": "oxc",
+                    "bytes": 87121,
+                    "gzip": 30322,
+                    "ms": 8.95,
+                    "min": 8.73,
+                    "max": 12.12
+                },
+                {
+                    "name": "swc",
+                    "bytes": 87319,
+                    "gzip": 30406,
+                    "ms": 26.13,
+                    "min": 23.97,
+                    "max": 34.75
+                },
+                {
+                    "name": "esbuild",
+                    "bytes": 88345,
+                    "gzip": 31541,
+                    "ms": 13.4,
+                    "min": 12.08,
+                    "max": 14.44
+                },
+                {
+                    "name": "google-closure-compiler",
+                    "bytes": 90377,
+                    "gzip": 32633,
+                    "ms": 2038,
+                    "min": 1906.61,
+                    "max": 2196.06
+                },
+                {
+                    "name": "uglify-js",
+                    "bytes": 86780,
+                    "gzip": 30480,
+                    "ms": 481.65,
+                    "min": 395.53,
+                    "max": 512.51
+                }
+            ]
+        },
+        {
+            "type": "js",
+            "label": "Vue",
+            "version": "3.5.48",
+            "bytes": 616788,
+            "rows": [
+                {
+                    "name": "terser",
+                    "bytes": 229777,
+                    "gzip": 84478,
+                    "ms": 704.31,
+                    "min": 596.56,
+                    "max": 1022.97
+                },
+                {
+                    "name": "oxc",
+                    "bytes": 225286,
+                    "gzip": 83064,
+                    "ms": 20.48,
+                    "min": 19.65,
+                    "max": 33.53
+                },
+                {
+                    "name": "swc",
+                    "bytes": 225410,
+                    "gzip": 83784,
+                    "ms": 68.69,
+                    "min": 64.02,
+                    "max": 94.4
+                },
+                {
+                    "name": "esbuild",
+                    "bytes": 232150,
+                    "gzip": 87593,
+                    "ms": 28.45,
+                    "min": 26.32,
+                    "max": 48.35
+                },
+                {
+                    "name": "google-closure-compiler",
+                    "bytes": 228510,
+                    "gzip": 88803,
+                    "ms": 3413.7,
+                    "min": 2974.45,
+                    "max": 3653.27
+                },
+                {
+                    "name": "uglify-js",
+                    "bytes": 222374,
+                    "gzip": 84363,
+                    "ms": 1267.07,
+                    "min": 1140.51,
+                    "max": 1810.97
+                }
+            ]
+        },
+        {
+            "type": "js",
+            "label": "D3",
+            "version": "7.9.2",
+            "bytes": 594963,
+            "rows": [
+                {
+                    "name": "terser",
+                    "bytes": 280459,
+                    "gzip": 93315,
+                    "ms": 1106.82,
+                    "min": 891.77,
+                    "max": 1756.56
+                },
+                {
+                    "name": "oxc",
+                    "bytes": 277281,
+                    "gzip": 92028,
+                    "ms": 33.65,
+                    "min": 27.29,
+                    "max": 91.82
+                },
+                {
+                    "name": "swc",
+                    "bytes": 277850,
+                    "gzip": 92664,
+                    "ms": 112.06,
+                    "min": 85.81,
+                    "max": 238.99
+                },
+                {
+                    "name": "esbuild",
+                    "bytes": 283314,
+                    "gzip": 95916,
+                    "ms": 41.93,
+                    "min": 36.03,
+                    "max": 97.48
+                },
+                {
+                    "name": "google-closure-compiler",
+                    "bytes": 283493,
+                    "gzip": 99261,
+                    "ms": 5144.16,
+                    "min": 3773.96,
+                    "max": 9663.87
+                },
+                {
+                    "name": "uglify-js",
+                    "bytes": 276151,
+                    "gzip": 92263,
+                    "ms": 1900.37,
+                    "min": 1645.47,
+                    "max": 4869.72
+                }
+            ]
+        },
+        {
+            "type": "css",
+            "label": "Bootstrap",
+            "version": "5.3.9",
+            "bytes": 280620,
+            "rows": [
+                {
+                    "name": "lightningcss",
+                    "bytes": 228949,
+                    "gzip": 30410,
+                    "ms": 11.45,
+                    "min": 6.6,
+                    "max": 116.72
+                },
+                {
+                    "name": "cssnano",
+                    "bytes": 230696,
+                    "gzip": 30654,
+                    "ms": 438.38,
+                    "min": 234.4,
+                    "max": 1374.78
+                },
+                {
+                    "name": "esbuild",
+                    "bytes": 232633,
+                    "gzip": 30677,
+                    "ms": 25.01,
+                    "min": 13.52,
+                    "max": 44.83
+                },
+                {
+                    "name": "clean-css",
+                    "bytes": 232314,
+                    "gzip": 30624,
+                    "ms": 49.21,
+                    "min": 36.82,
+                    "max": 191.6
+                },
+                {
+                    "name": "csso",
+                    "bytes": 228555,
+                    "gzip": 30935,
+                    "ms": 128.85,
+                    "min": 60.91,
+                    "max": 522.86
+                }
+            ]
+        },
+        {
+            "type": "css",
+            "label": "Bulma",
+            "version": "1.0.4",
+            "bytes": 763923,
+            "rows": [
+                {
+                    "name": "lightningcss",
+                    "bytes": 682662,
+                    "gzip": 64895,
+                    "ms": 28.29,
+                    "min": 19.1,
+                    "max": 76.63
+                },
+                {
+                    "name": "cssnano",
+                    "bytes": 677931,
+                    "gzip": 64974,
+                    "ms": 619.77,
+                    "min": 490.84,
+                    "max": 7463.01
+                },
+                {
+                    "name": "esbuild",
+                    "bytes": 689911,
+                    "gzip": 65428,
+                    "ms": 49.49,
+                    "min": 38.97,
+                    "max": 1255.71
+                },
+                {
+                    "name": "clean-css",
+                    "bytes": 684868,
+                    "gzip": 65204,
+                    "ms": 92.89,
+                    "min": 76.38,
+                    "max": 2221.26
+                },
+                {
+                    "name": "csso",
+                    "bytes": 677938,
+                    "gzip": 65300,
+                    "ms": 168.59,
+                    "min": 154.62,
+                    "max": 763.17
+                }
+            ]
+        },
+        {
+            "type": "html",
+            "label": "reveal.js demo page",
+            "version": "5.1.0",
+            "bytes": 19535,
+            "rows": [
+                {
+                    "name": "minify-html",
+                    "bytes": 16125,
+                    "gzip": 4905,
+                    "ms": 1.9,
+                    "min": 1.3,
+                    "max": 9.08
+                },
+                {
+                    "name": "html-minifier",
+                    "bytes": 15850,
+                    "gzip": 4832,
+                    "ms": 5.17,
+                    "min": 4.18,
+                    "max": 34.24
+                }
+            ]
+        },
+        {
+            "type": "html",
+            "label": "HTML5 test page",
+            "version": "0.9.8",
+            "bytes": 24341,
+            "rows": [
+                {
+                    "name": "minify-html",
+                    "bytes": 14113,
+                    "gzip": 4055,
+                    "ms": 1.08,
+                    "min": 1,
+                    "max": 1.49
+                },
+                {
+                    "name": "html-minifier",
+                    "bytes": 14117,
+                    "gzip": 4049,
+                    "ms": 3.05,
+                    "min": 2.57,
+                    "max": 8.89
+                }
+            ]
+        },
+        {
+            "type": "json",
+            "label": "TypeScript messages",
+            "version": "5.9.3",
+            "bytes": 346016,
+            "rows": [
+                {
+                    "name": "jsonminify",
+                    "bytes": 337535,
+                    "gzip": 83568,
+                    "ms": 5701.57,
+                    "min": 4290.98,
+                    "max": 8511.4
+                }
+            ]
+        },
+        {
+            "type": "svg",
+            "label": "node-minify logo",
+            "version": "",
+            "bytes": 5157,
+            "rows": [
+                {
+                    "name": "svgo",
+                    "bytes": 4226,
+                    "gzip": 1718,
+                    "ms": 6.35,
+                    "min": 5.7,
+                    "max": 11.69
+                }
+            ]
+        },
+        {
+            "type": "png",
+            "label": "CLI screenshot, PNG to WebP",
+            "version": "",
+            "bytes": 79199,
+            "rows": [
+                {
+                    "name": "sharp",
+                    "bytes": 30018,
+                    "gzip": 30018,
+                    "ms": 166.03,
+                    "min": 161.41,
+                    "max": 168.55
+                }
+            ]
+        }
+    ]
+}
