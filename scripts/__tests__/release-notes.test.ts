@@ -1,9 +1,16 @@
 /*! node-minify - MIT Licensed */
 
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { describe, expect, test } from "vitest";
-import { buildReleaseNotes, readChangelogs } from "../release-notes.ts";
+import { afterEach, beforeEach, describe, expect, test } from "vitest";
+import {
+    buildReleaseNotes,
+    findPrNumber,
+    readChangelogs,
+    releaseNotesFor,
+} from "../release-notes.ts";
 
 const FOOTER =
     "All `@node-minify/*` npm packages are published at `11.1.0`, and the GitHub Action is released as `v11.1.0`. Each package's `CHANGELOG.md` has its own entries.";
@@ -338,6 +345,83 @@ describe("buildReleaseNotes", () => {
             ])
         ).toBe(FOOTER);
         expect(buildReleaseNotes("11.1.0", [])).toBe(FOOTER);
+    });
+});
+
+describe("findPrNumber", () => {
+    test("asks GitHub for the pull requests of the commit", () => {
+        const calls: string[][] = [];
+        const pr = findPrNumber("abc1234", (args) => {
+            calls.push(args);
+            return "2998\n";
+        });
+
+        expect(pr).toBe(2998);
+        expect(calls).toEqual([
+            [
+                "api",
+                "repos/srod/node-minify/commits/abc1234/pulls",
+                "-q",
+                ".[0].number",
+            ],
+        ]);
+    });
+
+    test("is undefined when the commit has no pull request", () => {
+        expect(findPrNumber("abc1234", () => "\n")).toBeUndefined();
+        expect(findPrNumber("abc1234", () => "null\n")).toBeUndefined();
+    });
+
+    test("is undefined when gh fails", () => {
+        expect(
+            findPrNumber("abc1234", () => {
+                throw new Error("gh: command not found");
+            })
+        ).toBeUndefined();
+    });
+});
+
+describe("releaseNotesFor", () => {
+    let packagesDir: string;
+
+    beforeEach(() => {
+        packagesDir = mkdtempSync(join(tmpdir(), "node-minify-notes-"));
+    });
+
+    afterEach(() => {
+        rmSync(packagesDir, { recursive: true, force: true });
+    });
+
+    function addPackage(name: string, entries: string[]) {
+        const dir = join(packagesDir, name);
+        mkdirSync(dir);
+        writeFileSync(
+            join(dir, "package.json"),
+            JSON.stringify({ name: `@node-minify/${name}` })
+        );
+        writeFileSync(
+            join(dir, "CHANGELOG.md"),
+            `# @node-minify/${name}\n\n## 11.1.0\n\n### Patch Changes\n\n${entries.join("\n")}\n`
+        );
+    }
+
+    test("adds PR numbers, looks each commit up once and keeps entries without a PR", () => {
+        addPackage("cli", ["- aaaaaaa: Shared fix.", "- No commit here."]);
+        addPackage("utils", [
+            "- aaaaaaa: Shared fix.",
+            "- bbbbbbb: Pushed without a PR.",
+        ]);
+        const lookups: string[] = [];
+
+        const notes = releaseNotesFor("11.1.0", packagesDir, (hash) => {
+            lookups.push(hash);
+            return hash === "aaaaaaa" ? 12 : undefined;
+        });
+
+        expect(notes).toContain("- **`cli`, `utils`** (#12): Shared fix.");
+        expect(notes).toContain("- **`utils`**: Pushed without a PR.");
+        expect(notes).toContain("- **`cli`**: No commit here.");
+        expect(lookups.sort()).toEqual(["aaaaaaa", "bbbbbbb"]);
     });
 });
 
