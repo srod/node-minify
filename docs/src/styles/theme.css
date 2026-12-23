@@ -70,6 +70,23 @@
     }
 }
 
+/* Starlight hides the page scrollbar while search is open, which moves the page.
+   Keep it where scrollbars take up space, and don't let the dialog scroll the page. */
+@media (hover: hover) and (pointer: fine) {
+    [data-search-modal-open] {
+        overflow: visible;
+    }
+
+    site-search :is(dialog, .dialog-frame) {
+        overscroll-behavior: contain;
+    }
+
+    site-search dialog::backdrop {
+        overflow: auto;
+        overscroll-behavior: contain;
+    }
+}
+
 /* Type */
 h1,
 .sl-markdown-content :is(h2, h3) {
