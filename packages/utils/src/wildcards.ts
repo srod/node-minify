@@ -101,27 +101,29 @@ function wildcardsString(input: string, options: WildcardOptions) {
  * @param options - Wildcard options
  */
 function wildcardsArray(input: string[], options: WildcardOptions) {
-    const inputWithPublicFolder = input.map((item) => {
-        const input2 = options.publicFolder
+    const inputWithPublicFolder = input.map((item) =>
+        options.publicFolder
             ? path.posix.join(
                   toPosixPath(options.publicFolder),
                   toPosixPath(item)
               )
-            : item;
-        return isWindows() ? fg.convertPathToPattern(input2) : input2;
-    });
-
-    const hasWildcards = inputWithPublicFolder.some((item) =>
-        item.includes("*")
+            : item
     );
 
-    const processedPaths = hasWildcards
-        ? fg.globSync(inputWithPublicFolder, { ignore: options.ignore })
+    if (!inputWithPublicFolder.some((item) => item.includes("*"))) {
+        return {
+            input: isWindows()
+                ? inputWithPublicFolder.map(toPosixPath)
+                : inputWithPublicFolder,
+        };
+    }
+
+    const patterns = isWindows()
+        ? inputWithPublicFolder.map((item) => fg.convertPathToPattern(item))
         : inputWithPublicFolder;
-
-    const finalPaths = processedPaths.filter(
-        (path: string) => !path.includes("*")
-    );
+    const finalPaths = fg
+        .globSync(patterns, { ignore: options.ignore })
+        .filter((path: string) => !path.includes("*"));
 
     return { input: finalPaths };
 }
