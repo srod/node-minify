@@ -444,16 +444,18 @@ import CopyLine from "./CopyLine.astro";
     const direction = state.dir === "ascending" ? 1 : -1;
     for (const body of root.querySelectorAll<HTMLElement>("[data-set]")) {
       body.hidden = state.type !== "all" && body.dataset.set !== state.type;
-      const items = [...body.querySelectorAll<HTMLElement>(".item")].sort((a, b) => {
+      const current = [...body.querySelectorAll<HTMLElement>(".item")];
+      const items = current.toSorted((a, b) => {
         const [x, y] = [a.dataset[state.sort]!, b.dataset[state.sort]!];
         return direction * (state.sort === "name" ? x.localeCompare(y) : Number(x) - Number(y));
       });
+      const isReordered = items.some((item, i) => item !== current[i]);
       for (const item of items) {
         const isOpen = item.dataset.id === state.open;
         const detail = document.getElementById(item.dataset.id!)!;
         detail.hidden = !isOpen;
         item.querySelector("button")!.setAttribute("aria-expanded", String(isOpen));
-        body.append(item, detail);
+        if (isReordered) body.append(item, detail);
       }
     }
   }
@@ -506,4 +508,10 @@ import CopyLine from "./CopyLine.astro";
   }
   addEventListener("popstate", showUrl);
   showUrl();
+
+  // The first code block holds the stylesheet for all of them. Sorting moves it, which
+  // reloads it and leaves an open example without styles for a moment. A copy stays put.
+  for (const sheet of root.querySelectorAll("link[rel='stylesheet']")) document.head.append(sheet.cloneNode());
+  // Otherwise the code font only starts loading when the first row opens.
+  document.fonts.load("1em 'IBM Plex Mono'");
 </script>
