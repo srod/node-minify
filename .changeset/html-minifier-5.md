@@ -27,6 +27,10 @@ Output changes you may notice:
 - JSON in `<style type="application/json">` is no longer minified.
 - Without `<!DOCTYPE html>`, `</p>` before a `<table>` is now kept.
 - Invalid or unclosed markup can be serialized differently.
+- A stray quote right after an attribute value (`<a href="x""target="_blank">`) is now a parse error. Set `continueOnParseError: true` to minify such pages anyway.
+- A style sheet or `style` attribute that Lightning CSS can't fully parse (such as `*zoom: 1` or `@tailwind`) is kept as written, where rules could be dropped before.
+- An attribute that a `style` element on the page selects (such as `input[type=text]`) is no longer removed as redundant or empty.
+- More scripts and style sheets that contain template tags (such as `<?= $x ?>`) are kept as written.
 - The contents of `preset` changed: for example, `comprehensive` no longer sorts attributes, now merges consecutive `style` elements and self-closes empty SVG elements, and `conservative` keeps the case of tag names.
 - An object passed to `minifySVG` is now an SVGO configuration, so old keys such as `precision` are ignored.
 - An object passed to `minifyURLs` only reads `site`.
