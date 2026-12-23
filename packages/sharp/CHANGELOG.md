@@ -1,5 +1,11 @@
 # @node-minify/sharp
 
+## 11.1.1
+
+### Patch Changes
+
+- Updated `@node-minify/*` dependencies to 11.1.1.
+
 ## 11.1.0
 
 ### Minor Changes
