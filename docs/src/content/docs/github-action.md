@@ -492,7 +492,8 @@ jobs:
       
       - name: Deploy
         if: github.ref == 'refs/heads/main'
-        run: echo "Deploy minified assets (reduction: ${{ steps.minify.outputs.reduction-percent }}%)"
+        run: |
+          echo "Deploy minified assets (reduction: ${{ steps.minify.outputs.reduction-percent }}%)"
 ```
 
 ## Job Summary
