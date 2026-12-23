@@ -272,7 +272,7 @@ Compare multiple compressors to find the best one for your project:
 | Input | Description | Required | Default |
 |-------|-------------|----------|---------|
 | `input` | Files to minify (glob pattern or path) | Yes | - |
-| `output` | Output file path | Yes | - |
+| `output` | Output file path (not a directory) | Yes | - |
 | `compressor` | Compressor to use | No | `terser` |
 | `type` | File type: `js` or `css` | No | - |
 | `options` | Compressor options (JSON) | No | `{}` |
@@ -397,6 +397,8 @@ The `type` parameter is **required** for:
 
 ### Multiple Files
 
+When `input` is a glob pattern, the action bundles every matching file into the one file named by `output`. To write one minified file per source file, use [zero-config mode](#zero-config-mode) instead.
+
 ```yaml
 - name: Install compressors
   run: npm install @node-minify/terser @node-minify/lightningcss
@@ -451,7 +453,7 @@ jobs:
           input: "dist/**/*.js"
           compressor: "esbuild"
           type: "js"
-          output: "dist/"
+          output: "dist/bundle.min.js"
           report-summary: "true"
           report-pr-comment: ${{ github.event_name == 'pull_request' }}
           report-annotations: "true"
