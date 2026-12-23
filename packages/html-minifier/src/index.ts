@@ -24,13 +24,13 @@ const defaultOptions = {
     useShortDoctype: true,
 };
 
-// html-minifier-next's own defaults, which passing `ignoreCustomComments` replaces
+// html-minifier's own defaults, which passing `ignoreCustomComments` replaces
 const defaultIgnoredComments = [/^!/, /^\s*#/];
 
 // IE conditional comments, which html-minifier-next 4 always kept
 const conditionalComment = /^\[if\s[^\]]+]|\[endif]$/;
 
-// Turns user options, including names removed upstream, into html-minifier-next options
+// Turns user options, including names removed upstream, into html-minifier options
 function toUpstreamOptions(
     userOptions: Record<string, unknown> | null | undefined
 ): Record<string, unknown> {
@@ -63,7 +63,7 @@ function toUpstreamOptions(
 }
 
 /**
- * Minifies HTML content using html-minifier-next, applying default options merged with any provided settings.
+ * Minifies HTML content using html-minifier, applying default options merged with any provided settings.
  *
  * @param settings - Optional minifier settings; `settings.options` are merged with the built-in defaults to form the effective minification options.
  * @param content - The input to minify; will be converted to a string before minification.
@@ -76,7 +76,7 @@ export async function htmlMinifier({
     const contentStr = ensureStringContent(content, "html-minifier");
 
     try {
-        const { minify } = await import("html-minifier-next");
+        const { minify } = await import("html-minifier");
         const code = await minify(
             contentStr,
             toUpstreamOptions(settings?.options)

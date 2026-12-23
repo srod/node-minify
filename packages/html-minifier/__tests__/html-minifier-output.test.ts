@@ -52,6 +52,21 @@ describe("Package: html-minifier output", () => {
         );
     });
 
+    test("should not turn a quoted end tag attribute into markup", async () => {
+        const content = '<b>x</b a="><img src=x onerror=alert(1)>">y';
+
+        expect(await minifyHtml(content)).toBe("<b>x</b>y");
+    });
+
+    test("should not decode a CSS escape that would end noscript", async () => {
+        const content =
+            '<noscript><style>a::after{content:"\\3c /noscript><img src=x onerror=alert(1)>"}</style></noscript>';
+
+        expect(await minifyHtml(content)).toBe(
+            '<noscript><style>a:after{content:"\\3c /noscript><img src=x onerror=alert(1)>"}</style></noscript>'
+        );
+    });
+
     test("should keep conditional comments and ! comments by default", async () => {
         expect(await minifyHtml(conditionals)).toBe(
             `<div>${keptConditionals}<!--! x --></div>`

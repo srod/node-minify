@@ -53,7 +53,7 @@
   },
   "dependencies": {
     "@node-minify/utils": "workspace:*",
-    "html-minifier-next": "^9.1.4"
+    "html-minifier": "^5.6.1"
   },
   "devDependencies": {
     "@node-minify/types": "workspace:*"

@@ -5,7 +5,7 @@
 import { describe, expect, test, vi } from "vitest";
 import { htmlMinifier } from "../src/index.ts";
 
-// html-minifier-next warns about an unknown option once per process. Vitest runs
+// html-minifier warns about an unknown option once per process. Vitest runs
 // each test file in its own process, so no other call may be added to this file.
 describe("Package: html-minifier warnings", () => {
     test("should not log an unknown option warning with default options", async () => {
