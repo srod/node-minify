@@ -29,7 +29,7 @@ docs/
 ## Content
 
 - **Add page**: Create `.md` in `src/content/docs/{section}/` with `title` and `description`, then add it to `src/utils/sidebar.ts`
-- **Add compressor**: Add its page in `compressors/` and its name to `FILE_TYPES` in `src/utils/compressors.ts`. The build fails if a compressor from the registry is missing there or has no page. To show its numbers, add it to `benchmark/run.ts`
+- **Add compressor**: Add its page in `compressors/` and its name to `FILE_TYPES` in `src/utils/compressors.ts` (or to `WITHOUT_FILE_TYPE` if it doesn't minify anything, like `no-compress`). The build fails if a compressor from the registry is missing there or has no page. To show its numbers, add it to `benchmark/run.ts`
 - **Status, v12 replacement, package and export names**: Read from `COMPRESSOR_REGISTRY` in `packages/utils/src/compressor-registry.ts`. Don't repeat them in `src/utils/`
 - **llms.txt**: Built from the pages. Its compressor list is in `src/utils/llms.ts`. When a status changes, also update the table in the root `SKILL.md`
 - **Sizes and times**: Follow `benchmark/README.md` after a release

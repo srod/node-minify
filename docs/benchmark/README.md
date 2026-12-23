@@ -6,6 +6,8 @@ It runs the **published** `@node-minify/*` packages with their default options, 
 
 ## Update the numbers after a release
 
+You need Node.js 22.18 or later, on macOS or Linux. Windows doesn't report how busy the machine is.
+
 1. Set every `@node-minify/*` version in `package.json` to the new release.
 2. Install and run, with nothing else running on the machine:
 

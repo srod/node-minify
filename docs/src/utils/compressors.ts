@@ -169,11 +169,16 @@ export const installCommand = (c: Compressor) =>
  */
 export function usageExample(c: Compressor, type: FileType): string {
     const { input, output } = FILE_TYPES[type];
+    // A compressor for several file types can't tell which one it gets.
+    const handled = Object.values(FILE_TYPES).filter((t) =>
+        t.compressors.some((name) => name === c.name)
+    );
+    const typeLine = handled.length > 1 ? `\n  type: '${type}',` : "";
     return `import { minify } from '@node-minify/core';
 import { ${c.exportName} } from '${c.packageName}';
 
 await minify({
-  compressor: ${c.exportName},
+  compressor: ${c.exportName},${typeLine}
   input: 'src/app.${input}',
   output: 'dist/app.${output}'
 });`;

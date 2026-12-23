@@ -7,7 +7,8 @@
 // Runs the published @node-minify packages, with default options, on real files
 // and writes the numbers the docs site shows. See README.md.
 
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { rmSync } from "node:fs";
+import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { cpus, loadavg, tmpdir } from "node:os";
 import path from "node:path";
 import { parseArgs } from "node:util";
@@ -276,6 +277,7 @@ const busyAtStart = isBusy(cores / 2);
 if (busyAtStart && !args["allow-busy"]) throw busyError("before the run");
 
 const tmp = await mkdtemp(path.join(tmpdir(), "node-minify-bench-"));
+process.on("exit", () => rmSync(tmp, { recursive: true, force: true }));
 const results = [];
 
 for (const sample of SAMPLES) {
@@ -344,7 +346,6 @@ for (const sample of SAMPLES) {
         rows,
     });
 }
-await rm(tmp, { recursive: true });
 
 const busyAtEnd = isBusy(cores);
 if (busyAtEnd && !args["allow-busy"]) throw busyError("after the run");

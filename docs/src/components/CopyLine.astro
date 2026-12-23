@@ -50,6 +50,8 @@ const { text } = Astro.props;
 </style>
 
 <script>
+  const resets = new WeakMap<HTMLElement, number>();
+
   document.addEventListener("click", async (event) => {
     const button = (event.target as HTMLElement).closest<HTMLElement>("[data-copy]");
     if (!button) return;
@@ -60,8 +62,12 @@ const { text } = Astro.props;
     } catch {
       label.textContent = "Not copied";
     }
-    setTimeout(() => {
-      label.textContent = "Copy";
-    }, 1500);
+    clearTimeout(resets.get(button));
+    resets.set(
+      button,
+      window.setTimeout(() => {
+        label.textContent = "Copy";
+      }, 1500)
+    );
   });
 </script>

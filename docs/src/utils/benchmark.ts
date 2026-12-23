@@ -108,7 +108,7 @@ const date = new Intl.DateTimeFormat("en", {
     timeZone: "UTC",
 }).format(new Date(data.date));
 
-export const METHOD = `Measured with node-minify ${data.nodeMinify} and default options on ${date}. Times are ${PROVISIONAL ? "provisional: " : ""}the median of ${data.rounds} runs on ${PROVISIONAL ? "a busy" : "an"} ${data.cpu}.`;
+export const METHOD = `Measured with node-minify ${data.nodeMinify} and default options on ${date}. Times are ${PROVISIONAL ? "provisional: " : ""}the median of ${data.rounds} runs per file on ${PROVISIONAL ? "a busy" : "an"} ${data.cpu}.`;
 
 const NBSP = "\u00a0";
 
