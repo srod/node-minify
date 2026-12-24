@@ -26,6 +26,15 @@ pnpm exec node-minify --compressor terser --input 'input.js' --output 'output.js
 
 Put `pnpm exec` before the other `node-minify` commands on this page too.
 
+Yarn 2 and later have no global installs, so install them in your project there as well:
+
+```bash
+yarn add -D @node-minify/cli @node-minify/terser
+yarn node-minify --compressor terser --input 'input.js' --output 'output.js'
+```
+
+Put `yarn` before the other `node-minify` commands on this page too.
+
 ## Usage
 
 ```bash
