@@ -19,13 +19,13 @@ You can compress files using the command line.
 ## Installation
 
 ```bash
-npm install -g @node-minify/cli @node-minify/uglify-js
+npm install -g @node-minify/cli @node-minify/terser
 ```
 
 ## Usage
 
 ```bash
-node-minify --compressor uglify-js --input 'input.js' --output 'output.js'
+node-minify --compressor terser --input 'input.js' --output 'output.js'
 ```
 
 ### Custom Compressors
