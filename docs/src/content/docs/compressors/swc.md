@@ -44,4 +44,6 @@ const result = await minify({
 });
 ```
 
+By default, a file is read as a script, then as a module (with `import`, `export` or top-level `await`) if that fails. To choose yourself, set `module` to `true` or `false`.
+
 [Check all options](https://swc.rs/docs/configuration/minification)
