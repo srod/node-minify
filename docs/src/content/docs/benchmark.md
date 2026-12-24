@@ -77,6 +77,10 @@ node-minify benchmark src/app.js -f json -o results.json
 node-minify benchmark src/app.js -f markdown -o BENCHMARK.md
 ```
 
+### Exit Code
+
+The command exits with `1` when no compressor succeeds. If at least one succeeds, it exits with `0` and the report shows the failures.
+
 ## Programmatic API
 
 ### Basic Usage

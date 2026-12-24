@@ -133,7 +133,11 @@ function setupProgram(): Command {
                     const reporter = getReporter(options.format);
                     console.log(reporter(results));
                 }
-                process.exit(0);
+                // Partial failures are visible in the report and still allow a comparison.
+                const hasSuccess = results.files.some((file) =>
+                    file.results.some((result) => result.success)
+                );
+                process.exit(hasSuccess ? 0 : 1);
             } catch (error) {
                 spinner?.fail("Benchmark failed");
                 console.error(error);

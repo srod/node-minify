@@ -94,6 +94,56 @@ describe("cli benchmark command", () => {
         }
     }, 60000);
 
+    test("should print the report and exit with 1 when every compressor fails", async () => {
+        const error = await execFileAsync(
+            "bun",
+            [
+                cliEntry,
+                "benchmark",
+                "tests/fixtures/es5/fixture-1.js",
+                "-c",
+                "missing-compressor-a,missing-compressor-b",
+                "-f",
+                "json",
+            ],
+            { cwd: repoRoot }
+        ).then(
+            () => null,
+            (err: { code: number; stdout: string }) => err
+        );
+
+        expect(error?.code).toBe(1);
+        const parsed = JSON.parse(error?.stdout ?? "") as {
+            files: Array<{ results: Array<{ success: boolean }> }>;
+        };
+        expect(
+            parsed.files[0]?.results.map((result) => result.success)
+        ).toEqual([false, false]);
+    }, 60000);
+
+    test("should exit with 0 when at least one compressor succeeds", async () => {
+        const { stdout } = await execFileAsync(
+            "bun",
+            [
+                cliEntry,
+                "benchmark",
+                "tests/fixtures/es5/fixture-1.js",
+                "-c",
+                "missing-compressor,terser",
+                "-f",
+                "json",
+            ],
+            { cwd: repoRoot }
+        );
+
+        const parsed = JSON.parse(stdout) as {
+            files: Array<{ results: Array<{ success: boolean }> }>;
+        };
+        expect(
+            parsed.files[0]?.results.map((result) => result.success)
+        ).toEqual([false, true]);
+    }, 60000);
+
     test.each(["-o", "-c", "-t", "-f", "-n"])(
         "should reject %s without a value before benchmarking",
         async (flag) => {
