@@ -4,6 +4,7 @@
  * MIT Licensed
  */
 
+import { runInNewContext } from "node:vm";
 import type { Settings } from "@node-minify/types";
 import { describe, expect, test } from "vitest";
 import { filesJS } from "../../../tests/files-path.ts";
@@ -45,5 +46,83 @@ describe("Package: swc", async () => {
         };
 
         await expect(minify(settings)).rejects.toThrow();
+    });
+
+    test("should compress a module by default", async () => {
+        const code = await minify({
+            compressor: swc,
+            content: `
+                import path from "node:path";
+                const longLocalName = await Promise.resolve("/dir/app.js");
+                export const name = path.basename(longLocalName);
+            `,
+        });
+
+        expect(code).not.toContain("longLocalName");
+        const module = await import(
+            /* @vite-ignore */ `data:text/javascript,${encodeURIComponent(code)}`
+        );
+        expect(module.name).toBe("app.js");
+    });
+
+    test("should compress a module without import or export by default", async () => {
+        const code = await minify({
+            compressor: swc,
+            content: "globalThis.swcTest = await Promise.resolve( 1 );",
+        });
+
+        expect(code).toContain("await Promise.resolve(1)");
+    });
+
+    test("should keep the global names of a script", async () => {
+        const code = await minify({
+            compressor: swc,
+            content:
+                "var publicApi = 1; function helper(longName) { return longName + publicApi; }",
+        });
+
+        expect(code).not.toContain("longName");
+        expect(runInNewContext(`${code};publicApi + helper(2)`)).toBe(4);
+    });
+
+    test("should compress a script that is not valid as a module", async () => {
+        const code = await minify({
+            compressor: swc,
+            content: "with (Math) { max(1, 2); }",
+        });
+
+        expect(runInNewContext(code)).toBe(2);
+    });
+
+    test("should keep the global names of a script that uses import.source", async () => {
+        const code = await minify({
+            compressor: swc,
+            content:
+                "var publicApi = 1; function load() { return import.source('./a.wasm'); }",
+        });
+
+        expect(code).toContain("publicApi");
+        expect(code).toContain("function load");
+    });
+
+    test("should keep a call to a script function named await", async () => {
+        const code = await minify({
+            compressor: swc,
+            content: "function await(x) { result = x; }\nawait\n(2);",
+        });
+
+        expect(runInNewContext(`${code};result`)).toBe(2);
+    });
+
+    test("should let options.module override the detection", async () => {
+        const settings: Settings = {
+            compressor: swc,
+            content: "export const a = 1;",
+            options: { module: false },
+        };
+
+        await expect(minify(settings)).rejects.toThrow(
+            "swc minification failed"
+        );
     });
 });

@@ -15,7 +15,7 @@ import { minify as swcMinify } from "@swc/core";
 /**
  * Minifies JavaScript/TypeScript source using SWC with compression and mangling enabled.
  *
- * @param settings - Optional minifier settings; `settings.options` are merged into SWC options and may include `sourceMap`.
+ * @param settings - Optional minifier settings; `settings.options` are merged into SWC options and may include `sourceMap`. Unless `module` is set, the input is read as a script, then as a module if that fails.
  * @param content - The input source to minify. Non-string inputs will be coerced to a string.
  * @returns An object with `code` containing the minified source and `map` containing the source map if produced, otherwise `undefined`.
  * @throws Error `swc minification failed: <message>` with the original error as `cause` if SWC fails.
@@ -31,11 +31,18 @@ export async function swc({
     );
 
     try {
-        const result = await swcMinify(contentStr, {
+        const options = {
             compress: true,
             mangle: true,
             sourceMap,
             ...restOptions,
+        };
+        // Not `module: "unknown"`: it drops code from scripts that use import.source() or import.defer()
+        const result = await swcMinify(contentStr, options).catch((error) => {
+            if (restOptions.module !== undefined) {
+                throw error;
+            }
+            return swcMinify(contentStr, { ...options, module: true });
         });
 
         return {

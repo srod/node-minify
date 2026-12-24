@@ -29,4 +29,22 @@ describe("Package: swc errors", () => {
             (original as Error).message
         );
     });
+
+    test("reports the syntax error of a module, not that it is a module", async () => {
+        const content = "import fs from 'node:fs'; export const a = ;";
+        const original = await swcMinify(content, { module: true }).catch(
+            (e: unknown) => e
+        );
+        expect(original).toBeInstanceOf(Error);
+
+        const error = await swc({
+            // @ts-expect-error testing invalid input: settings is missing required fields
+            settings: {},
+            content,
+        }).catch((e: unknown) => e);
+
+        expect(((error as Error).cause as Error).message).toBe(
+            (original as Error).message
+        );
+    });
 });
