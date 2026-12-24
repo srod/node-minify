@@ -85,6 +85,8 @@ node-minify benchmark src/app.js -c terser,esbuild -f markdown
 
 ### Console (default)
 
+For `node-minify benchmark src/app.js -c terser,esbuild,swc`:
+
 ```
 🔍 Benchmarking: src/app.js (45.2 KB)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

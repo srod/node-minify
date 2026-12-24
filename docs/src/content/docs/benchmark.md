@@ -19,7 +19,15 @@ Or use it via the CLI, which includes the benchmark but not the compressors:
 npm install -g @node-minify/cli @node-minify/terser @node-minify/esbuild @node-minify/swc @node-minify/oxc
 ```
 
-With pnpm, or Yarn 2 and later, install them in your project instead, as shown on the [CLI](/cli#installation) page.
+With pnpm, or Yarn 2 and later, install them in your project instead:
+
+```bash
+pnpm add -D @node-minify/cli @node-minify/terser @node-minify/esbuild @node-minify/swc @node-minify/oxc
+# OR, with Yarn 2 and later
+yarn add -D @node-minify/cli @node-minify/terser @node-minify/esbuild @node-minify/swc @node-minify/oxc
+```
+
+Then put `pnpm exec` or `yarn` before the `node-minify` commands on this page.
 
 ## CLI Usage
 
@@ -178,6 +186,8 @@ interface CompressorMetrics {
 ## Example Output
 
 ### Console Format
+
+For `node-minify benchmark src/app.js -c esbuild,terser,swc`:
 
 ```console
 🔍 Benchmarking: src/app.js (45.2 KB)
