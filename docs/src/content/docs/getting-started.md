@@ -130,7 +130,6 @@ import { gcc } from '@node-minify/google-closure-compiler';
 import { oxc } from '@node-minify/oxc';
 import { swc } from '@node-minify/swc';
 import { terser } from '@node-minify/terser';
-import { uglifyJs } from '@node-minify/uglify-js';
 ```
 
 ### CSS
@@ -138,7 +137,6 @@ import { uglifyJs } from '@node-minify/uglify-js';
 ```js
 import { cleanCss } from '@node-minify/clean-css';
 import { cssnano } from '@node-minify/cssnano';
-import { csso } from '@node-minify/csso';
 import { esbuild } from '@node-minify/esbuild';
 import { lightningCss } from '@node-minify/lightningcss';
 ```

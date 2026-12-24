@@ -12,11 +12,11 @@
 
 # imagemin
 
+**Status:** Legacy, removed in v12. Use [`@node-minify/sharp`](https://www.npmjs.com/package/@node-minify/sharp), or [`@node-minify/svgo`](https://www.npmjs.com/package/@node-minify/svgo) for SVG, instead.
+
 `imagemin` is a plugin for [`node-minify`](https://github.com/srod/node-minify)
 
 It allows you to compress PNG, JPEG, and GIF images using [imagemin](https://github.com/imagemin/imagemin) and its plugins (mozjpeg, pngquant, gifsicle).
-
-> **Note**: For new projects, consider using `@node-minify/sharp` which is more actively maintained and offers better performance.
 
 ## Installation
 
