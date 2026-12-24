@@ -5,9 +5,7 @@ description: "jsonminify for node-minify"
 
 **Status:** Supported
 
-`jsonminify` can compress only JSON files.
-
-[https://github.com/fkei/JSON.minify](https://github.com/fkei/JSON.minify)
+`jsonminify` can compress only JSON files. It removes whitespace and comments (`//` and `/* */`).
 
 ## Installation
 
@@ -45,5 +43,3 @@ const result = await minify({
   content: json
 });
 ```
-
-[Check all options](https://github.com/fkei/JSON.minify)
