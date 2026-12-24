@@ -1,0 +1,365 @@
+---
+import {
+    BENCHMARKS,
+    formatSize,
+    formatTime,
+    PROVISIONAL,
+} from "../utils/benchmark.ts";
+
+const races = BENCHMARKS.filter(
+    (set) => set.type === "js" || set.type === "css"
+).map((set) => ({
+    ...set,
+    lanes: set.rows
+        .filter((row) => row.compressor.status !== "legacy")
+        .sort((a, b) => a.ms - b.ms),
+}));
+---
+
+{/* Runs before the first paint, so the results don't flash before the race starts. */}
+<script is:inline>
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("race-armed");
+</script>
+
+<section class="race" aria-label="Compressor race">
+  <div class="top">
+    {
+      races.map((race, i) => (
+        <p data-caption={race.type} hidden={i > 0}>
+          {formatSize(race.before)} of real code from {race.fileNames}, minified by each compressor.
+        </p>
+      ))
+    }
+    <div class="tools">
+      <div class="types" role="group" aria-label="Race">
+        {
+          races.map((race, i) => (
+            <button type="button" data-race={race.type} aria-pressed={i === 0 ? "true" : "false"}>
+              {race.label}
+            </button>
+          ))
+        }
+      </div>
+      <button type="button" class="run">Run again</button>
+    </div>
+  </div>
+  {
+    races.map((race, i) => (
+      <ol data-lanes={race.type} hidden={i > 0}>
+        {race.lanes.map((row, place) => (
+          <li data-ms={row.ms} data-end={(row.bytes / race.before) * 100} data-first={place === 0 ? "" : undefined} style={`--end: ${((row.bytes / race.before) * 100).toFixed(2)}%`}>
+            <span class="name">{row.compressor.label}</span>
+            <span class="track" aria-hidden="true">
+              <span class="bar" />
+            </span>
+            <span class="size">{formatSize(row.bytes)}</span>
+            <span class="time" data-final={formatTime(row.ms)}>
+              {formatTime(row.ms)}
+            </span>
+          </li>
+        ))}
+      </ol>
+    ))
+  }
+  <p class="note">
+    Bars shrink from original to minified size, before gzip. Playback starts in slow motion, then speeds up.
+    {PROVISIONAL && " Measured times are provisional."}
+  </p>
+</section>
+
+<style>
+  .race {
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .top,
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .top {
+    justify-content: space-between;
+  }
+
+  .top p {
+    font-weight: 500;
+  }
+
+  .types {
+    display: flex;
+    gap: 1rem;
+  }
+
+  button {
+    min-height: 2.5rem;
+    border: 0;
+    background: none;
+    color: var(--sl-color-white);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .types button {
+    padding: 0;
+    border-bottom: 2px solid transparent;
+    color: var(--sl-color-gray-3);
+  }
+
+  .types button[aria-pressed="true"] {
+    border-color: var(--sl-color-text-accent);
+    color: var(--sl-color-white);
+    font-weight: 600;
+  }
+
+  .run {
+    min-width: 9rem;
+    padding: 0 1rem;
+    border-radius: 6px;
+    background: var(--race-track);
+    font-weight: 600;
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .run:active {
+    transform: scale(0.97);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .run:hover {
+      background: var(--sl-color-gray-5);
+    }
+
+    .types button:hover {
+      color: var(--sl-color-white);
+    }
+  }
+
+  ol {
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template: "name track time" 1.875rem / 12rem minmax(0, 1fr) 5.5rem;
+    align-items: center;
+  }
+
+  li + li {
+    margin-top: 0.5rem;
+  }
+
+  .name {
+    grid-area: name;
+    font-weight: 600;
+  }
+
+  .track {
+    grid-area: track;
+    align-self: stretch;
+    overflow: hidden;
+    border-radius: 5px;
+    background: var(--race-track);
+  }
+
+  .bar {
+    display: block;
+    height: 100%;
+    background: var(--race-bar);
+    clip-path: inset(0 calc(100% - var(--end)) 0 0 round 5px);
+  }
+
+  .size {
+    grid-area: track;
+    margin-inline-start: calc(var(--end) + 0.75rem);
+    font-weight: 600;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .time {
+    grid-area: time;
+    text-align: end;
+    font-size: 1.125rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  [data-first] .bar {
+    background: var(--race-winner);
+  }
+
+  [data-first] :is(.size, .time) {
+    color: var(--link);
+  }
+
+  .note {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    color: var(--sl-color-gray-3);
+  }
+
+  /* Before a lane finishes: a full bar and no result. */
+  :global(.race-armed) li:not([data-done]) .bar {
+    background: var(--race-bar);
+    clip-path: inset(0 0 0 0 round 5px);
+  }
+
+  :global(.race-armed) li:not([data-done]) .size {
+    opacity: 0;
+    transform: translateX(-0.5rem);
+  }
+
+  :global(.race-armed) li:not([data-done]) .time {
+    color: inherit;
+  }
+
+  :global(.race-armed) li[data-done] .size {
+    transition:
+      opacity 200ms ease-out,
+      transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  /* Nothing to replay: the results are simply shown. */
+  @media (prefers-reduced-motion: reduce) {
+    .run {
+      display: none;
+    }
+  }
+
+  @media (max-width: 50rem) {
+    li {
+      grid-template: "name size time" auto "track track track" 1.125rem / minmax(0, 1fr) auto 4.5rem;
+      row-gap: 0.25rem;
+    }
+
+    li + li {
+      margin-top: 0.875rem;
+    }
+
+    .size {
+      grid-area: size;
+      margin: 0;
+      font-weight: 400;
+    }
+
+    .time {
+      font-size: 1rem;
+    }
+  }
+</style>
+
+<script>
+  // All lanes share one race clock that starts slow and speeds up, so that the
+  // fastest lane can be followed and the slowest doesn't take minutes:
+  //   measured time = fastest * (playback time / FIRST_LANE_MS) ^ POWER
+  // A lane therefore plays for FIRST_LANE_MS * (its time / fastest) ^ (1 / POWER),
+  // and every lane follows the same curve over its own duration.
+  const FIRST_LANE_MS = 1200;
+  const POWER = 2.5;
+  const curve = (progress: number) => progress ** POWER;
+  const easing = `linear(${Array.from({ length: 41 }, (_, i) => curve(i / 40).toFixed(4)).join(", ")})`;
+
+  const race = document.querySelector<HTMLElement>(".race")!;
+  const runButton = race.querySelector<HTMLButtonElement>(".run")!;
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let raceId = 0;
+  let animations: Animation[] = [];
+
+  const visibleLanes = () => [...race.querySelectorAll<HTMLElement>("ol:not([hidden]) li")];
+  const isDone = (lane: HTMLElement) => "done" in lane.dataset;
+  const timeOf = (lane: HTMLElement) => lane.querySelector<HTMLElement>(".time")!;
+  const formatClock = (ms: number) => (ms < 1000 ? `${Math.round(ms)}\u00a0ms` : `${(ms / 1000).toFixed(1)}\u00a0s`);
+
+  function finish(lane: HTMLElement) {
+    lane.dataset.done = "";
+    timeOf(lane).textContent = timeOf(lane).dataset.final!;
+  }
+
+  function showResults() {
+    raceId++;
+    for (const animation of animations) animation.cancel();
+    animations = [];
+    race.querySelectorAll<HTMLElement>("li").forEach(finish);
+    runButton.textContent = "Run again";
+  }
+
+  /** `hold` keeps the full bars on screen long enough to be read. */
+  function start(hold: number) {
+    showResults();
+    if (reducedMotion.matches) return;
+    const id = raceId;
+    const lanes = visibleLanes();
+    const measured = lanes.map((lane) => Number(lane.dataset.ms));
+    const fastest = Math.min(...measured);
+    const durations = measured.map((ms) => FIRST_LANE_MS * (ms / fastest) ** (1 / POWER));
+    runButton.textContent = "Skip to results";
+
+    animations = lanes.map((lane, i) => {
+      delete lane.dataset.done;
+      const cut = 100 - Number(lane.dataset.end);
+      const animation = lane
+        .querySelector(".bar")!
+        .animate([{ clipPath: "inset(0 0% 0 0 round 5px)" }, { clipPath: `inset(0 ${cut}% 0 0 round 5px)` }], {
+          duration: durations[i],
+          delay: hold,
+          fill: "both",
+          easing,
+        });
+      animation.finished.then(
+        () => {
+          if (id !== raceId) return;
+          finish(lane);
+          animation.cancel();
+          if (lanes.every(isDone)) runButton.textContent = "Run again";
+        },
+        () => {
+          // Cancelled by a skip, a replay or a switch.
+        }
+      );
+      return animation;
+    });
+
+    const tick = () => {
+      if (id !== raceId) return;
+      lanes.forEach((lane, i) => {
+        if (isDone(lane)) return;
+        // Read from the bar itself, so the two can't drift apart on a slow first paint.
+        const played = (Number(animations[i].currentTime ?? 0) - hold) / durations[i];
+        timeOf(lane).textContent = formatClock(curve(Math.min(1, Math.max(0, played))) * measured[i]);
+      });
+      if (!lanes.every(isDone)) requestAnimationFrame(tick);
+    };
+    tick();
+  }
+
+  function show(type: string) {
+    for (const button of race.querySelectorAll<HTMLElement>("[data-race]")) button.setAttribute("aria-pressed", String(button.dataset.race === type));
+    for (const lanes of race.querySelectorAll<HTMLElement>("[data-lanes]")) lanes.hidden = lanes.dataset.lanes !== type;
+    for (const caption of race.querySelectorAll<HTMLElement>("[data-caption]")) caption.hidden = caption.dataset.caption !== type;
+  }
+
+  race.addEventListener("click", (event) => {
+    const button = (event.target as HTMLElement).closest("button");
+    if (button === runButton) {
+      if (visibleLanes().every(isDone)) start(400);
+      else showResults();
+    } else if (button?.dataset.race) {
+      show(button.dataset.race);
+      start(400);
+    }
+  });
+
+  // A page opened in a background tab waits until someone looks at it.
+  function startWhenVisible() {
+    if (document.visibilityState !== "visible") return;
+    document.removeEventListener("visibilitychange", startWhenVisible);
+    start(900);
+  }
+  document.addEventListener("visibilitychange", startWhenVisible);
+  startWhenVisible();
+</script>

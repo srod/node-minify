@@ -1,158 +1,210 @@
 :root {
-    --font: "Source Sans Pro", "Source Sans Pro override", sans-serif;
-    --font-body: var(--font);
-    --font-mono: Menlo, Monaco, Consolas, "Courier New", monospace;
-    /* --font-fallback: -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif,
-    Apple Color Emoji, Segoe UI Emoji;
-  --font-body: system-ui, var(--font-fallback);
-  --font-mono: 'IBM Plex Mono', Consolas, 'Andale Mono WT', 'Andale Mono', 'Lucida Console',
-    'Lucida Sans Typewriter', 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Liberation Mono',
-    'Nimbus Mono L', Monaco, 'Courier New', Courier, monospace; */
+    --sl-font: "IBM Plex Sans Variable";
+    --sl-font-mono: "IBM Plex Mono";
+    --font-heading: "Schibsted Grotesk Variable", var(--__sl-font);
+    --sl-content-width: 45rem;
+    --sl-sidebar-width: 14.5rem;
+    --sl-line-height: 1.6;
+    --sl-text-h1: 1.875rem;
+    --sl-text-h2: 1.375rem;
+    --sl-text-h3: 1.125rem;
+    --sl-text-h4: 1rem;
 
-    /*
-   * Variables with --color-base prefix define
-   * the hue, and saturation values to be used for
-   * hsla colors.
-   *
-   * ex:
-   *
-   * --color-base-{color}: {hue}, {saturation};
-   *
-   */
+    /* Neutral greys. Blue marks only the best result and links in text. */
+    --sl-color-white: #fafafa;
+    --sl-color-gray-1: #e4e4e4;
+    --sl-color-gray-2: #b8b8b8;
+    --sl-color-gray-3: #949494;
+    --sl-color-gray-4: #5e5e5e;
+    --sl-color-gray-5: #333333;
+    --sl-color-gray-6: #1f1f1f;
+    --sl-color-gray-7: #161616;
+    --sl-color-black: #0a0a0a;
+    --sl-color-accent-low: #222222;
+    --sl-color-accent: #d4d4d4;
+    --sl-color-accent-high: #ffffff;
+    --sl-color-bg-nav: var(--sl-color-black);
+    --sl-color-bg-sidebar: var(--sl-color-black);
 
-    --color-base-white: 0, 0%;
-    --color-base-black: 240, 100%;
-    --color-base-gray: 215, 14%;
-    --color-base-blue: 212, 100%;
-    --color-base-blue-dark: 212, 72%;
-    --color-base-green: 158, 79%;
-    --color-base-orange: 22, 100%;
-    --color-base-purple: 269, 79%;
-    --color-base-red: 351, 100%;
-    --color-base-yellow: 41, 100%;
-
-    /*
-   * Color palettes are made using --color-base
-   * variables, along with a lightness value to
-   * define different variants.
-   *
-   */
-
-    --color-gray-5: var(--color-base-gray), 5%;
-    --color-gray-10: var(--color-base-gray), 10%;
-    --color-gray-20: var(--color-base-gray), 20%;
-    --color-gray-30: var(--color-base-gray), 30%;
-    --color-gray-40: var(--color-base-gray), 40%;
-    --color-gray-50: var(--color-base-gray), 50%;
-    --color-gray-60: var(--color-base-gray), 60%;
-    --color-gray-70: var(--color-base-gray), 70%;
-    --color-gray-80: var(--color-base-gray), 80%;
-    --color-gray-90: var(--color-base-gray), 90%;
-    --color-gray-95: var(--color-base-gray), 95%;
-
-    --color-blue: var(--color-base-blue), 61%;
-    --color-blue-dark: var(--color-base-blue-dark), 39%;
-    --color-green: var(--color-base-green), 42%;
-    --color-orange: var(--color-base-orange), 50%;
-    --color-purple: var(--color-base-purple), 54%;
-    --color-red: var(--color-base-red), 54%;
-    --color-yellow: var(--color-base-yellow), 59%;
+    --line: #262626;
+    --code-bg: #121212;
+    --link: #a9b8ff;
+    /* Best value in a table */
+    --best-bg: #18204a;
+    --best-text: #cdd6ff;
+    /* Home page race */
+    --race-track: #1a1a1a;
+    --race-bar: #4a4a4a;
+    --race-winner: #5b76ff;
 }
 
-:root {
-    color-scheme: light;
-    --theme-accent: hsla(var(--color-blue), 1);
-    --theme-text-accent: hsla(var(--color-blue), 1);
-    --theme-accent-opacity: 0.15;
-    --theme-divider: hsla(var(--color-gray-95), 1);
-    --theme-text: hsla(var(--color-gray-10), 1);
-    --theme-text-light: hsla(var(--color-gray-40), 1);
-    /* @@@: not used anywhere */
-    --theme-text-lighter: hsla(var(--color-gray-80), 1);
-    --theme-bg: hsla(var(--color-base-white), 100%, 1);
-    --theme-bg-hover: hsla(var(--color-gray-95), 1);
-    --theme-bg-offset: hsla(var(--color-gray-90), 1);
-    --theme-bg-accent: hsla(var(--color-blue), var(--theme-accent-opacity));
-    --theme-code-inline-bg: hsla(var(--color-gray-95), 1);
-    --theme-code-inline-text: var(--theme-text);
-    --theme-code-bg: hsla(217, 19%, 27%, 1);
-    --theme-code-text: hsla(var(--color-gray-95), 1);
-    --theme-navbar-bg: hsla(var(--color-base-white), 100%, 1);
-    --theme-navbar-height: 6rem;
-    --theme-selection-color: hsla(var(--color-blue), 1);
-    --theme-selection-bg: hsla(var(--color-blue), var(--theme-accent-opacity));
+:root[data-theme="light"] {
+    --sl-color-white: #0a0a0a;
+    --sl-color-gray-1: #1f1f1f;
+    --sl-color-gray-2: #3d3d3d;
+    --sl-color-gray-3: #616161;
+    --sl-color-gray-4: #8f8f8f;
+    --sl-color-gray-5: #cfcfcf;
+    --sl-color-gray-6: #ebebeb;
+    --sl-color-gray-7: #f6f6f6;
+    --sl-color-black: #ffffff;
+    --sl-color-accent-low: #f0f0f0;
+    --sl-color-accent: #0a0a0a;
+    --sl-color-accent-high: #0a0a0a;
+
+    --line: #e4e4e4;
+    --code-bg: #fafafa;
+    --link: #2443d8;
+    --best-bg: #edf1ff;
+    --best-text: #1a329f;
+    --race-track: #f0f0f0;
+    --race-bar: #cbcbcb;
+    --race-winner: #2443d8;
 }
 
-body {
-    background: var(--theme-bg);
-    color: var(--theme-text);
+@media (min-width: 50em) {
+    :root {
+        --sl-nav-height: 3.5rem;
+        --sl-text-h1: 2.25rem;
+        --sl-text-h2: 1.4375rem;
+        --sl-text-h3: 1.1875rem;
+        --sl-text-h4: 1rem;
+    }
 }
 
-:root.theme-dark {
-    color-scheme: dark;
-    --theme-accent-opacity: 0.15;
-    --theme-accent: hsla(var(--color-blue), 1);
-    --theme-text-accent: hsla(var(--color-blue), 1);
-    --theme-divider: hsla(var(--color-gray-10), 1);
-    --theme-text: hsla(var(--color-gray-90), 1);
-    --theme-text-light: hsla(var(--color-gray-80), 1);
+/* Starlight hides the page scrollbar while search is open, which moves the page.
+   Keep it where scrollbars take up space, and don't let the dialog scroll the page. */
+@media (hover: hover) and (pointer: fine) {
+    [data-search-modal-open] {
+        overflow: visible;
+    }
 
-    /* @@@: not used anywhere */
-    --theme-text-lighter: hsla(var(--color-gray-40), 1);
-    /* --theme-bg: hsla(215, 28%, 17%, 1); */
-    --theme-bg: hsla(var(--color-gray-10), 1);
-    --theme-bg-hover: hsla(var(--color-gray-40), 1);
-    --theme-bg-offset: hsla(var(--color-gray-5), 1);
-    --theme-code-inline-bg: hsla(var(--color-gray-10), 1);
-    --theme-code-inline-text: hsla(var(--color-base-white), 100%, 1);
-    --theme-code-bg: hsla(var(--color-gray-5), 1);
-    --theme-code-text: hsla(var(--color-base-white), 100%, 1);
-    /* --theme-navbar-bg: hsla(215, 28%, 17%, 1); */
-    --theme-navbar-bg: hsla(var(--color-gray-10), 1);
-    --theme-selection-color: hsla(var(--color-base-white), 100%, 1);
-    --theme-selection-bg: hsla(
-        var(--color-purple),
-        var(--theme-accent-opacity)
-    );
+    site-search :is(dialog, .dialog-frame) {
+        overscroll-behavior: contain;
+    }
+
+    site-search dialog::backdrop {
+        overflow: auto;
+        overscroll-behavior: contain;
+    }
 }
 
-/* Copy Code Button */
-.copy-code-button {
-    position: sticky;
-    float: right;
-    top: 0.5rem;
-    right: 0.5rem;
-    margin-top: -0.5rem; /* Offset for sticky/float behavior */
-    font-size: 0.75rem;
-    padding: 0.25rem 0.5rem;
-    border-radius: 4px;
-    opacity: 0;
-    transition:
-        opacity 0.2s,
-        background-color 0.2s;
-    background-color: var(--theme-bg);
-    border: 1px solid var(--theme-divider);
-    cursor: pointer;
-    z-index: 10;
-    color: var(--theme-text);
+/* Type */
+h1,
+.sl-markdown-content :is(h2, h3) {
+    font-family: var(--font-heading);
+    text-wrap: balance;
 }
 
-pre:hover .copy-code-button,
-.copy-code-button:focus {
-    opacity: 1;
+h1 {
+    font-weight: 700;
+    letter-spacing: -0.025em;
 }
 
-.copy-code-button:hover {
-    background-color: var(--theme-bg-hover);
+.sl-markdown-content p {
+    text-wrap: pretty;
 }
 
-.copy-code-button.copied {
-    background-color: var(--theme-bg-accent);
-    color: var(--theme-text-accent);
-    border-color: transparent;
+.sl-markdown-content:not(:has(.home)) {
+    --sl-color-text-accent: var(--link);
 }
 
-::selection {
-    color: var(--theme-selection-color);
-    background-color: var(--theme-selection-bg);
+/* Keep characters such as >= apart in code. */
+code,
+pre,
+kbd {
+    font-variant-ligatures: none;
+}
+
+/* Page: no rule between the title and the text */
+.content-panel + .content-panel {
+    border-top: 0;
+    padding-top: 0;
+}
+
+.content-panel:first-child {
+    padding-bottom: 1rem;
+}
+
+.sl-markdown-content [align="center"] svg {
+    margin-inline: auto;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Sidebar */
+.sidebar-content {
+    gap: 0.5rem;
+}
+
+.sidebar-content :is(a, summary) {
+    padding-block: 0.1875rem;
+}
+
+.sidebar-content .large {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.sidebar-content a[aria-current="page"] {
+    background: var(--sl-color-accent-low);
+    color: var(--sl-color-white);
+}
+
+.right-sidebar-panel h2 {
+    font-size: 0.875rem;
+}
+
+/* Benchmark tables: the home page and every compressor page */
+.sheet {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.sheet :is(th, td) {
+    padding: 0.5rem 0.75rem;
+    text-align: end;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.sheet :is(th, td):first-child {
+    text-align: start;
+}
+
+.sheet .note {
+    display: inline-block;
+    min-width: 3.5rem;
+    margin-inline-start: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--sl-color-gray-3);
+}
+
+.sheet [data-best] {
+    background: var(--best-bg);
+    color: var(--best-text);
+    font-weight: 600;
+}
+
+.sheet [data-best] .note {
+    color: inherit;
+    font-weight: 400;
+}
+
+@media (max-width: 40rem) {
+    .sheet :is(th, td) {
+        padding-inline: 0.5rem;
+    }
+
+    .sheet tbody th {
+        white-space: normal;
+    }
+
+    .sheet .note {
+        display: block;
+        min-width: 0;
+        margin: 0;
+    }
 }
