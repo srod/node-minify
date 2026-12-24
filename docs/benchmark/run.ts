@@ -227,7 +227,7 @@ const SAMPLES: Sample[] = [
     {
         type: "png",
         label: "CLI screenshot, PNG to WebP",
-        path: assets("cli.png"),
+        path: path.join(HERE, "samples/cli.png"),
         options: { format: "webp" },
         outputExtension: "webp",
         works: async (source, output) =>

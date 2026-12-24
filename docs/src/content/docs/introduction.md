@@ -51,6 +51,7 @@ It allows you to compress JavaScript, CSS, HTML, and image files.
 **HTML:**
 
 - [html-minifier](/compressors/html-minifier)
+- [minify-html](/compressors/minify-html)
 
 **JSON:**
 
