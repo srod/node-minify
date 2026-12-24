@@ -11,7 +11,7 @@ Install the CLI together with the compressor you want to use, for example `terse
 
 ```bash
 npm install -g @node-minify/cli @node-minify/terser
-# OR
+# OR, with Yarn 1
 yarn global add @node-minify/cli @node-minify/terser
 # OR
 bun add -g @node-minify/cli @node-minify/terser
@@ -23,6 +23,8 @@ With pnpm, install them in your project instead. pnpm 11 and later keep global p
 pnpm add -D @node-minify/cli @node-minify/terser
 pnpm exec node-minify --compressor terser --input 'input.js' --output 'output.js'
 ```
+
+Put `pnpm exec` before the other `node-minify` commands on this page too.
 
 ## Usage
 
