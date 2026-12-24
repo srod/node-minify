@@ -53,11 +53,9 @@
     "dev": "tsdown src/index.ts --watch"
   },
   "dependencies": {
-    "@node-minify/utils": "workspace:*",
-    "jsonminify": "0.4.2"
+    "@node-minify/utils": "workspace:*"
   },
   "devDependencies": {
-    "@node-minify/types": "workspace:*",
-    "@types/jsonminify": "^0.4.3"
+    "@node-minify/types": "workspace:*"
   }
 }
