@@ -26,7 +26,7 @@ v12 is the release Node 22's end of life forces anyway, and it carries every bre
 - Node ≥24 required.
 - Compressor dependencies upgraded to their current majors.
 - csso, imagemin and uglify-js removed.
-- jsonminify rebuilt on strip-json-comments plus native JSON.
+- jsonminify strips trailing commas and rejects invalid JSON.
 - terser as the CLI default.
 - The exports deprecated in v11.1 removed.
 - The Action published under `@v12`.
@@ -44,7 +44,7 @@ Several compressors wrap libraries that are abandoned or several majors behind. 
 `google-closure-compiler` is pinned at `20240317.0.0` while npm's latest is `20260930.0.0`.
 
 Upstream last-publish dates, as of 2026-10-06:
-- `jsonminify`: 2021-12-18.
+- `jsonminify`: 2021-12-18. No longer used since #3027 (2026-12-24): see KD4.
 - `csso`: 2022-08-10.
 - imagemin's plugins: 2020 to 2024, and they download native binaries at install.
 - `uglify-js`: 2024-08-29. It is also the CLI's default compressor, while the Action and the docs recommend terser.
@@ -56,7 +56,7 @@ Few users are affected. In early October 2026, `@node-minify/core` 11.x had abou
 - KD1. **v12 is built around Node 24 and current compressors, and ships after Node 22's end of life, with no rebrand.** (session-settled: user-approved — chosen over shipping v12 soon on Node 22, which would need a v13 by mid-2027 for Node 24; over a plan that only collects deprecations; and over folding in the `@mnfy` rebrand: one major covers the forced Node bump and every breaking cleanup.) Governs R1, R3, R7.
 - KD2. **csso and imagemin are removed.** (session-settled: user-approved — chosen over keeping them supported: their upstreams are stale, and lightningcss/cssnano and sharp/svgo cover them.) Governs R4, R5, R6.
 - KD3. **uglify-js is removed.** (session-settled: user-directed — chosen over keeping it supported, which the agent recommended: terser covers it, and it leaves in the same major that moves the CLI default off it.) Governs R4, R5, R6, R12.
-- KD4. **jsonminify keeps its name and gets a new engine.** (session-settled: user-approved — chosen over removing it and publishing a new JSON package, and over removing it with no JSON minifier: users keep their import, the Action's auto mode keeps minifying `.json`, and the abandoned `jsonminify` library goes.) Governs R9, R10, R16.
+- KD4. **jsonminify keeps its name and gets a new engine.** (session-settled: user-approved — chosen over removing it and publishing a new JSON package, and over removing it with no JSON minifier: users keep their import, the Action's auto mode keeps minifying `.json`, and the abandoned `jsonminify` library goes.) Governs R9, R10, R16. The engine was done early, in #3027 (2026-12-24): the package has its own linear-time minifier, which fixed slow large files (#3011). Session-settled on 2026-12-24, user-approved: keep that minifier instead of moving to `strip-json-comments`, because it already removes comments and whitespace without a dependency.
 - KD5. **The CLI defaults to terser.** (session-settled: user-approved — chosen over requiring `-c` and over picking a compressor by file extension: it matches the Action and the docs, and scripts without `-c` keep working.) Governs R11, R12.
 - KD6. **Removals are announced in v11.1, and the removed packages are deprecated on npm when v12 ships.** (session-settled: user-approved — chosen over a runtime warning and over docs-only notice.) The v11.1 plan owns the announcement. Governs R6.
 - KD7. **Compressor upstream majors wait for v12, even when an upgrade looks compatible**, because output and accepted options can change. Governs R7, R8. Exception, session-settled on 2026-12-23: `@node-minify/html-minifier` moved from `html-minifier-next` ^4.19.1 to its continuation `html-minifier` ^5.6.1 in v11.1.1, because 4.x had XSS and ReDoS holes and no patched release. The wrapper restores the 11.1.0 defaults and still accepts `sortClassName`, `removeScriptTypeAttributes` and `removeStyleLinkTypeAttributes`.
@@ -88,8 +88,8 @@ Few users are affected. In early October 2026, `@node-minify/core` 11.x had abou
 
 **jsonminify**
 
-- R9. `@node-minify/jsonminify` keeps its package name and export, runs on strip-json-comments plus native JSON, and no longer depends on the `jsonminify` library.
-- R10. Comments and trailing commas in input JSON are stripped, so the output is always valid JSON. Input that is still not valid JSON after that fails with an error naming jsonminify and the parse problem.
+- R9. `@node-minify/jsonminify` keeps its package name and export, runs on its own minifier (`packages/jsonminify/src/strip.ts`), and does not depend on the `jsonminify` library. Done early, in #3027: see KD4.
+- R10. Comments and trailing commas in input JSON are stripped, so the output is always valid JSON. Input that is still not valid JSON after that fails with an error naming jsonminify and the parse problem. Comments are done (#3027). Trailing commas and the error are left for v12: until then, both pass through without an error.
 
 **Defaults and API**
 
@@ -106,7 +106,7 @@ Few users are affected. In early October 2026, `@node-minify/core` 11.x had abou
 
 **Migration**
 
-- R17. A v12 migration guide on the docs site covers Node 24, the removed compressors and their replacements, the upstream changes from R8, the jsonminify engine change, the CLI default, the removed exports and their replacements, and the `@v12` Action tag.
+- R17. A v12 migration guide on the docs site covers Node 24, the removed compressors and their replacements, the upstream changes from R8, jsonminify's handling of trailing commas and invalid JSON (R10), the CLI default, the removed exports and their replacements, and the `@v12` Action tag.
 - R18. `node-minify doctor` presents itself as a v12 migration check and still reports v11's breaking changes, for users upgrading from v10 or earlier.
 
 **Release pipeline**
