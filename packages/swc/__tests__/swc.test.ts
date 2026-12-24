@@ -37,6 +37,49 @@ describe("Package: swc", async () => {
         return expect(min).not.toBeNull();
     });
 
+    describe("module detection", () => {
+        const script = "var alpha = 1; function add(n) { return n + alpha; }";
+        const esm =
+            "import { beta } from './beta.js'; const alpha = beta; export function add(n) { return n + alpha; }";
+
+        test("should compress a file with import and export by default", async () => {
+            const min = await minify({ compressor: swc, content: esm });
+
+            expect(min).toMatch(/^import\{beta as \w+\}from"\.\/beta\.js";/);
+            expect(min).toMatch(/export function add\(/);
+        });
+
+        test("should compress a script the same as with module set to false", async () => {
+            const min = await minify({ compressor: swc, content: script });
+
+            const settings: Settings = {
+                compressor: swc,
+                content: script,
+                options: { module: false },
+            };
+            expect(min).toBe(await minify(settings));
+            expect(min).toContain("alpha");
+        });
+
+        test("should let options.module override the default", async () => {
+            const asScript: Settings = {
+                compressor: swc,
+                content: esm,
+                options: { module: false },
+            };
+            await expect(minify(asScript)).rejects.toThrow(
+                "cannot be used outside of module code"
+            );
+
+            const asModule: Settings = {
+                compressor: swc,
+                content: script,
+                options: { module: true },
+            };
+            expect(await minify(asModule)).not.toContain("alpha");
+        });
+    });
+
     test("should throw an error for invalid js", async () => {
         const settings: Settings = {
             compressor: swc,

@@ -34,6 +34,8 @@ export async function swc({
         const result = await swcMinify(contentStr, {
             compress: true,
             mangle: true,
+            // Parse as a module when the source has import/export, else as a script.
+            module: "unknown",
             sourceMap,
             ...restOptions,
         });

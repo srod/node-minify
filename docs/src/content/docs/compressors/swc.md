@@ -44,4 +44,6 @@ const result = await minify({
 });
 ```
 
+Files with `import` or `export` are detected as modules, and other files are read as scripts. To choose yourself, set `options.module` to `true` or `false`.
+
 [Check all options](https://swc.rs/docs/configuration/minification)
