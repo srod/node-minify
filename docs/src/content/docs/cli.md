@@ -7,8 +7,21 @@ You can compress files using the command line.
 
 ## Installation
 
+Install the CLI together with the compressor you want to use, for example `terser`:
+
 ```bash
-npm install -g @node-minify/cli # OR yarn global add @node-minify/cli OR pnpm add -g @node-minify/cli OR bun add -g @node-minify/cli
+npm install -g @node-minify/cli @node-minify/terser
+# OR
+yarn global add @node-minify/cli @node-minify/terser
+# OR
+bun add -g @node-minify/cli @node-minify/terser
+```
+
+With pnpm, install them in your project instead. pnpm 11 and later keep global packages apart, so a global CLI can't find the compressor:
+
+```bash
+pnpm add -D @node-minify/cli @node-minify/terser
+pnpm exec node-minify --compressor terser --input 'input.js' --output 'output.js'
 ```
 
 ## Usage
