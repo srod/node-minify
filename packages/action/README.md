@@ -138,14 +138,14 @@ Pull requests from forks get a read-only token by default, so the action logs a 
 - `esbuild` (fastest, requires `type: js`)
 - `swc`
 - `oxc`
-- `uglify-js`
+- `uglify-js` (removed in v12, use `terser`)
 - `google-closure-compiler` / `gcc` (requires Java)
 
 **CSS:**
 - `lightningcss` (recommended, CSS-only)
 - `clean-css`
 - `cssnano`
-- `csso`
+- `csso` (removed in v12, use `lightningcss` or `cssnano`)
 - `esbuild` (requires `type: css`)
 
 **HTML:**
@@ -158,7 +158,7 @@ Pull requests from forks get a read-only token by default, so the action logs a 
 **Image:**
 - `sharp` (WebP/AVIF conversion)
 - `svgo` (SVG optimization)
-- `imagemin` (PNG/JPEG/GIF)
+- `imagemin` (PNG/JPEG/GIF, removed in v12, use `sharp`)
 
 **Other:**
 - `no-compress` (passthrough, concatenation only)

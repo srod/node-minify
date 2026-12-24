@@ -38,13 +38,13 @@ It allows you to compress JavaScript, CSS, HTML, and image files.
 - [oxc](/compressors/oxc)
 - [swc](/compressors/swc)
 - [terser](/compressors/terser)
-- [uglify-js](/compressors/uglify-js)
+- [uglify-js](/compressors/uglify-js) - Removed in v12, use terser
 
 **CSS:**
 
 - [clean-css](/compressors/clean-css)
 - [cssnano](/compressors/cssnano)
-- [CSSO](/compressors/csso)
+- [CSSO](/compressors/csso) - Removed in v12, use lightningcss or cssnano
 - [esbuild](/compressors/esbuild)
 - [lightningcss](/compressors/lightningcss)
 
@@ -61,7 +61,7 @@ It allows you to compress JavaScript, CSS, HTML, and image files.
 
 - [sharp](/compressors/sharp) - WebP/AVIF conversion
 - [svgo](/compressors/svgo) - SVG optimization
-- [imagemin](/compressors/imagemin) - PNG/JPEG/GIF compression
+- [imagemin](/compressors/imagemin) - PNG/JPEG/GIF compression, removed in v12, use sharp
 
 **Other:**
 
