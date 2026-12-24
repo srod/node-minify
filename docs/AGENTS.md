@@ -42,4 +42,4 @@ docs/
 
 ## Deploy
 
-Cloudflare Pages auto-deploys on push to `main`/`develop`. Headers in `public/_headers`. Search needs `'wasm-unsafe-eval'` in the CSP.
+Cloudflare Pages deploys `main` to the live site and `develop` to a preview. Headers in `public/_headers`. Search needs `'wasm-unsafe-eval'` in the CSP.
