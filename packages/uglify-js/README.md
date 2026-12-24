@@ -12,6 +12,8 @@
 
 # uglify-js
 
+**Status:** Legacy, removed in v12. Use [`@node-minify/terser`](https://www.npmjs.com/package/@node-minify/terser) instead.
+
 `uglify-js` is a plugin for [`node-minify`](https://github.com/srod/node-minify)
 
 It allow you to compress JavaScript files.

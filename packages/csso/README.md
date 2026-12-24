@@ -12,6 +12,8 @@
 
 # csso
 
+**Status:** Legacy, removed in v12. Use [`@node-minify/lightningcss`](https://www.npmjs.com/package/@node-minify/lightningcss) or [`@node-minify/cssnano`](https://www.npmjs.com/package/@node-minify/cssnano) instead.
+
 `csso` is a plugin for [`node-minify`](https://github.com/srod/node-minify)
 
 It allow you to compress CSS files.

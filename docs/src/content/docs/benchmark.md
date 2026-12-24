@@ -7,15 +7,27 @@ The benchmark feature allows you to compare the performance of different compres
 
 ## Installation
 
-```bash
-npm install @node-minify/benchmark
-```
-
-Or use it via the CLI (included with `@node-minify/cli`):
+Install the benchmark together with the compressors you want to compare. These are the four it compares by default:
 
 ```bash
-npm install -g @node-minify/cli
+npm install @node-minify/benchmark @node-minify/terser @node-minify/esbuild @node-minify/swc @node-minify/oxc
 ```
+
+Or use it via the CLI, which includes the benchmark but not the compressors:
+
+```bash
+npm install -g @node-minify/cli @node-minify/terser @node-minify/esbuild @node-minify/swc @node-minify/oxc
+```
+
+With pnpm, or Yarn 2 and later, install them in your project instead:
+
+```bash
+pnpm add -D @node-minify/cli @node-minify/terser @node-minify/esbuild @node-minify/swc @node-minify/oxc
+# OR, with Yarn 2 and later
+yarn add -D @node-minify/cli @node-minify/terser @node-minify/esbuild @node-minify/swc @node-minify/oxc
+```
+
+Then put `pnpm exec` or `yarn` before the `node-minify` commands on this page.
 
 ## CLI Usage
 
@@ -103,7 +115,7 @@ import { benchmark, getReporter } from '@node-minify/benchmark';
 
 const results = await benchmark({
   input: 'src/**/*.js',
-  compressors: ['terser', 'esbuild', 'swc', 'uglify-js'],
+  compressors: ['terser', 'esbuild', 'swc', 'oxc'],
   iterations: 3,        // Run each compressor 3 times
   warmup: 1,            // Warmup run before timing
   includeGzip: true,    // Include gzip size
@@ -179,6 +191,8 @@ interface CompressorMetrics {
 
 ### Console Format
 
+For `node-minify benchmark src/app.js -c esbuild,terser,swc`:
+
 ```console
 🔍 Benchmarking: src/app.js (45.2 KB)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -188,7 +202,6 @@ Compressor      Size      Reduction   Time      Status
 esbuild         12.3 KB   72.8%       45ms      OK
 terser          11.8 KB   73.9%       234ms     OK
 swc             12.1 KB   73.2%       67ms      OK
-uglify-js       11.9 KB   73.7%       456ms     OK
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -264,7 +277,7 @@ uglify-js       11.9 KB   73.7%       456ms     OK
 - `esbuild` - Extremely fast, also handles CSS
 - `swc` - Rust-based, very fast
 - `oxc` - Rust-based, cutting-edge
-- `uglify-js` - Classic, battle-tested
+- `uglify-js` - Legacy, removed in v12, use `terser`
 - `google-closure-compiler` - Advanced optimizations
 
 ### CSS
@@ -272,7 +285,7 @@ uglify-js       11.9 KB   73.7%       456ms     OK
 - `esbuild` - Also handles JS
 - `clean-css` - Feature-rich
 - `cssnano` - PostCSS-based
-- `csso` - Structural optimizations
+- `csso` - Legacy, removed in v12, use `lightningcss` or `cssnano`
 
 ### HTML
 - `html-minifier` - Feature-rich HTML minifier

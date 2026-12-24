@@ -130,7 +130,6 @@ import { gcc } from '@node-minify/google-closure-compiler';
 import { oxc } from '@node-minify/oxc';
 import { swc } from '@node-minify/swc';
 import { terser } from '@node-minify/terser';
-import { uglifyJs } from '@node-minify/uglify-js';
 ```
 
 ### CSS
@@ -138,7 +137,6 @@ import { uglifyJs } from '@node-minify/uglify-js';
 ```js
 import { cleanCss } from '@node-minify/clean-css';
 import { cssnano } from '@node-minify/cssnano';
-import { csso } from '@node-minify/csso';
 import { esbuild } from '@node-minify/esbuild';
 import { lightningCss } from '@node-minify/lightningcss';
 ```
@@ -162,3 +160,13 @@ import { noCompress } from '@node-minify/no-compress';
 ```
 
 [More examples](https://github.com/srod/node-minify/blob/main/examples/server.js)
+
+## Use with AI assistants
+
+Install the node-minify skill so that your coding assistant knows the API and which compressors to use:
+
+```bash
+npx skills add srod/node-minify
+```
+
+These docs are also available as plain text: [llms.txt](/llms.txt) for a summary, or [llms-full.txt](/llms-full.txt) for every page.

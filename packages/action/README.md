@@ -66,18 +66,40 @@ See [full zero-config documentation](https://node-minify.2clics.net/github-actio
 
 ### With PR Comment
 
+The job needs the `pull-requests: write` permission, because the default token of new repositories is read-only. Setting `permissions` removes every permission you don't list, so keep `contents: read` for the checkout:
+
 ```yaml
-- name: Minify and Report
-  uses: srod/node-minify@v11
-  with:
-    input: "src/app.js"
-    output: "dist/app.min.js"
-    compressor: "esbuild"
-    type: "js"
-    report-summary: true
-    report-pr-comment: true
-    github-token: ${{ secrets.GITHUB_TOKEN }}
+on: pull_request
+
+jobs:
+  minify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+
+      - name: Install compressor
+        run: npm install @node-minify/esbuild
+
+      - name: Minify and Report
+        uses: srod/node-minify@v11
+        with:
+          input: "src/app.js"
+          output: "dist/app.min.js"
+          compressor: "esbuild"
+          type: "js"
+          report-summary: true
+          report-pr-comment: true
+          github-token: ${{ secrets.GITHUB_TOKEN }}
 ```
+
+Pull requests from forks get a read-only token by default, so the action logs a warning there instead of posting the comment.
 
 ### With Thresholds
 
@@ -96,7 +118,7 @@ See [full zero-config documentation](https://node-minify.2clics.net/github-actio
 
 | Input | Description | Required | Default |
 |-------|-------------|----------|---------|
-| `input` | File to minify, or a pattern with `*` whose files are joined into `output` | Yes | - |
+| `input` | File to minify, or a pattern with `*` whose files are joined into `output` (not for images) | Yes | - |
 | `output` | Output file path (not a directory) | Yes | - |
 | `compressor` | Compressor to use | No | `terser` |
 | `type` | File type: js or css | No | - |
@@ -107,7 +129,7 @@ See [full zero-config documentation](https://node-minify.2clics.net/github-actio
 | `fail-on-increase` | Fail if size increases | No | `false` |
 | `min-reduction` | Minimum reduction % | No | `0` |
 | `include-gzip` | Include gzip sizes | No | `true` |
-| `github-token` | Token for PR comments | No | - |
+| `github-token` | Token for PR comments, with the `pull-requests: write` permission | No | - |
 
 ### Available Compressors
 
@@ -116,14 +138,14 @@ See [full zero-config documentation](https://node-minify.2clics.net/github-actio
 - `esbuild` (fastest, requires `type: js`)
 - `swc`
 - `oxc`
-- `uglify-js`
+- `uglify-js` (removed in v12, use `terser`)
 - `google-closure-compiler` / `gcc` (requires Java)
 
 **CSS:**
 - `lightningcss` (recommended, CSS-only)
 - `clean-css`
 - `cssnano`
-- `csso`
+- `csso` (removed in v12, use `lightningcss` or `cssnano`)
 - `esbuild` (requires `type: css`)
 
 **HTML:**
@@ -136,7 +158,7 @@ See [full zero-config documentation](https://node-minify.2clics.net/github-actio
 **Image:**
 - `sharp` (WebP/AVIF conversion)
 - `svgo` (SVG optimization)
-- `imagemin` (PNG/JPEG/GIF)
+- `imagemin` (PNG/JPEG/GIF, removed in v12, use `sharp`)
 
 **Other:**
 - `no-compress` (passthrough, concatenation only)

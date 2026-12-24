@@ -21,13 +21,13 @@ It allows you to compress JavaScript, CSS, HTML, and image files.
 - [oxc](https://node-minify.2clics.net/compressors/oxc)
 - [swc](https://node-minify.2clics.net/compressors/swc)
 - [terser](https://node-minify.2clics.net/compressors/terser)
-- [uglify-js](https://node-minify.2clics.net/compressors/uglify-js)
+- [uglify-js](https://node-minify.2clics.net/compressors/uglify-js) - Removed in v12, use terser
 
 **CSS:**
 
 - [clean-css](https://node-minify.2clics.net/compressors/clean-css)
 - [cssnano](https://node-minify.2clics.net/compressors/cssnano)
-- [CSSO](https://node-minify.2clics.net/compressors/csso)
+- [CSSO](https://node-minify.2clics.net/compressors/csso) - Removed in v12, use lightningcss or cssnano
 - [esbuild](https://node-minify.2clics.net/compressors/esbuild)
 - [lightningcss](https://node-minify.2clics.net/compressors/lightningcss)
 
@@ -44,7 +44,7 @@ It allows you to compress JavaScript, CSS, HTML, and image files.
 
 - [sharp](https://node-minify.2clics.net/compressors/sharp) - WebP/AVIF conversion
 - [svgo](https://node-minify.2clics.net/compressors/svgo) - SVG optimization
-- [imagemin](https://node-minify.2clics.net/compressors/imagemin) - PNG/JPEG/GIF compression
+- [imagemin](https://node-minify.2clics.net/compressors/imagemin) - PNG/JPEG/GIF compression, removed in v12, use sharp
 
 **Other:**
 

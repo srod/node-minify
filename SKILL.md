@@ -40,14 +40,15 @@ const result = await minify({
 
 ## Compressor Selection
 
-| Type | Recommended | Alternatives |
-|------|-------------|--------------|
-| **JS** | `terser` (modern, fast) | `esbuild` (fastest), `swc`, `oxc`, `uglify-js`, `google-closure-compiler` (advanced optimizations, requires Java) |
-| **CSS** | `lightningcss` (Rust, fastest) | `esbuild`, `clean-css`, `cssnano`, `csso` |
-| **HTML** | `html-minifier` | `minify-html` |
-| **JSON** | `jsonminify` | - |
-| **Images** | `sharp` (WebP/AVIF) | `svgo` (SVG), `imagemin` (PNG/JPEG/GIF) |
-| **Utility** | `no-compress` | Pass-through for concatenation without minification |
+| Type | Recommended | Also supported |
+|------|-------------|----------------|
+| **JS** | `terser`, `oxc`, `swc`, `esbuild` | `google-closure-compiler` (requires Java) |
+| **CSS** | `lightningcss`, `cssnano`, `esbuild` | `clean-css` |
+| **HTML** | `minify-html` | `html-minifier` |
+| **JSON** | - | `jsonminify` |
+| **Images** | `sharp` (WebP/AVIF/PNG/JPEG/GIF), `svgo` (SVG) | - |
+
+**Legacy** (don't use in new code): `uglify-js` (removed in v12, use `terser`), `csso` (removed in v12, use `lightningcss` or `cssnano`), `imagemin` (removed in v12, use `sharp`, or `svgo` for SVG), `no-compress`
 
 **Removed in v11** (will fail; use a replacement above): `babel-minify`, `uglify-es`, `yui`, `crass`, `sqwish`
 
@@ -105,7 +106,8 @@ await minify({
   compressor: terser,
   input: "app.js",
   output: "app.min.js",
-  options: { sourceMap: true },
+  // `url` is also the path the map is written to
+  options: { sourceMap: { url: "app.min.js.map" } },
 });
 ```
 
@@ -138,16 +140,12 @@ await minify({
 ### HTML Minification
 
 ```ts
-import { htmlMinifier } from "@node-minify/html-minifier";
+import { minifyHtml } from "@node-minify/minify-html";
 
 await minify({
-  compressor: htmlMinifier,
+  compressor: minifyHtml,
   input: "index.html",
   output: "index.min.html",
-  options: {
-    collapseWhitespace: true,
-    removeComments: true,
-  },
 });
 ```
 
