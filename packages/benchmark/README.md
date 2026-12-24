@@ -18,8 +18,10 @@ It allows you to benchmark different compressors and compare their compression r
 
 ## Installation
 
+Install it together with the compressors you want to compare. These are the four it compares by default:
+
 ```bash
-npm install @node-minify/benchmark
+npm install @node-minify/benchmark @node-minify/terser @node-minify/esbuild @node-minify/swc @node-minify/oxc
 ```
 
 ## Usage
@@ -40,6 +42,12 @@ console.log(results.summary.recommended); // Best balance of speed and compressi
 ```
 
 ### CLI
+
+The CLI includes the benchmark, but not the compressors:
+
+```bash
+npm install -g @node-minify/cli @node-minify/terser @node-minify/esbuild @node-minify/swc @node-minify/oxc
+```
 
 ```bash
 # Basic usage

@@ -158,6 +158,8 @@ Compare the performance of different compressors using the `benchmark` command.
 node-minify benchmark src/app.js
 ```
 
+By default this compares `terser`, `esbuild`, `swc` and `oxc`, so [install all four](/benchmark#installation) first.
+
 ### Compare Specific Compressors
 
 ```bash
