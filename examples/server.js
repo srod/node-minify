@@ -1,11 +1,9 @@
 import { cleanCss } from "@node-minify/clean-css";
 import { minify } from "@node-minify/core";
 import { cssnano } from "@node-minify/cssnano";
-import { csso } from "@node-minify/csso";
 import { esbuild } from "@node-minify/esbuild";
 import { gcc } from "@node-minify/google-closure-compiler";
 import { htmlMinifier } from "@node-minify/html-minifier";
-import { imagemin } from "@node-minify/imagemin";
 import { jsonMinify } from "@node-minify/jsonminify";
 import { lightningCss } from "@node-minify/lightningcss";
 import { noCompress } from "@node-minify/no-compress";
@@ -14,7 +12,6 @@ import { sharp } from "@node-minify/sharp";
 import { svgo } from "@node-minify/svgo";
 import { swc } from "@node-minify/swc";
 import { terser } from "@node-minify/terser";
-import { uglifyJs } from "@node-minify/uglify-js";
 
 // Helper to run examples and log results
 const run = async (name, fn) => {
@@ -69,12 +66,30 @@ await run("GCC - wildcards", () =>
     })
 );
 
+// Terser - single file
+await run("Terser - single file", () =>
+    minify({
+        compressor: terser,
+        input: "public/js/sample.js",
+        output: "public/js-dist/terser-onefile.js",
+    })
+);
+
 // Terser - concat
 await run("Terser - concat", () =>
     minify({
         compressor: terser,
         input: ["public/js/sample.js", "public/js/sample2.js"],
         output: "public/js-dist/terser-concat.js",
+    })
+);
+
+// Terser - wildcards
+await run("Terser - wildcards", () =>
+    minify({
+        compressor: terser,
+        input: "public/js/**/*.js",
+        output: "public/js-dist/terser-wildcards.js",
     })
 );
 
@@ -134,33 +149,6 @@ await run("oxc - concat", () =>
     })
 );
 
-// UglifyJS - single file
-await run("UglifyJS - single file", () =>
-    minify({
-        compressor: uglifyJs,
-        input: "public/js/sample.js",
-        output: "public/js-dist/uglify-onefile.js",
-    })
-);
-
-// UglifyJS - concat
-await run("UglifyJS - concat", () =>
-    minify({
-        compressor: uglifyJs,
-        input: ["public/js/sample.js", "public/js/sample2.js"],
-        output: "public/js-dist/uglify-concat.js",
-    })
-);
-
-// UglifyJS - wildcards
-await run("UglifyJS - wildcards", () =>
-    minify({
-        compressor: uglifyJs,
-        input: "public/js/**/*.js",
-        output: "public/js-dist/uglifyjs-wildcards.js",
-    })
-);
-
 // No compress - concat
 await run("No Compress - concat", () =>
     minify({
@@ -189,15 +177,6 @@ await run("cssnano - concat", () =>
         compressor: cssnano,
         input: ["public/css/sample.css", "public/css/sample2.css"],
         output: "public/css-dist/cssnano-concat.css",
-    })
-);
-
-// csso - concat
-await run("csso - concat", () =>
-    minify({
-        compressor: csso,
-        input: ["public/css/sample.css", "public/css/sample2.css"],
-        output: "public/css-dist/csso-concat.css",
     })
 );
 
@@ -354,6 +333,19 @@ await run("JSON Minify - content in-memory", () =>
 // Image Examples
 // ============================================
 
+// Sharp - compress PNG
+await run("Sharp - compress PNG", () =>
+    minify({
+        compressor: sharp,
+        input: "public/images/test.png",
+        output: "public/images-dist/sharp-compressed.png",
+        options: {
+            format: "png",
+            compressionLevel: 9,
+        },
+    })
+);
+
 // Sharp - PNG to WebP
 await run("Sharp - PNG to WebP", () =>
     minify({
@@ -420,15 +412,6 @@ await run("SVGO - with custom plugins", () =>
                 },
             ],
         },
-    })
-);
-
-// Imagemin - compress PNG
-await run("Imagemin - compress PNG", () =>
-    minify({
-        compressor: imagemin,
-        input: "public/images/test.png",
-        output: "public/images-dist/imagemin-compressed.png",
     })
 );
 
