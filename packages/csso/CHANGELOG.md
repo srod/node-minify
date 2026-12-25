@@ -1,5 +1,12 @@
 # @node-minify/csso
 
+## 11.1.3
+
+### Patch Changes
+
+- [`efc82bc`](https://github.com/srod/node-minify/commit/efc82bc22c57a8b006b0b4b1d9f8b2bde4f7a9c5): The READMEs now say that `uglify-js`, `csso` and `imagemin` are removed in v12 and name the replacement. The benchmark README installs the compressors it compares.
+- Updated `@node-minify/*` dependencies to 11.1.3.
+
 ## 11.1.2
 
 ### Patch Changes

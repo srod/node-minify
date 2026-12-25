@@ -1,5 +1,11 @@
 # @node-minify/terser
 
+## 11.1.3
+
+### Patch Changes
+
+- Updated `@node-minify/*` dependencies to 11.1.3.
+
 ## 11.1.2
 
 ### Patch Changes

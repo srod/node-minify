@@ -1,5 +1,13 @@
 # @node-minify/action
 
+## 11.1.3
+
+### Patch Changes
+
+- [`6150ce5`](https://github.com/srod/node-minify/commit/6150ce5ccddcd6f4ecd9c2688f3714285950d5f1): When the PR comment can't be posted because the token is read-only, the warning now names the permissions the job needs: `contents: read` and `pull-requests: write`. Other failures no longer blame a read-only token. The PR comment example in the README now includes these permissions.
+- [`efc82bc`](https://github.com/srod/node-minify/commit/efc82bc22c57a8b006b0b4b1d9f8b2bde4f7a9c5): The READMEs now say that `uglify-js`, `csso` and `imagemin` are removed in v12 and name the replacement. The benchmark README installs the compressors it compares.
+- Updated `@node-minify/*` dependencies to 11.1.3.
+
 ## 11.1.2
 
 ### Patch Changes
