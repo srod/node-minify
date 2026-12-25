@@ -166,7 +166,23 @@ describe("postPRComment", () => {
         paginate.mockRejectedValue(new Error("boom"));
         await expect(postPRComment(result, "token")).resolves.toBeUndefined();
         expect(warning).toHaveBeenCalledWith(
-            expect.stringContaining("Failed to post PR comment")
+            "Failed to post PR comment: Error: boom"
         );
+    });
+
+    test.each([
+        "Resource not accessible by integration",
+        "Resource not accessible by personal access token",
+    ])("names the missing permissions on '%s'", async (reason) => {
+        const { paginate } = mockOctokit([]);
+        paginate.mockRejectedValue(new Error(reason));
+        await postPRComment(result, "token");
+        const message = vi.mocked(warning).mock.calls[0]?.[0];
+        expect(message).toContain(reason);
+        expect(message).toContain(
+            "For GITHUB_TOKEN, give the job the permissions `contents: read` and `pull-requests: write`."
+        );
+        expect(message).toContain("Give any other token write access");
+        expect(message).toContain("forks");
     });
 });

@@ -15,17 +15,17 @@
 ## Installation
 
 ```bash
-npm install @node-minify/core @node-minify/uglify-js
+npm install @node-minify/core @node-minify/terser
 ```
 
 ## Usage
 
 ```js
 import { minify } from '@node-minify/core';
-import { uglifyJs } from '@node-minify/uglify-js';
+import { terser } from '@node-minify/terser';
 
 await minify({
-  compressor: uglifyJs,
+  compressor: terser,
   input: 'foo.js',
   output: 'bar.js'
 });

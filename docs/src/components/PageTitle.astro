@@ -1,0 +1,95 @@
+---
+import Default from "@astrojs/starlight/components/PageTitle.astro";
+import {
+    formatSize,
+    formatTime,
+    rankingsFor,
+    sizeNote,
+    timeNote,
+} from "../utils/benchmark.ts";
+import { docsUrl } from "../utils/compressors.ts";
+
+// The home page has its own h1. Compressor pages show how they rank under the title.
+const isHome = Astro.url.pathname === "/";
+const slug = Astro.url.pathname.match(/^\/compressors\/([^/]+)/)?.[1];
+const rankings = slug ? rankingsFor(slug) : [];
+---
+
+{!isHome && <Default />}
+{
+  rankings.map((set) => (
+    <div class="ranking" data-pagefind-ignore>
+      <table class="sheet">
+        <caption>
+          {set.label} compressors on {set.fileVersions}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Compressor</th>
+            <th scope="col">After gzip</th>
+            <th scope="col">Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          {set.rows
+            .filter((row) => row.compressor.status !== "legacy" || row.compressor.slug === slug)
+            .map((row) => {
+              const { compressor } = row;
+              const isCurrent = compressor.slug === slug;
+              return (
+                <tr data-current={isCurrent ? "" : undefined}>
+                  <th scope="row">{isCurrent ? compressor.label : <a href={docsUrl(compressor)}>{compressor.label}</a>}</th>
+                  <td data-best={row.overSmallest === 0 ? "" : undefined}>
+                    {formatSize(row.gzip)}
+                    <span class="note">{sizeNote(row)}</span>
+                  </td>
+                  <td data-best={row.overFastest === 1 ? "" : undefined}>
+                    {formatTime(row.ms)}
+                    <span class="note">{timeNote(row)}</span>
+                  </td>
+                </tr>
+              );
+            })}
+        </tbody>
+      </table>
+    </div>
+  ))
+}
+
+<style>
+  .ranking {
+    margin-top: 1.25rem;
+    overflow-x: auto;
+  }
+
+  caption {
+    padding-bottom: 0.5rem;
+    text-align: start;
+    font-size: 0.875rem;
+    color: var(--sl-color-gray-3);
+  }
+
+  thead th {
+    border-bottom: 1px solid var(--sl-color-gray-4);
+    font-size: 0.8125rem;
+    color: var(--sl-color-gray-2);
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--line);
+  }
+
+  [data-current] {
+    box-shadow: inset 0 0 0 1.5px var(--sl-color-text-accent);
+  }
+
+  [data-current] th {
+    font-weight: 700;
+    color: var(--sl-color-white);
+  }
+
+  a {
+    color: var(--sl-color-gray-2);
+    text-underline-offset: 3px;
+  }
+</style>

@@ -209,17 +209,37 @@ When enabled, PR comments include a **"vs Base"** column showing size changes co
 | `app.min.js` | 45.2 kB | 12.3 kB | 72.8% | -1.6% ✅ |
 | `utils.min.js` | 23.1 kB | 8.2 kB | 64.5% | +2.5% ⚠️ |
 
+The job needs [write permission on pull requests](#pr-comments):
+
 ```yaml
-- name: Minify and Report
-  uses: srod/node-minify@v11
-  with:
-    input: "src/app.js"
-    output: "dist/app.min.js"
-    compressor: "esbuild"
-    type: "js"
-    report-summary: "true"
-    report-pr-comment: "true"
-    github-token: ${{ secrets.GITHUB_TOKEN }}
+on: pull_request
+
+jobs:
+  minify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+
+      - name: Install compressor
+        run: npm install @node-minify/esbuild
+
+      - name: Minify and Report
+        uses: srod/node-minify@v11
+        with:
+          input: "src/app.js"
+          output: "dist/app.min.js"
+          compressor: "esbuild"
+          type: "js"
+          report-summary: "true"
+          report-pr-comment: "true"
+          github-token: ${{ secrets.GITHUB_TOKEN }}
 ```
 
 ### CSS Minification
@@ -285,7 +305,7 @@ Compare multiple compressors to find the best one for your project:
 | `min-reduction` | Minimum reduction % (0-100) | No | `0` |
 | `include-gzip` | Include gzip sizes | No | `true` |
 | `working-directory` | Working directory | No | `.` |
-| `github-token` | Token for PR comments | No | - |
+| `github-token` | Token for PR comments, with the `pull-requests: write` permission | No | - |
 
 ### Type Parameter
 
@@ -299,14 +319,14 @@ The `type` parameter is **required** for:
 - `esbuild` (fastest, requires `type: js`)
 - `swc`
 - `oxc`
-- `uglify-js`
+- `uglify-js` (removed in v12, use `terser`)
 - `google-closure-compiler` / `gcc` (requires Java)
 
 **CSS:**
 - `lightningcss` (recommended)
 - `clean-css`
 - `cssnano`
-- `csso`
+- `csso` (removed in v12, use `lightningcss` or `cssnano`)
 - `esbuild` (requires `type: css`)
 
 **HTML:**
@@ -319,7 +339,7 @@ The `type` parameter is **required** for:
 **Image:**
 - `sharp` (WebP/AVIF conversion)
 - `svgo` (SVG optimization)
-- `imagemin` (PNG/JPEG/GIF)
+- `imagemin` (PNG/JPEG/GIF, removed in v12, use `sharp`)
 
 **Other:**
 - `no-compress` (passthrough)
@@ -433,6 +453,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pull-requests: write
     
     steps:
@@ -471,7 +492,8 @@ jobs:
       
       - name: Deploy
         if: github.ref == 'refs/heads/main'
-        run: echo "Deploy minified assets (reduction: ${{ steps.minify.outputs.reduction-percent }}%)"
+        run: |
+          echo "Deploy minified assets (reduction: ${{ steps.minify.outputs.reduction-percent }}%)"
 ```
 
 ## Job Summary
@@ -492,7 +514,17 @@ Enable `report-pr-comment` to automatically post compression results as a commen
 - **Base branch comparison** showing size changes (e.g., "-1.6% ✅" or "+2.5% ⚠️")
 - Total size and reduction across all files
 
-Requires `github-token` to be set.
+Requires `github-token` to be set, and these permissions on the job:
+
+```yaml
+permissions:
+  contents: read
+  pull-requests: write
+```
+
+The default token of new repositories is read-only, so without `pull-requests: write` the action logs a warning and posts no comment. Setting `permissions` removes every permission you don't list, so keep `contents: read` for the checkout and the base branch comparison.
+
+Pull requests from forks get a read-only token by default, so no comment is posted there either.
 
 ## Removed Compressors
 

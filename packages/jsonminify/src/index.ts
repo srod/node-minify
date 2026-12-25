@@ -5,11 +5,11 @@
  */
 
 import type { CompressorResult, MinifierOptions } from "@node-minify/types";
-import { ensureStringContent, wrapMinificationError } from "@node-minify/utils";
-import jsonminify from "jsonminify";
+import { ensureStringContent } from "@node-minify/utils";
+import { stripJson } from "./strip.ts";
 
 /**
- * Minifies JSON input using jsonminify.
+ * Minifies JSON input by removing comments and whitespace.
  *
  * @param content - Input JSON to minify (string or Buffer)
  * @returns An object with `code` containing the minified JSON string
@@ -19,10 +19,5 @@ export async function jsonMinify({
 }: MinifierOptions): Promise<CompressorResult> {
     const contentStr = ensureStringContent(content, "jsonminify");
 
-    try {
-        const code = jsonminify(contentStr);
-        return { code };
-    } catch (error) {
-        throw wrapMinificationError("jsonminify", error);
-    }
+    return { code: stripJson(contentStr) };
 }

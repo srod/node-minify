@@ -66,16 +66,6 @@
                     }
                 }
             }
-        },
-        {
-            "includes": ["docs/**/*.tsx"],
-            "linter": {
-                "rules": {
-                    "complexity": {
-                        "noUselessFragments": "off"
-                    }
-                }
-            }
         }
     ]
 }

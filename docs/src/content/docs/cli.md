@@ -7,30 +7,62 @@ You can compress files using the command line.
 
 ## Installation
 
+Install the CLI together with the compressor you want to use, for example `terser`:
+
 ```bash
-npm install -g @node-minify/cli # OR yarn global add @node-minify/cli OR pnpm add -g @node-minify/cli OR bun add -g @node-minify/cli
+npm install -g @node-minify/cli @node-minify/terser
+# OR, with Yarn 1
+yarn global add @node-minify/cli @node-minify/terser
+# OR
+bun add -g @node-minify/cli @node-minify/terser
 ```
+
+With pnpm, install them in your project instead. pnpm 11 and later keep global packages apart, so a global CLI can't find the compressor:
+
+```bash
+pnpm add -D @node-minify/cli @node-minify/terser
+pnpm exec node-minify --compressor terser --input 'input.js' --output 'output.js'
+```
+
+Put `pnpm exec` before the other `node-minify` commands on this page too.
+
+Yarn 2 and later have no global installs, so install them in your project there as well:
+
+```bash
+yarn add -D @node-minify/cli @node-minify/terser
+yarn node-minify --compressor terser --input 'input.js' --output 'output.js'
+```
+
+Put `yarn` before the other `node-minify` commands on this page too.
 
 ## Usage
 
 ```bash
-node-minify --compressor uglify-js --input 'input.js' --output 'output.js'
+node-minify --compressor terser --input 'input.js' --output 'output.js'
 ```
 
-<img src="/static/cli.png" alt="cli" width={749} height={322} priority />
+The CLI prints the minified and gzipped sizes:
+
+```text
+ INFO  Starting compression...
+
+✔ File(s) compressed successfully with terser (230 kB minified, 84.5 kB gzipped)
+
+ DONE  Done!
+```
 
 ## Multiple Inputs
 
 To compress multiple files, you can pass multiple `--input` (or `-i`) flags. Each value is treated as a single file path, which allows supporting paths that contain commas.
 
 ```bash
-node-minify --compressor uglify-js --input 'file1.js' --input 'file2.js' --output 'bundle.min.js'
+node-minify --compressor terser --input 'file1.js' --input 'file2.js' --output 'bundle.min.js'
 ```
 
 Alternatively, you can use wildcards (globs):
 
 ```bash
-node-minify --compressor uglify-js --input 'src/**/*.js' --output 'bundle.min.js'
+node-minify --compressor terser --input 'src/**/*.js' --output 'bundle.min.js'
 ```
 
 For programmatic usage, pass an array of file paths:
@@ -62,7 +94,7 @@ See the [Custom Compressors](/custom-compressors) documentation for details on c
 You can pass an `option` as a JSON string to the compressor.
 
 ```bash
-node-minify --compressor uglify-js --input 'input.js' --output 'output.js' --option '{"warnings": true, "mangle": false}'
+node-minify --compressor terser --input 'input.js' --output 'output.js' --option '{"mangle": false}'
 ```
 
 ## Allowing Empty Output
@@ -125,6 +157,8 @@ Compare the performance of different compressors using the `benchmark` command.
 ```bash
 node-minify benchmark src/app.js
 ```
+
+By default this compares `terser`, `esbuild`, `swc` and `oxc`, so [install all four](/benchmark#installation) first.
 
 ### Compare Specific Compressors
 
