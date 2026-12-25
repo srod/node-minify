@@ -1,5 +1,13 @@
 # @node-minify/core
 
+## 11.1.3
+
+### Patch Changes
+
+- [`b4fd2a8`](https://github.com/srod/node-minify/commit/b4fd2a82c2b94e40d60b945403c74da465bad1c1): Allow inline compressor options in TypeScript when calling `minify()` with built-in compressors. Custom compressors continue to infer their own option types and reject incompatible options.
+- [`2ef53af`](https://github.com/srod/node-minify/commit/2ef53af330ff90383dc56acf871014f0a303471c): The README examples now use `terser` instead of `uglify-js`, which is removed in v12.
+- Updated `@node-minify/*` dependencies to 11.1.3.
+
 ## 11.1.2
 
 ### Patch Changes
