@@ -1,5 +1,7 @@
 # @node-minify/utils
 
+## 11.1.3
+
 ## 11.1.2
 
 ### Patch Changes

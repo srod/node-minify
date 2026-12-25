@@ -1,5 +1,12 @@
 # @node-minify/jsonminify
 
+## 11.1.3
+
+### Patch Changes
+
+- [`bb25abb`](https://github.com/srod/node-minify/commit/bb25abb6e98c317f9171214260ccfee8093fdde5): Large JSON files are now minified in time that grows in line with their size, instead of about four times as long for twice the size. The package has its own small minifier and no longer depends on `jsonminify`. A comment on the last line and spaces at the end of the file are now removed, and a file that holds only a number, `true`, `false` or `null` no longer comes out empty.
+- Updated `@node-minify/*` dependencies to 11.1.3.
+
 ## 11.1.2
 
 ### Patch Changes

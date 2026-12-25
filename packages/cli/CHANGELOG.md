@@ -1,5 +1,13 @@
 # @node-minify/cli
 
+## 11.1.3
+
+### Patch Changes
+
+- [`54e7b31`](https://github.com/srod/node-minify/commit/54e7b31bbc5ddcdfe841197c37e9639eb984726f): `node-minify benchmark` now exits with 1 when every compressor fails. It still prints the report, and it still exits with 0 when at least one compressor succeeds.
+- [`2ef53af`](https://github.com/srod/node-minify/commit/2ef53af330ff90383dc56acf871014f0a303471c): The README examples now use `terser` instead of `uglify-js`, which is removed in v12.
+- Updated `@node-minify/*` dependencies to 11.1.3.
+
 ## 11.1.2
 
 ### Patch Changes

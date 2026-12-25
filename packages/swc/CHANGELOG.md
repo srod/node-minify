@@ -1,5 +1,12 @@
 # @node-minify/swc
 
+## 11.1.3
+
+### Patch Changes
+
+- [`8479d29`](https://github.com/srod/node-minify/commit/8479d29522ed941bbd68a172a71abf811222faae): Files with `import`, `export` or top-level `await` now work without `module: true`. A file that can't be read as a script is now read as a module. The output for scripts doesn't change, and nothing is retried when you set `options.module`.
+- Updated `@node-minify/*` dependencies to 11.1.3.
+
 ## 11.1.2
 
 ### Patch Changes
