@@ -52,10 +52,42 @@ const result = await minify({
 |--------|------|---------|-------------|
 | `format` | `'webp' \| 'avif' \| 'png' \| 'jpeg' \| 'gif'` | `'webp'` | Output format for single conversion |
 | `formats` | `Array<'webp' \| 'avif' \| 'png' \| 'jpeg' \| 'gif'>` | - | Multiple output formats |
-| `quality` | `number` | `80` | Quality setting (1-100) |
+| `quality` | `number` | `80` | Quality setting (1-100). For PNG, applies only when `palette` is enabled |
 | `lossless` | `boolean` | `false` | Use lossless compression |
 | `effort` | `number` | `4` (`6` for PNG, `7` for GIF) | CPU effort/compression level (0-9 for AVIF/PNG, 0-6 for WebP, 1-10 for GIF). For PNG, `compressionLevel` wins when set |
 | `compressionLevel` | `number` | - | PNG only (0-9). Overrides `effort` |
+| `palette` | `boolean` | `false` | PNG only. Reduce the image to a palette of up to 256 colors to produce smaller files |
+
+## PNG palette compression
+
+Enable `palette` to reduce a PNG to at most 256 colors. This can
+significantly reduce file size, especially for screenshots, logos,
+and other images with a limited number of colors.
+
+```javascript
+import { minify } from '@node-minify/core';
+import { sharp } from '@node-minify/sharp';
+
+await minify({
+  compressor: sharp,
+  input: 'input.png',
+  output: 'output.png',
+  options: {
+    format: 'png',
+    palette: true,
+    quality: 80
+  }
+});
+```
+
+- `palette` is disabled by default.
+- `quality` has no effect on PNG output unless `palette` is enabled.
+- `effort` continues to control the PNG compression level, with
+  `compressionLevel` taking precedence when both are provided.
+- Palette compression is lossy and may cause visible color changes
+  in images with many colors.
+- Unlike imagemin, Sharp does not automatically retain the original
+  image when palette conversion produces poor results.
 
 ## GIF Output
 
