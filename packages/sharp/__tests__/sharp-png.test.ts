@@ -26,7 +26,7 @@ describe("Package: sharp PNG output (real library)", () => {
             .png({ compressionLevel: 6 })
             .toBuffer();
 
-        expect(result.buffer).toEqual(expected);
+        expect(result.buffer?.equals(expected)).toBe(true);
     });
 
     test("enables palette compression when requested", async () => {
@@ -51,7 +51,7 @@ describe("Package: sharp PNG output (real library)", () => {
                 options: {
                     format: "png",
                     palette: true,
-                    quality: 50,
+                    quality: 1,
                 },
             },
             content: png,
@@ -61,11 +61,11 @@ describe("Package: sharp PNG output (real library)", () => {
             .png({
                 compressionLevel: 6,
                 palette: true,
-                quality: 50,
+                quality: 1,
             })
             .toBuffer();
 
-        expect(result.buffer).toEqual(expected);
+        expect(result.buffer?.equals(expected)).toBe(true);
     });
 
     test("ignores quality without palette", async () => {
@@ -84,7 +84,7 @@ describe("Package: sharp PNG output (real library)", () => {
             .png({ compressionLevel: 6 })
             .toBuffer();
 
-        expect(result.buffer).toEqual(expected);
+        expect(result.buffer?.equals(expected)).toBe(true);
     });
 
     test("ignores quality when palette is explicitly disabled", async () => {
@@ -104,7 +104,7 @@ describe("Package: sharp PNG output (real library)", () => {
             .png({ compressionLevel: 6 })
             .toBuffer();
 
-        expect(result.buffer).toEqual(expected);
+        expect(result.buffer?.equals(expected)).toBe(true);
     });
 
     test("maps effort to compressionLevel without enabling palette", async () => {
@@ -123,7 +123,7 @@ describe("Package: sharp PNG output (real library)", () => {
             .png({ compressionLevel: 9 })
             .toBuffer();
 
-        expect(result.buffer).toEqual(expected);
+        expect(result.buffer?.equals(expected)).toBe(true);
     });
 
     test("preserves PNG output in mixed-format conversions", async () => {
@@ -146,6 +146,7 @@ describe("Package: sharp PNG output (real library)", () => {
             .png({ compressionLevel: 6 })
             .toBuffer();
 
-        expect(pngOutput?.content).toEqual(expected);
+        const content = pngOutput?.content;
+        expect(Buffer.isBuffer(content) && content.equals(expected)).toBe(true);
     });
 });
