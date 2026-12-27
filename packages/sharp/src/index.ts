@@ -14,6 +14,7 @@ type BaseSharpOptions = {
     lossless?: boolean;
     effort?: number;
     compressionLevel?: number;
+    palette?: boolean;
     mozjpeg?: boolean;
 };
 
@@ -75,6 +76,13 @@ async function convertImage(
                         0,
                         9
                     ),
+                    // Sharp enables palette mode implicitly when quality or effort is set.
+                    ...(options.palette === true
+                        ? {
+                              palette: true,
+                              quality: clamp(options.quality ?? 80, 1, 100),
+                          }
+                        : {}),
                 });
                 break;
             case "jpeg":
