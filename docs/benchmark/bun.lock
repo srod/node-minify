@@ -5,22 +5,22 @@
     "": {
       "name": "docs-benchmark",
       "dependencies": {
-        "@node-minify/clean-css": "11.1.2",
-        "@node-minify/core": "11.1.2",
-        "@node-minify/cssnano": "11.1.2",
-        "@node-minify/csso": "11.1.2",
-        "@node-minify/esbuild": "11.1.2",
-        "@node-minify/google-closure-compiler": "11.1.2",
-        "@node-minify/html-minifier": "11.1.2",
-        "@node-minify/jsonminify": "11.1.2",
-        "@node-minify/lightningcss": "11.1.2",
-        "@node-minify/minify-html": "11.1.2",
-        "@node-minify/oxc": "11.1.2",
-        "@node-minify/sharp": "11.1.2",
-        "@node-minify/svgo": "11.1.2",
-        "@node-minify/swc": "11.1.2",
-        "@node-minify/terser": "11.1.2",
-        "@node-minify/uglify-js": "11.1.2",
+        "@node-minify/clean-css": "11.1.3",
+        "@node-minify/core": "11.1.3",
+        "@node-minify/cssnano": "11.1.3",
+        "@node-minify/csso": "11.1.3",
+        "@node-minify/esbuild": "11.1.3",
+        "@node-minify/google-closure-compiler": "11.1.3",
+        "@node-minify/html-minifier": "11.1.3",
+        "@node-minify/jsonminify": "11.1.3",
+        "@node-minify/lightningcss": "11.1.3",
+        "@node-minify/minify-html": "11.1.3",
+        "@node-minify/oxc": "11.1.3",
+        "@node-minify/sharp": "11.1.3",
+        "@node-minify/svgo": "11.1.3",
+        "@node-minify/swc": "11.1.3",
+        "@node-minify/terser": "11.1.3",
+        "@node-minify/uglify-js": "11.1.3",
         "bootstrap": "5.3.9",
         "bulma": "1.0.4",
         "css-tree": "3.2.1",
@@ -178,39 +178,39 @@
 
     "@minify-html/node-win32-x64": ["@minify-html/node-win32-x64@0.18.1", "", { "os": "win32", "cpu": "x64" }, "sha512-SNRE/NvcKXvh4UwXTRrujNSWaCj/3E+FFN+FLOBaN4FY+dZG83h6nWxGHJ5+LAoJxVTU7Al1e8toi4JjHpzv2w=="],
 
-    "@node-minify/clean-css": ["@node-minify/clean-css@11.1.2", "", { "dependencies": { "@node-minify/utils": "11.1.2", "clean-css": "5.3.3" } }, "sha512-reLRvmr7Vx4Tf+W/3fsbUmYYYppgWL2LRHd9KBVvN24gCm2/ZidzorOFHjsK0MVFge+GkckmVDI1c02OsDVwFw=="],
+    "@node-minify/clean-css": ["@node-minify/clean-css@11.1.3", "", { "dependencies": { "@node-minify/utils": "11.1.3", "clean-css": "5.3.3" } }, "sha512-g1+RbeZ/YO/o2SI4k+NKS7youiN5cEARAhKYfO8nsoE8PU7zUkAaalObCnMgJqDlM9rrpz6SG1u7FbfJ9mE7IQ=="],
 
-    "@node-minify/core": ["@node-minify/core@11.1.2", "", { "dependencies": { "@node-minify/utils": "11.1.2" } }, "sha512-lX03FD+f+pLWQ70Y8byCYiLc4tXr6bDofctmx2O0+RkxgWVaXmD+EbOSl3sM/Vx1aAMXe6rMcszPJFtvC7MqDA=="],
+    "@node-minify/core": ["@node-minify/core@11.1.3", "", { "dependencies": { "@node-minify/utils": "11.1.3" } }, "sha512-wtsYsc+5luXY5K8BCXf4Ab3MHVAVsIvUVrWvO0r4dH+LC3dc6/hyICPMKhkeCpPZwik67mcSaM680J4cV5qXzA=="],
 
-    "@node-minify/cssnano": ["@node-minify/cssnano@11.1.2", "", { "dependencies": { "@node-minify/utils": "11.1.2", "cssnano": "^7.1.3", "postcss": "8.5.35" } }, "sha512-cthx7sriRT0k5H83F7eRLlOWklx4cQUTj9Zrxx7xZFH/Za0gVSnB/D/EoL2wfOM2pjF+M/KmDuQkHxwF9dQ0Dg=="],
+    "@node-minify/cssnano": ["@node-minify/cssnano@11.1.3", "", { "dependencies": { "@node-minify/utils": "11.1.3", "cssnano": "^7.1.3", "postcss": "8.5.35" } }, "sha512-cj12ZTsQY4zz0664EJzZ7kORWECj2s9I41vK4WQY/w5Unie6JRXkLzk8JqAIilQv3zjQfLZnSs17hfs1qx/gQg=="],
 
-    "@node-minify/csso": ["@node-minify/csso@11.1.2", "", { "dependencies": { "@node-minify/utils": "11.1.2", "csso": "5.0.5" } }, "sha512-rSZB//8JQwHuGEB1fS2RsmGj+SBqIgZhU4UgPwEpSGl8VUJpnhtcX9a99rgC3jLGk2ObW8GafBLRJS2fkzazKw=="],
+    "@node-minify/csso": ["@node-minify/csso@11.1.3", "", { "dependencies": { "@node-minify/utils": "11.1.3", "csso": "5.0.5" } }, "sha512-qKbRNIcBU4Rb88BESugg7doSOgac7kvHJb5kfFFh3VnTCG2C4QpqJrDSIk0XBFywKEbXUAKdlg2RJjWSeL/FCA=="],
 
-    "@node-minify/esbuild": ["@node-minify/esbuild@11.1.2", "", { "dependencies": { "@node-minify/utils": "11.1.2", "esbuild": "^0.28.0" } }, "sha512-zJFFLNqcptI3yanxfH0gz3dXXtc7AHYJttZdHTkVbwvreWXrZJ0W70eg59hXdEdqP7LN2S6d0xOt5TnMYoerrQ=="],
+    "@node-minify/esbuild": ["@node-minify/esbuild@11.1.3", "", { "dependencies": { "@node-minify/utils": "11.1.3", "esbuild": "^0.28.0" } }, "sha512-YW2wH9ZwGh48fDJT4pVjl5cjn+RreB+Yyxcfvs0F9He2AojDlEND9uqWdsb/hiHWCyDlXQRC/re2HzJkavUtCg=="],
 
-    "@node-minify/google-closure-compiler": ["@node-minify/google-closure-compiler@11.1.2", "", { "dependencies": { "@node-minify/utils": "11.1.2", "google-closure-compiler": "20240317.0.0" } }, "sha512-0IcH7ISmfSgYjaR9XhFRBQNoFTLIJp217yeUE3Y0R/RvBIxWRi5ggk4syvJIlNxUhDWWkwLjeAO+qj4fTMPqkQ=="],
+    "@node-minify/google-closure-compiler": ["@node-minify/google-closure-compiler@11.1.3", "", { "dependencies": { "@node-minify/utils": "11.1.3", "google-closure-compiler": "20240317.0.0" } }, "sha512-z3M/ZLWzYCgUbFxykRfFl0hI3qZbh67ZZGIeWAcqwarwuj6hYALEW/QK1LKe9CIIo582f+QrDTMY1/onQzAgCw=="],
 
-    "@node-minify/html-minifier": ["@node-minify/html-minifier@11.1.2", "", { "dependencies": { "@node-minify/utils": "11.1.2", "html-minifier": "^5.6.1" } }, "sha512-nGn4rcuK+rqfaQhNeVlQMoUYm0FtB0mMmGco+QemXhcqciCHvTHjQf7D1WTuPyLDEKz6Exnh2Ko8jRG9RCGwrA=="],
+    "@node-minify/html-minifier": ["@node-minify/html-minifier@11.1.3", "", { "dependencies": { "@node-minify/utils": "11.1.3", "html-minifier": "^5.6.1" } }, "sha512-S2PFVTK5cSoeaogNbt5ciwom18d4/dbjRsGjj54lQSAL5XqfYJD7ABQLHIj7K7X7yk2a1ognainRMkHLzaCBQw=="],
 
-    "@node-minify/jsonminify": ["@node-minify/jsonminify@11.1.2", "", { "dependencies": { "@node-minify/utils": "11.1.2", "jsonminify": "0.4.2" } }, "sha512-1tMxQNcMMYSvCwWWvwHbb5AQJmHhzBY6hKosG1lYhzSB59MqyalyesDH/tLdtTL8RanT3MiJBiTF0b9HgpfirA=="],
+    "@node-minify/jsonminify": ["@node-minify/jsonminify@11.1.3", "", { "dependencies": { "@node-minify/utils": "11.1.3" } }, "sha512-uw76Nt94oe0EBxEvMIyT8uVwFW4svAEJbPqOoGfj+HoJnU7+ONWTZSuIm62wrc6NZtmDgCVavmDHKD1+CGYm/g=="],
 
-    "@node-minify/lightningcss": ["@node-minify/lightningcss@11.1.2", "", { "dependencies": { "@node-minify/utils": "11.1.2", "lightningcss": "^1.31.1" } }, "sha512-l1aENdpzJ0K4cVXFM34FqJ3dqDAhzVsVTdJ1QNZWF8G+VO6Q5upYCNQhnSOC4TAtNnUV8UOnO/OyLFeflxVcaw=="],
+    "@node-minify/lightningcss": ["@node-minify/lightningcss@11.1.3", "", { "dependencies": { "@node-minify/utils": "11.1.3", "lightningcss": "^1.31.1" } }, "sha512-XBkoGc97sa5LKTTfPiS5Pvc8MrBVYojv4yRtVQS9Ij7C2qYPEiPbEAgvb0ZXAM+nwTZVDzn1wg+8AQAcaVKt8Q=="],
 
-    "@node-minify/minify-html": ["@node-minify/minify-html@11.1.2", "", { "dependencies": { "@minify-html/node": "^0.18.1", "@node-minify/utils": "11.1.2" } }, "sha512-SQB+41rheP/xvXn4tr3/Fqz8JDhkcuB8GJvRsYZz5gRiHibJysGko61WbINPZba3z4Pyuleh+Wpee8XHTLURBw=="],
+    "@node-minify/minify-html": ["@node-minify/minify-html@11.1.3", "", { "dependencies": { "@minify-html/node": "^0.18.1", "@node-minify/utils": "11.1.3" } }, "sha512-dA8HfvS22qixx2uno/V98RC4CV1FnzlNxawucOGwbf3LSYcthuwOxJZ4uDxW8LVdg5kvtx4mGFgpP2VJ6q9aVw=="],
 
-    "@node-minify/oxc": ["@node-minify/oxc@11.1.2", "", { "dependencies": { "@node-minify/utils": "11.1.2", "oxc-minify": "^0.164.0" } }, "sha512-YuMKgSJ9D14DQIKqx7AEAOWK5qiS+2Ojc/v6prKP7AblUo+1dlYSjAhZKhP6KXU1JFdQuqDu2OUwlD8K2ip14g=="],
+    "@node-minify/oxc": ["@node-minify/oxc@11.1.3", "", { "dependencies": { "@node-minify/utils": "11.1.3", "oxc-minify": "^0.164.0" } }, "sha512-7qhSmfinq9U73ZbPlBGn27JZ78sSjUuezFHBaMC891jlgSPCSkFnGOnxoMnFs7gCgNWQeMIl58pKsOQaMfsmvg=="],
 
-    "@node-minify/sharp": ["@node-minify/sharp@11.1.2", "", { "dependencies": { "@node-minify/core": "11.1.2", "@node-minify/utils": "11.1.2", "sharp": "^0.35.0" } }, "sha512-tZebEDTUis20heWcOmqrw0yq0YCwLUifyQn41QylrgT/nvwwHax4l2nr2HsGKY+ttlv2tqPoZK+t+NKhE9rckQ=="],
+    "@node-minify/sharp": ["@node-minify/sharp@11.1.3", "", { "dependencies": { "@node-minify/core": "11.1.3", "@node-minify/utils": "11.1.3", "sharp": "^0.35.0" } }, "sha512-wwZ/WO9Wvvs4sOkx9dIQ9HnXti8UVA+v21S/DsoynLX4zopEgWWnjrXDw+sUHo2gD7VxvHd+o5dja49zqeXuQA=="],
 
-    "@node-minify/svgo": ["@node-minify/svgo@11.1.2", "", { "dependencies": { "@node-minify/utils": "11.1.2", "svgo": "^4.0.1" } }, "sha512-ZIDK/rUaBd0syTd7b3M4QN4mh0fBqeUavlKTwvG8tsGw406sBUHQZRPbuyjUu7P0wtUDSaJT0A9Er1+w39DemQ=="],
+    "@node-minify/svgo": ["@node-minify/svgo@11.1.3", "", { "dependencies": { "@node-minify/utils": "11.1.3", "svgo": "^4.0.1" } }, "sha512-PpKIiwEGZgurO7jJRB0auDWhhHJMPPzROz0mRstE0GaVwJ7FKh4evbuH+vLsPM/qI+Y6I6pfnHmVf89h2+OopQ=="],
 
-    "@node-minify/swc": ["@node-minify/swc@11.1.2", "", { "dependencies": { "@node-minify/utils": "11.1.2", "@swc/core": "^1.15.18" } }, "sha512-hakXCIr5l74yITpl+LRTOZzsmtXnpnjGwgmoMssmmT5CMP33YMF5l1qmGNr/7ckh/oTM2rcFJKivFzf2nQGLNA=="],
+    "@node-minify/swc": ["@node-minify/swc@11.1.3", "", { "dependencies": { "@node-minify/utils": "11.1.3", "@swc/core": "^1.15.18" } }, "sha512-kfD8tFXD2QmcIEfbzorGImskh+ipWCVw6cWX/s3l6ijoYQhdt1c4Bez2FBhUgOpNCL+GoyhXvShs5JQ6+XAtjg=="],
 
-    "@node-minify/terser": ["@node-minify/terser@11.1.2", "", { "dependencies": { "@node-minify/utils": "11.1.2", "terser": "5.51.4" } }, "sha512-KFY6EREXI7WEGjsHbBSYH2cFbk5IsUdKZ1qnFuw++1J3+uA7RGE6Orr6nZyR56jMvY/K5PgnvhzfBlJulbOD0Q=="],
+    "@node-minify/terser": ["@node-minify/terser@11.1.3", "", { "dependencies": { "@node-minify/utils": "11.1.3", "terser": "5.51.4" } }, "sha512-aST00/vvG12r5S2kDvLb+bqB7aqr5dQOh0JVq11WhFV9O4uPRaZowANUYwPx1ehpXfhgLMD2OtDUkD3s5+3c3w=="],
 
-    "@node-minify/uglify-js": ["@node-minify/uglify-js@11.1.2", "", { "dependencies": { "@node-minify/utils": "11.1.2", "uglify-js": "3.19.3" } }, "sha512-IixXkhhr39ibAYiwcTV41imnhsgtgDhUh5Tg+QwWWyCG4ZgmKDFUZixIRTmiVPtaB6jEK18iBn7tM9+TBpElWg=="],
+    "@node-minify/uglify-js": ["@node-minify/uglify-js@11.1.3", "", { "dependencies": { "@node-minify/utils": "11.1.3", "uglify-js": "3.19.3" } }, "sha512-yb7OkA8SL2I6ISOw8gZt47iLVV0rO9yYZLrkyK2S/9u/PFG/hZwDqB9cNBvcvnOy/VDBJngwpMKxHmwfHQfzeA=="],
 
-    "@node-minify/utils": ["@node-minify/utils@11.1.2", "", { "dependencies": { "fast-glob": "^3.3.3" } }, "sha512-4QxyvXIrP+P45hpYi+crXbJyJq14FmMv70NSH1+HqjKMsM0hu5NvK+PfiXy/bxj9+EET0LpNhN6Cm3cYjxlPMg=="],
+    "@node-minify/utils": ["@node-minify/utils@11.1.3", "", { "dependencies": { "fast-glob": "^3.3.3" } }, "sha512-mqNpldJUc4AXtDlC4VlLHTTGqi7vOWVSRrOB3hAl1dSXlKFrWD1uwvqrDaQHK4MlMdcXLFS5bYHPvKTqv2mr6w=="],
 
     "@nodelib/fs.scandir": ["@nodelib/fs.scandir@2.1.5", "", { "dependencies": { "@nodelib/fs.stat": "2.0.5", "run-parallel": "^1.1.9" } }, "sha512-vq24Bq3ym5HEQm2NKCr3yXDwjc7vTsEThRDnkp2DK9p1uqLR+DHurm/NOTo0KG7HYHU7eppKZj3MyqYuMBf62g=="],
 
@@ -513,8 +513,6 @@
     "jquery": ["jquery@3.8.0", "", {}, "sha512-AOYt0viqPysMUTq45O8gF9DuOnBT3Il/8WtM/TT8z/2QeGsZ70ImwSJtNFxznn2R71v8yIgaEunOGo82OY/f0g=="],
 
     "jsdom": ["jsdom@31.3.0", "", { "dependencies": { "@exodus/bytes": "^1.16.0", "bcp-47": "^3.0.1", "bcp-47-match": "^3.0.0", "character-entities": "^2.0.2", "data-urls": "^8.0.0", "decimal.js": "^10.6.0", "html-encoding-sniffer": "^7.0.0", "is-potential-custom-element-name": "^1.0.1", "lru-cache": "^11.6.0", "parse5": "^8.1.1", "parse5-parser-stream": "^8.1.1", "saxes": "^6.0.0", "tough-cookie": "^6.1.1", "undici": "^8.14.1", "w3c-xmlserializer": "^6.0.0", "webidl-conversions": "^8.0.1", "whatwg-mimetype": "^5.0.0", "whatwg-url": "^17.3.2", "xml-name-validator": "^5.0.0" }, "peerDependencies": { "@napi-rs/canvas": "^1.0.13" }, "optionalPeers": ["@napi-rs/canvas"] }, "sha512-hyf2HAV7ephSEDFJmJDEgNqPb303dTULcAgSJWnbNMzSd1Rcaj/CNZ6NUKnA3b59WvlMnq4jufTJ1x9TNY1fmQ=="],
-
-    "jsonminify": ["jsonminify@0.4.2", "", {}, "sha512-mEtP5ECD0293D+s45JhDutqF5mFCkWY8ClrPFxjSFR2KUoantofky7noSzyKnAnD9Gd8pXHZSUd5bgzLDUBbfA=="],
 
     "lightningcss": ["lightningcss@1.33.0", "", { "dependencies": { "detect-libc": "^2.0.3" }, "optionalDependencies": { "lightningcss-android-arm64": "1.33.0", "lightningcss-darwin-arm64": "1.33.0", "lightningcss-darwin-x64": "1.33.0", "lightningcss-freebsd-x64": "1.33.0", "lightningcss-linux-arm-gnueabihf": "1.33.0", "lightningcss-linux-arm64-gnu": "1.33.0", "lightningcss-linux-arm64-musl": "1.33.0", "lightningcss-linux-x64-gnu": "1.33.0", "lightningcss-linux-x64-musl": "1.33.0", "lightningcss-win32-arm64-msvc": "1.33.0", "lightningcss-win32-x64-msvc": "1.33.0" } }, "sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA=="],
 
