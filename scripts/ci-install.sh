@@ -2,8 +2,8 @@
 set -euo pipefail
 
 # imagemin's plugins download native binaries in their postinstall scripts, and
-# on Windows the install fails when that server is overloaded (503, 429). Retry
-# after a pause. Bun removes the packages it could not finish, so running the
+# the install fails when that server is overloaded (503, 429). Retry after a
+# pause. Bun removes the packages it could not finish, so running the
 # install again is enough.
 LOG="$(mktemp)"
 trap 'rm -f "$LOG"' EXIT
