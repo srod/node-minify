@@ -327,7 +327,7 @@ for (const sample of SAMPLES) {
         const row = {
             name,
             bytes: code.length,
-            // Servers don't gzip images: they are already compressed.
+            // Servers don't gzip photos: they are already compressed.
             gzip: sample.type === "png" ? code.length : gzipSize(code),
             ms: round(median(times)),
             min: round(Math.min(...times)),
