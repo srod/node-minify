@@ -275,7 +275,8 @@ function getSourceMapUrl<T extends CompressorOptions = CompressorOptions>(
     const sourceMap = options.sourceMap as Record<string, unknown> | undefined;
     if (sourceMap) {
         if (typeof sourceMap.url === "string") {
-            return sourceMap.url;
+            // Terser still returns a map when it embeds it in the code.
+            return sourceMap.url === "inline" ? undefined : sourceMap.url;
         }
         if (typeof sourceMap.filename === "string") {
             return sourceMap.filename;
