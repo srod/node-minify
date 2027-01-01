@@ -1,6 +1,6 @@
 /*!
  * node-minify
- * Copyright (c) 2011-2026 Rodolphe Stoclin
+ * Copyright (c) 2011-2027 Rodolphe Stoclin
  * MIT Licensed
  */
 
@@ -56,6 +56,76 @@ describe("Package: esbuild", async () => {
             };
 
             await expect(minify(settings)).rejects.toThrow("Transform failed");
+        });
+
+        const source =
+            'function greet(firstName) { return "hello " + firstName; }';
+
+        test("should honor minifyIdentifiers: false", async () => {
+            const min = await minify({
+                compressor: esbuild,
+                content: source,
+                type: "js",
+                options: {
+                    minifyIdentifiers: false,
+                },
+            });
+
+            expect(min).toBe(
+                'function greet(firstName){return"hello "+firstName}\n'
+            );
+        });
+
+        test("should honor minifyWhitespace: false", async () => {
+            const min = await minify({
+                compressor: esbuild,
+                content: source,
+                type: "js",
+                options: {
+                    minifyWhitespace: false,
+                },
+            });
+
+            expect(min).toBe(
+                'function greet(e) {\n  return "hello " + e;\n}\n'
+            );
+        });
+
+        test("should honor minifySyntax: false", async () => {
+            const min = await minify({
+                compressor: esbuild,
+                content: "function find(isReady) { return isReady === true; }",
+                type: "js",
+                options: {
+                    minifySyntax: false,
+                },
+            });
+
+            expect(min).toBe("function find(n){return n===true}\n");
+        });
+
+        test("should honor minify: false", async () => {
+            const min = await minify({
+                compressor: esbuild,
+                content: source,
+                type: "js",
+                options: {
+                    minify: false,
+                },
+            });
+
+            expect(min).toContain("firstName");
+            expect(min.trim()).toContain("\n");
+        });
+
+        test("should mangle identifiers by default", async () => {
+            const min = await minify({
+                compressor: esbuild,
+                content: source,
+                type: "js",
+            });
+
+            expect(min).not.toContain("firstName");
         });
     });
 

@@ -1,6 +1,6 @@
 #:schema node_modules/wrangler/config-schema.json
 name = "node-minify-docs"
-compatibility_date = "2026-01-03"
+compatibility_date = "2026-12-22"
 pages_build_output_dir = "./docs/dist"
 
 [vars]
