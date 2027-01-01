@@ -39,13 +39,19 @@ import { readFile, readFileAsync } from "./readFile.ts";
 import { run } from "./run.ts";
 import { setFileNameMin } from "./setFileNameMin.ts";
 import { setPublicFolder } from "./setPublicFolder.ts";
-import { extractSourceMapOption, getSourceMapBoolean } from "./sourceMap.ts";
+import {
+    appendInlineSourceMap,
+    extractSourceMapOption,
+    getSourceMapBoolean,
+    isInlineSourceMap,
+} from "./sourceMap.ts";
 import type { BuildArgsOptions } from "./types.ts";
 import type { WildcardOptions } from "./wildcards.ts";
 import { DEFAULT_IGNORES, wildcards } from "./wildcards.ts";
 import { writeFile, writeFileAsync } from "./writeFile.ts";
 
 export {
+    appendInlineSourceMap,
     buildArgs,
     COMPRESSOR_REGISTRY,
     compressSingleFile,
@@ -67,6 +73,7 @@ export {
     getSourceMapBoolean,
     isBuiltInCompressor,
     isImageFile,
+    isInlineSourceMap,
     isLocalPath,
     isValidFile,
     isValidFileAsync,

@@ -4,6 +4,7 @@
  * MIT Licensed
  */
 
+import { SourceMap } from "node:module";
 import type { Settings } from "@node-minify/types";
 import { describe, expect, test } from "vitest";
 import { filesJS } from "../../../tests/files-path.ts";
@@ -35,6 +36,41 @@ describe("Package: oxc", async () => {
 
         const min = await minify(settings);
         return expect(min).not.toBeNull();
+    });
+
+    test("should embed an inline source map", async () => {
+        const content = '#!/usr/bin/env node\n\nconsole.log("café 😀");\n';
+        const code = await minify({
+            compressor: oxc,
+            content,
+            options: { sourceMap: { url: "inline" } },
+        });
+
+        expect(code).toMatch(/^#!\/usr\/bin\/env node\nconsole\.log\(/);
+        const comment = /\n\/\/# sourceMappingURL=data:[^,]+,([\w+/=]+)\n$/;
+        expect(code).toMatch(comment);
+        const payload = code.match(comment)?.[1] ?? "";
+        const map = new SourceMap(
+            JSON.parse(Buffer.from(payload, "base64").toString("utf8"))
+        );
+        expect(map.payload).toMatchObject({
+            version: 3,
+            sourcesContent: [content],
+        });
+        expect(map.findEntry(1, 0)).toMatchObject({
+            originalLine: 2,
+            originalColumn: 0,
+        });
+    });
+
+    test("should keep empty output empty with an inline source map", async () => {
+        await expect(
+            minify({
+                compressor: oxc,
+                content: "/* only a comment */",
+                options: { sourceMap: { url: "inline" } },
+            })
+        ).resolves.toBe("");
     });
 
     test("should throw an error for invalid js", async () => {
