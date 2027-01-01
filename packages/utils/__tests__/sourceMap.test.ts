@@ -6,8 +6,10 @@
 
 import { describe, expect, test } from "vitest";
 import {
+    appendInlineSourceMap,
     extractSourceMapOption,
     getSourceMapBoolean,
+    isInlineSourceMap,
 } from "../src/sourceMap.ts";
 
 describe("getSourceMapBoolean", () => {
@@ -120,5 +122,43 @@ describe("extractSourceMapOption", () => {
         const result = extractSourceMapOption(original);
         expect(original).toEqual({ sourceMap: true, compress: true });
         expect(result.restOptions).toEqual({ compress: true });
+    });
+});
+
+describe("isInlineSourceMap", () => {
+    test("returns true only for an inline url", () => {
+        expect(isInlineSourceMap({ url: "inline" })).toBe(true);
+        for (const sourceMap of [
+            undefined,
+            null,
+            true,
+            "inline",
+            { filename: "inline" },
+            { url: "out.js.map" },
+        ]) {
+            expect(isInlineSourceMap(sourceMap)).toBe(false);
+        }
+    });
+});
+
+describe("appendInlineSourceMap", () => {
+    const map = '{"version":3}';
+    const url =
+        "sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozfQ==";
+
+    test("appends a line comment to JavaScript", () => {
+        expect(appendInlineSourceMap("a();", map)).toBe(`a();\n//# ${url}\n`);
+        expect(appendInlineSourceMap("a();\n", map)).toBe(`a();\n//# ${url}\n`);
+    });
+
+    test("appends a block comment to CSS", () => {
+        expect(appendInlineSourceMap("a{b:c}", map, true)).toBe(
+            `a{b:c}\n/*# ${url} */\n`
+        );
+    });
+
+    test("keeps blank output", () => {
+        expect(appendInlineSourceMap("", map)).toBe("");
+        expect(appendInlineSourceMap("\n", map)).toBe("\n");
     });
 });
