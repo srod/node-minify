@@ -6,8 +6,10 @@
 
 import type { CompressorResult, MinifierOptions } from "@node-minify/types";
 import {
+    appendInlineSourceMap,
     ensureStringContent,
     extractSourceMapOption,
+    isInlineSourceMap,
     wrapMinificationError,
 } from "@node-minify/utils";
 import { minify as oxcMinify } from "oxc-minify";
@@ -43,10 +45,12 @@ export async function oxc({
             throw new Error(errors.map((error) => error.message).join("; "));
         }
 
-        return {
-            code: result.code,
-            map: result.map ? JSON.stringify(result.map) : undefined,
-        };
+        const map = result.map ? JSON.stringify(result.map) : undefined;
+        const code =
+            map && isInlineSourceMap(settings?.options?.sourceMap)
+                ? appendInlineSourceMap(result.code, map)
+                : result.code;
+        return { code, map };
     } catch (error) {
         throw wrapMinificationError("oxc", error);
     }

@@ -6,8 +6,10 @@
 
 import type { CompressorResult, MinifierOptions } from "@node-minify/types";
 import {
+    appendInlineSourceMap,
     ensureStringContent,
     extractSourceMapOption,
+    isInlineSourceMap,
     wrapMinificationError,
 } from "@node-minify/utils";
 import { minify as swcMinify } from "@swc/core";
@@ -45,10 +47,12 @@ export async function swc({
             return swcMinify(contentStr, { ...options, module: true });
         });
 
-        return {
-            code: result.code,
-            map: result.map || undefined,
-        };
+        const map = result.map || undefined;
+        const code =
+            map && isInlineSourceMap(settings?.options?.sourceMap)
+                ? appendInlineSourceMap(result.code, map)
+                : result.code;
+        return { code, map };
     } catch (error) {
         throw wrapMinificationError("swc", error);
     }

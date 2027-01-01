@@ -6,8 +6,10 @@
 
 import type { CompressorResult, MinifierOptions } from "@node-minify/types";
 import {
+    appendInlineSourceMap,
     ensureStringContent,
     extractSourceMapOption,
+    isInlineSourceMap,
     wrapMinificationError,
 } from "@node-minify/utils";
 import type { TransformOptions } from "esbuild";
@@ -49,19 +51,28 @@ export async function esbuild({
     } = restOptions as TransformOptions;
 
     try {
-        const result = await transform(contentStr, {
+        const options = {
             loader,
             minifyWhitespace,
             minifyIdentifiers,
             minifySyntax,
             sourcemap: sourceMap,
             ...esbuildOptions,
-        });
+        } satisfies TransformOptions;
+        const result = await transform(contentStr, options);
 
-        return {
-            code: result.code,
-            map: result.map || undefined,
-        };
+        const map = result.map || undefined;
+        const code =
+            map &&
+            !("sourcemap" in esbuildOptions) &&
+            isInlineSourceMap(settings.options?.sourceMap)
+                ? appendInlineSourceMap(
+                      result.code,
+                      map,
+                      options.loader === "css" || options.loader === "local-css"
+                  )
+                : result.code;
+        return { code, map };
     } catch (error) {
         throw wrapMinificationError("esbuild", error);
     }
