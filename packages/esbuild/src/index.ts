@@ -10,6 +10,7 @@ import {
     extractSourceMapOption,
     wrapMinificationError,
 } from "@node-minify/utils";
+import type { TransformOptions } from "esbuild";
 import { transform } from "esbuild";
 
 /**
@@ -38,13 +39,23 @@ export async function esbuild({
     const { sourceMap, restOptions } = extractSourceMapOption(
         settings?.options
     );
+    // esbuild does all three when `minify` is true, even if one of them is false.
+    const {
+        minify = true,
+        minifyWhitespace = minify,
+        minifyIdentifiers = minify,
+        minifySyntax = minify,
+        ...esbuildOptions
+    } = restOptions as TransformOptions;
 
     try {
         const result = await transform(contentStr, {
             loader,
-            minify: true,
+            minifyWhitespace,
+            minifyIdentifiers,
+            minifySyntax,
             sourcemap: sourceMap,
-            ...restOptions,
+            ...esbuildOptions,
         });
 
         return {
