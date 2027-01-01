@@ -76,6 +76,34 @@ describe("Package: esbuild", async () => {
             );
         });
 
+        test("should honor minifyWhitespace: false", async () => {
+            const min = await minify({
+                compressor: esbuild,
+                content: source,
+                type: "js",
+                options: {
+                    minifyWhitespace: false,
+                },
+            });
+
+            expect(min).toBe(
+                'function greet(e) {\n  return "hello " + e;\n}\n'
+            );
+        });
+
+        test("should honor minifySyntax: false", async () => {
+            const min = await minify({
+                compressor: esbuild,
+                content: "function find(isReady) { return isReady === true; }",
+                type: "js",
+                options: {
+                    minifySyntax: false,
+                },
+            });
+
+            expect(min).toBe("function find(n){return n===true}\n");
+        });
+
         test("should honor minify: false", async () => {
             const min = await minify({
                 compressor: esbuild,
