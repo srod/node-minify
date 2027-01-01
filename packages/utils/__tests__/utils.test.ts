@@ -45,6 +45,7 @@ import {
     writeFile,
     writeFileAsync,
 } from "../src/index.ts";
+import * as fileWriter from "../src/writeFile.ts";
 
 const fixtureFile = `${__dirname}/../../../tests/fixtures/fixture-content.js`;
 
@@ -838,6 +839,37 @@ describe("Package: utils", () => {
 
             expect(readFile(outputFile)).toBe("minified");
             expect(readFile(mapFile)).toBe('{"version":3}');
+        });
+
+        test("should only write the output for an inline source map", async () => {
+            const write = vi
+                .spyOn(fileWriter, "writeFileAsync")
+                .mockResolvedValue("minified");
+            const compressor = vi.fn().mockResolvedValue({
+                code: "minified",
+                map: '{"version":3}',
+            });
+            const settings = {
+                compressor,
+                input: fixtureFile,
+                output: "bundle.js",
+                options: {
+                    sourceMap: { url: "inline", filename: "bundle.js" },
+                },
+            };
+
+            try {
+                await run({ settings, content: "content" });
+
+                expect(write).toHaveBeenCalledExactlyOnceWith(
+                    expect.objectContaining({
+                        file: "bundle.js",
+                        content: "minified",
+                    })
+                );
+            } finally {
+                write.mockRestore();
+            }
         });
 
         test("should use sourceMap.filename if url not present", async () => {
