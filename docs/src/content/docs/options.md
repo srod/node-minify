@@ -84,7 +84,7 @@ await minify({
 
 ## External Source Maps
 
-esbuild, swc, oxc and Lightning CSS link external source maps relative to the output file when `sourceMap.url` is set, unless esbuild's own `sourcemap` option is used. With an array of several outputs, all maps are written to that one file, so the comments are left out.
+esbuild, swc, oxc and Lightning CSS link external source maps relative to the output file when `sourceMap.url` is set, unless esbuild's own `sourcemap` option is used. With an array of several outputs, all maps are written to that one file, so the comments are left out. In-memory output uses `sourceMap.url` directly, with characters escaped as needed for the comment.
 
 ## Allowing Empty Output
 
