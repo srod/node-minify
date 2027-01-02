@@ -82,6 +82,10 @@ await minify({
 });
 ```
 
+## External Source Maps
+
+esbuild, swc, oxc and Lightning CSS link external source maps relative to the output file when `sourceMap.url` is set, unless esbuild's own `sourcemap` option is used. With an array of several outputs, all maps are written to that one file, so the comments are left out.
+
 ## Allowing Empty Output
 
 When minifying files that contain only comments (e.g., license headers in CSS), the minifier may produce empty output. By default, this throws a validation error. Use `allowEmptyOutput` to skip writing the file instead.

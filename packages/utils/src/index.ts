@@ -41,6 +41,7 @@ import { setFileNameMin } from "./setFileNameMin.ts";
 import { setPublicFolder } from "./setPublicFolder.ts";
 import {
     appendInlineSourceMap,
+    appendSourceMap,
     extractSourceMapOption,
     getSourceMapBoolean,
     isInlineSourceMap,
@@ -52,6 +53,7 @@ import { writeFile, writeFileAsync } from "./writeFile.ts";
 
 export {
     appendInlineSourceMap,
+    appendSourceMap,
     buildArgs,
     COMPRESSOR_REGISTRY,
     compressSingleFile,

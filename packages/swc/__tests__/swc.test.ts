@@ -39,6 +39,22 @@ describe("Package: swc", async () => {
         return expect(min).not.toBeNull();
     });
 
+    test("should link to the source map relative to the output", async () => {
+        const { code, map } = await compressor({
+            settings: {
+                compressor,
+                output: "dist/out.js",
+                options: { sourceMap: { url: "maps/out.js.map" } },
+            },
+            content: "console.log(42);",
+        });
+
+        expect(code).toMatch(
+            /\n\/\/# sourceMappingURL=\.\.\/maps\/out\.js\.map\n$/
+        );
+        expect(map).toEqual(expect.any(String));
+    });
+
     test("should embed an inline source map", async () => {
         const content =
             '#!/usr/bin/env node\n\nconsole.log("café 😀");\nexport const ready = true;\n';

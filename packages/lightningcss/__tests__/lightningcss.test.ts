@@ -87,8 +87,8 @@ describe("Package: lightningcss", async () => {
         ).resolves.toBe("");
     });
 
-    test.each([true, { url: "output.css.map" }, undefined, false])(
-        "should keep non-inline output unchanged with sourceMap %j",
+    test.each([true, { filename: "output.css.map" }, undefined, false])(
+        "should keep output unchanged without a source map URL (%j)",
         async (sourceMap) => {
             const result = await lightningCss({
                 settings: { compressor, options: { sourceMap } },
@@ -103,6 +103,22 @@ describe("Package: lightningcss", async () => {
             }
         }
     );
+
+    test("should link to the source map in a CSS comment", async () => {
+        const { code, map } = await lightningCss({
+            settings: {
+                compressor,
+                output: "dist/out.css",
+                options: { sourceMap: { url: "dist/out.css.map" } },
+            },
+            content: "a { color: red; }",
+        });
+
+        expect(code).toBe(
+            "a{color:red}\n/*# sourceMappingURL=out.css.map */\n"
+        );
+        expect(map).toEqual(expect.any(String));
+    });
 
     test.each(["file comment", "inline comment"] as const)(
         "should embed the composed source map with an input %s",

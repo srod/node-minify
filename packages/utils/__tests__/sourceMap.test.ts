@@ -4,9 +4,11 @@
  * MIT Licensed
  */
 
+import type { Settings } from "@node-minify/types";
 import { describe, expect, test } from "vitest";
 import {
     appendInlineSourceMap,
+    appendSourceMap,
     extractSourceMapOption,
     getSourceMapBoolean,
     isInlineSourceMap,
@@ -160,5 +162,168 @@ describe("appendInlineSourceMap", () => {
     test("keeps blank output", () => {
         expect(appendInlineSourceMap("", map)).toBe("");
         expect(appendInlineSourceMap("\n", map)).toBe("\n");
+    });
+});
+
+describe("appendSourceMap", () => {
+    const map = '{"version":3}';
+    const compressor: Settings["compressor"] = async () => ({ code: "a();" });
+
+    test.each([
+        ["out.js", "out.js.map", "out.js.map"],
+        ["dist/out.js", "dist/out.js.map", "out.js.map"],
+        ["dist/out.js", "maps/out.js.map", "../maps/out.js.map"],
+        ["dist/out.js", "dist/maps:out.js.map", "maps%3Aout.js.map"],
+    ])("links from %s to %s as %s", (output, url, link) => {
+        const settings = {
+            compressor,
+            output,
+            options: { sourceMap: { url } },
+        };
+        expect(appendSourceMap("a();\n", map, settings)).toBe(
+            `a();\n//# sourceMappingURL=${link}\n`
+        );
+    });
+
+    test("uses the indexed path for a single output in an array", () => {
+        const settings = {
+            compressor,
+            input: ["src.js"],
+            output: ["second/dist/out.js"],
+            options: { sourceMap: { url: "second/maps/out.js.map" } },
+        };
+        expect(appendSourceMap("a();", map, settings, 0)).toBe(
+            "a();\n//# sourceMappingURL=../maps/out.js.map\n"
+        );
+    });
+
+    test("omits the comment for every output sharing one external map", () => {
+        const settings = {
+            compressor,
+            input: ["a.js", "b.js"],
+            output: ["first/out.js", "second/dist/out.js"],
+            options: { sourceMap: { url: "maps/out.js.map" } },
+        };
+        expect(appendSourceMap("a();", map, settings, 0)).toBe("a();");
+        expect(appendSourceMap("b();", map, settings, 1)).toBe("b();");
+    });
+
+    test("links one map when multiple inputs are concatenated", () => {
+        const settings = {
+            compressor,
+            input: ["a.js", "b.js"],
+            output: "dist/out.js",
+            options: { sourceMap: { url: "dist/out.js.map" } },
+        };
+        expect(appendSourceMap("a();b();", map, settings)).toBe(
+            "a();b();\n//# sourceMappingURL=out.js.map\n"
+        );
+    });
+
+    test("preserves the supplied URL in memory with multiple output paths", () => {
+        const settings = {
+            compressor,
+            content: "a();",
+            output: ["first/out.js", "second/out.js"],
+            options: { sourceMap: { url: "maps/out.js.map" } },
+        };
+        expect(appendSourceMap("a();", map, settings, 0)).toBe(
+            "a();\n//# sourceMappingURL=maps/out.js.map\n"
+        );
+    });
+
+    test.each([
+        [
+            "in memory",
+            { content: "", output: "dist/out.js" },
+            "dist/out.js.map",
+        ],
+        ["without an output path", {}, "dist/out.js.map"],
+        [
+            "with a URL scheme in memory",
+            { content: "" },
+            "https://example.com/out.js.map?v=1#map",
+        ],
+    ])("preserves the supplied URL %s", (_label, paths, url) => {
+        const settings = {
+            compressor,
+            ...paths,
+            options: { sourceMap: { url } },
+        };
+        expect(appendSourceMap("a();", map, settings)).toBe(
+            `a();\n//# sourceMappingURL=${url}\n`
+        );
+    });
+
+    test("escapes characters that would end the comment in a supplied URL", () => {
+        const settings = {
+            compressor,
+            content: "",
+            options: {
+                sourceMap: { url: "maps*/a b\n\u2028'c\".css.map?v=%20" },
+            },
+        };
+        expect(appendSourceMap("a{b:c}", map, settings, undefined, true)).toBe(
+            "a{b:c}\n/*# sourceMappingURL=maps%2A/a%20b%0A%E2%80%A8%27c%22.css.map?v=%20 */\n"
+        );
+    });
+
+    test.skipIf(process.platform === "win32")(
+        "escapes a backslash in a file name",
+        () => {
+            const settings = {
+                compressor,
+                output: "dist/out.js",
+                options: { sourceMap: { url: "dist/map\\out.js.map" } },
+            };
+            expect(appendSourceMap("a();", map, settings)).toBe(
+                "a();\n//# sourceMappingURL=map%5Cout.js.map\n"
+            );
+        }
+    );
+
+    test("escapes a file path in a CSS comment", () => {
+        const settings = {
+            compressor,
+            output: "dist/out.css",
+            options: { sourceMap: { url: "dist/map */a #%'é.css.map" } },
+        };
+        expect(appendSourceMap("a{b:c}", map, settings, undefined, true)).toBe(
+            "a{b:c}\n/*# sourceMappingURL=map%20%2A/a%20%23%25%27é.css.map */\n"
+        );
+    });
+
+    test("embeds an inline map even when there are multiple outputs", () => {
+        const settings = {
+            compressor,
+            input: ["a.js", "b.js"],
+            output: ["dist/a.js", "dist/b.js"],
+            options: { sourceMap: { url: "inline" } },
+        };
+        expect(appendSourceMap("a();", map, settings, 0)).toBe(
+            appendInlineSourceMap("a();", map)
+        );
+    });
+
+    test("keeps blank output", () => {
+        const settings = {
+            compressor,
+            output: "dist/out.js",
+            options: { sourceMap: { url: "dist/out.js.map" } },
+        };
+        expect(appendSourceMap(" \n", map, settings)).toBe(" \n");
+    });
+
+    test.each([
+        true,
+        { filename: "out.js.map" },
+        { url: "" },
+        { url: 1 },
+        "out.js.map",
+        null,
+        undefined,
+    ])("keeps code with sourceMap %j", (sourceMap) => {
+        const settings = { compressor, options: { sourceMap } };
+        expect(appendSourceMap("a();", map, settings)).toBe("a();");
     });
 });
