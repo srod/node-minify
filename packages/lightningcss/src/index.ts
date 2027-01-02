@@ -6,8 +6,10 @@
 
 import type { CompressorResult, MinifierOptions } from "@node-minify/types";
 import {
+    appendInlineSourceMap,
     ensureStringContent,
     extractSourceMapOption,
+    isInlineSourceMap,
     wrapMinificationError,
 } from "@node-minify/utils";
 import { transform } from "lightningcss";
@@ -39,9 +41,14 @@ export async function lightningCss({
             ...restOptions,
         });
 
+        const map = result.map?.toString();
+        const code = result.code.toString();
         return {
-            code: result.code.toString(),
-            map: result.map ? result.map.toString() : undefined,
+            code:
+                map && isInlineSourceMap(settings?.options?.sourceMap)
+                    ? appendInlineSourceMap(code, map, true)
+                    : code,
+            map,
         };
     } catch (error) {
         throw wrapMinificationError("lightningcss", error);
