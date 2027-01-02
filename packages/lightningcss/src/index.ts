@@ -6,10 +6,9 @@
 
 import type { CompressorResult, MinifierOptions } from "@node-minify/types";
 import {
-    appendInlineSourceMap,
+    appendSourceMap,
     ensureStringContent,
     extractSourceMapOption,
-    isInlineSourceMap,
     wrapMinificationError,
 } from "@node-minify/utils";
 import { transform } from "lightningcss";
@@ -19,12 +18,14 @@ import { transform } from "lightningcss";
  *
  * @param settings - Minifier settings; `settings.options`, if present, are forwarded to lightningcss transform as transform options.
  * @param content - Input CSS content to be minified; non-string inputs will be converted to a string.
+ * @param index - The output index when writing multiple files.
  * @returns An object with `code` containing the minified CSS and `map` containing the source map as a string when available, otherwise `undefined`.
  * @throws Error `lightningcss minification failed: <message>` with the original error as `cause` if lightningcss fails.
  */
 export async function lightningCss({
     settings,
     content,
+    index,
 }: MinifierOptions): Promise<CompressorResult> {
     const contentStr = ensureStringContent(content, "lightningcss");
 
@@ -44,10 +45,9 @@ export async function lightningCss({
         const map = result.map?.toString();
         const code = result.code.toString();
         return {
-            code:
-                map && isInlineSourceMap(settings?.options?.sourceMap)
-                    ? appendInlineSourceMap(code, map, true)
-                    : code,
+            code: map
+                ? appendSourceMap(code, map, settings, index, true)
+                : code,
             map,
         };
     } catch (error) {

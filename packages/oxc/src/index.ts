@@ -6,10 +6,9 @@
 
 import type { CompressorResult, MinifierOptions } from "@node-minify/types";
 import {
-    appendInlineSourceMap,
+    appendSourceMap,
     ensureStringContent,
     extractSourceMapOption,
-    isInlineSourceMap,
     wrapMinificationError,
 } from "@node-minify/utils";
 import { minify as oxcMinify } from "oxc-minify";
@@ -19,12 +18,14 @@ import { minify as oxcMinify } from "oxc-minify";
  *
  * @param settings - Minifier settings; `settings.options` are forwarded to oxc-minify (sourcemap enabled when `options.sourceMap` is truthy).
  * @param content - Input to minify; converted to a string before minification.
+ * @param index - The output index when writing multiple files.
  * @returns The minified output: `code` contains the minified JavaScript, `map` contains the source map when available.
  * @throws {Error} When oxc reports a parse error
  */
 export async function oxc({
     settings,
     content,
+    index,
 }: MinifierOptions): Promise<CompressorResult> {
     const contentStr = ensureStringContent(content, "oxc");
     const { sourceMap, restOptions } = extractSourceMapOption(
@@ -46,10 +47,9 @@ export async function oxc({
         }
 
         const map = result.map ? JSON.stringify(result.map) : undefined;
-        const code =
-            map && isInlineSourceMap(settings?.options?.sourceMap)
-                ? appendInlineSourceMap(result.code, map)
-                : result.code;
+        const code = map
+            ? appendSourceMap(result.code, map, settings, index)
+            : result.code;
         return { code, map };
     } catch (error) {
         throw wrapMinificationError("oxc", error);

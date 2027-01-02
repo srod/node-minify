@@ -6,10 +6,9 @@
 
 import type { CompressorResult, MinifierOptions } from "@node-minify/types";
 import {
-    appendInlineSourceMap,
+    appendSourceMap,
     ensureStringContent,
     extractSourceMapOption,
-    isInlineSourceMap,
     wrapMinificationError,
 } from "@node-minify/utils";
 import type { TransformOptions } from "esbuild";
@@ -20,6 +19,7 @@ import { transform } from "esbuild";
  *
  * @param settings - Minification settings; `settings.type` must be `"js"` or `"css"`. Optional `settings.options` are passed to esbuild.transform (except `sourceMap` which is handled separately).
  * @param content - Input content to be minified; will be converted to a string if necessary.
+ * @param index - The output index when writing multiple files.
  * @returns An object with `code` containing the minified output and `map` containing the source map if produced, otherwise `undefined`.
  * @throws Error if `settings.type` is missing or not `"js"` or `"css"`.
  * @throws Error `esbuild minification failed: <message>` with the original error as `cause` if esbuild fails.
@@ -27,6 +27,7 @@ import { transform } from "esbuild";
 export async function esbuild({
     settings,
     content,
+    index,
 }: MinifierOptions): Promise<CompressorResult> {
     const contentStr = ensureStringContent(content, "esbuild");
 
@@ -63,12 +64,12 @@ export async function esbuild({
 
         const map = result.map || undefined;
         const code =
-            map &&
-            !("sourcemap" in esbuildOptions) &&
-            isInlineSourceMap(settings.options?.sourceMap)
-                ? appendInlineSourceMap(
+            map && !("sourcemap" in esbuildOptions)
+                ? appendSourceMap(
                       result.code,
                       map,
+                      settings,
+                      index,
                       options.loader === "css" || options.loader === "local-css"
                   )
                 : result.code;

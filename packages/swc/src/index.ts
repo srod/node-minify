@@ -6,10 +6,9 @@
 
 import type { CompressorResult, MinifierOptions } from "@node-minify/types";
 import {
-    appendInlineSourceMap,
+    appendSourceMap,
     ensureStringContent,
     extractSourceMapOption,
-    isInlineSourceMap,
     wrapMinificationError,
 } from "@node-minify/utils";
 import { minify as swcMinify } from "@swc/core";
@@ -19,12 +18,14 @@ import { minify as swcMinify } from "@swc/core";
  *
  * @param settings - Optional minifier settings; `settings.options` are merged into SWC options and may include `sourceMap`. Unless `module` is set, the input is read as a script, then as a module if that fails.
  * @param content - The input source to minify. Non-string inputs will be coerced to a string.
+ * @param index - The output index when writing multiple files.
  * @returns An object with `code` containing the minified source and `map` containing the source map if produced, otherwise `undefined`.
  * @throws Error `swc minification failed: <message>` with the original error as `cause` if SWC fails.
  */
 export async function swc({
     settings,
     content,
+    index,
 }: MinifierOptions): Promise<CompressorResult> {
     const contentStr = ensureStringContent(content, "swc");
 
@@ -48,10 +49,9 @@ export async function swc({
         });
 
         const map = result.map || undefined;
-        const code =
-            map && isInlineSourceMap(settings?.options?.sourceMap)
-                ? appendInlineSourceMap(result.code, map)
-                : result.code;
+        const code = map
+            ? appendSourceMap(result.code, map, settings, index)
+            : result.code;
         return { code, map };
     } catch (error) {
         throw wrapMinificationError("swc", error);

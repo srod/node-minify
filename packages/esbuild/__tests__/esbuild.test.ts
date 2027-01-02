@@ -4,7 +4,16 @@
  * MIT Licensed
  */
 
+import {
+    mkdir,
+    mkdtemp,
+    readdir,
+    readFile,
+    rm,
+    writeFile,
+} from "node:fs/promises";
 import { SourceMap } from "node:module";
+import { pathToFileURL } from "node:url";
 import type { Settings } from "@node-minify/types";
 import { describe, expect, test } from "vitest";
 import { filesCSS, filesJS } from "../../../tests/files-path.ts";
@@ -60,6 +69,44 @@ describe("Package: esbuild", async () => {
 
             const min = await minify(settings);
             return expect(min).not.toBeNull();
+        });
+
+        test("should link to the map next to the sole output in an array", async () => {
+            const dir = await mkdtemp("tests/tmp/esbuild-map-");
+            try {
+                const input = `${dir}/input.js`;
+                const output = `${dir}/dist/out.js`;
+                const url = `${dir}/dist/out #%.js.map`;
+                const content = "console.log(42);\n";
+                await mkdir(`${dir}/dist`);
+                await writeFile(input, content);
+
+                const code = await minify({
+                    compressor: esbuild,
+                    input: [input],
+                    output: [output],
+                    type: "js",
+                    options: { sourceMap: { url } },
+                });
+
+                const written = await readFile(output, "utf8");
+                expect(written).toBe(code);
+                const link = written.match(
+                    /\n\/\/# sourceMappingURL=(.+)\n$/
+                )?.[1];
+                expect(link).toBe("out%20%23%25.js.map");
+                const linkedMap = await readFile(
+                    new URL(link ?? "", pathToFileURL(output)),
+                    "utf8"
+                );
+                expect(linkedMap).toBe(await readFile(url, "utf8"));
+                expect(JSON.parse(linkedMap)).toMatchObject({
+                    version: 3,
+                    sourcesContent: [content],
+                });
+            } finally {
+                await rm(dir, { recursive: true, force: true });
+            }
         });
 
         test("should embed an inline source map", async () => {
@@ -186,6 +233,57 @@ describe("Package: esbuild", async () => {
                 compressor,
             });
         }
+
+        test("should omit source map comments when two files share one map", async () => {
+            const dir = await mkdtemp("tests/tmp/esbuild-shared-map-");
+            try {
+                const a = `${dir}/a.css`;
+                const b = `${dir}/b.css`;
+                const output = [`${dir}/a.min.css`, `${dir}/b.min.css`];
+                const url = `${dir}/x.map`;
+                await Promise.all([
+                    writeFile(a, "a { color: red; }"),
+                    writeFile(b, "b { color: tan; }"),
+                ]);
+
+                await minify({
+                    compressor: esbuild,
+                    input: [a, b],
+                    output,
+                    type: "css",
+                    options: { sourceMap: { url } },
+                });
+
+                const written = await Promise.all(
+                    output.map((file) => readFile(file, "utf8"))
+                );
+                expect(written.join("\n")).not.toContain("sourceMappingURL");
+                expect((await readdir(dir)).sort()).toEqual([
+                    "a.css",
+                    "a.min.css",
+                    "b.css",
+                    "b.min.css",
+                    "x.map",
+                ]);
+            } finally {
+                await rm(dir, { recursive: true, force: true });
+            }
+        });
+
+        test("should link a source map in local-css output", async () => {
+            const code = await minify({
+                compressor: esbuild,
+                type: "css",
+                content: ".button { color: red; }",
+                options: {
+                    loader: "local-css",
+                    sourceMap: { url: "out.css.map" },
+                },
+            });
+            expect(code).toMatch(
+                /\n\/\*# sourceMappingURL=out\.css\.map \*\/\n$/
+            );
+        });
 
         test("should embed an inline source map in CSS output", async () => {
             const content = '\n\na::after { content: "café 😀"; }\n';
